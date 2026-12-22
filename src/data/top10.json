@@ -2,7 +2,7 @@
  "week": "2026-12-20",
  "serie": [
   {
-   "id": 1000,
+   "id": 668038,
    "type": "serie",
    "title": "The Murder of JonBenét Ramsey",
    "year": 2026,
@@ -18,7 +18,7 @@
    "rating": 6.9
   },
   {
-   "id": 1001,
+   "id": 903709,
    "type": "serie",
    "title": "Pride and Prejudice",
    "year": 2026,
@@ -35,7 +35,7 @@
    "rating": 6.6
   },
   {
-   "id": 1002,
+   "id": 904105,
    "type": "serie",
    "title": "Grifters",
    "year": 2026,
@@ -47,7 +47,7 @@
    "backdrop": ""
   },
   {
-   "id": 1003,
+   "id": 685226,
    "type": "serie",
    "title": "The Cage",
    "year": 2022,
@@ -63,7 +63,7 @@
    "backdrop": ""
   },
   {
-   "id": 1004,
+   "id": 875206,
    "type": "serie",
    "title": "Trinity",
    "year": 2026,
@@ -79,7 +79,7 @@
    "rating": 5.7
   },
   {
-   "id": 1005,
+   "id": 129976,
    "type": "serie",
    "title": "The Good Boss",
    "year": 2026,
@@ -91,7 +91,7 @@
    "backdrop": ""
   },
   {
-   "id": 1006,
+   "id": 307400,
    "type": "serie",
    "title": "Hide and See!",
    "year": 2026,
@@ -103,7 +103,7 @@
    "backdrop": ""
   },
   {
-   "id": 1007,
+   "id": 745489,
    "type": "serie",
    "title": "ChiaroScuro",
    "year": 2026,
@@ -120,7 +120,7 @@
    "rating": 7.6
   },
   {
-   "id": 1008,
+   "id": 892168,
    "type": "serie",
    "title": "From: stagione 1",
    "year": 2022,
@@ -137,7 +137,7 @@
    "rating": 7.8
   },
   {
-   "id": 1009,
+   "id": 247406,
    "type": "serie",
    "title": "From: stagione 3",
    "year": 2022,
@@ -156,7 +156,7 @@
  ],
  "film": [
   {
-   "id": 2000,
+   "id": 420034,
    "type": "film",
    "title": "The Champs",
    "year": 2026,
@@ -168,7 +168,7 @@
    "backdrop": ""
   },
   {
-   "id": 2001,
+   "id": 839361,
    "type": "film",
    "title": "Proxies",
    "year": 2026,
@@ -180,7 +180,7 @@
    "backdrop": ""
   },
   {
-   "id": 2002,
+   "id": 731840,
    "type": "film",
    "title": "Bad Day",
    "year": 2026,
@@ -192,7 +192,7 @@
    "backdrop": ""
   },
   {
-   "id": 2003,
+   "id": 882508,
    "type": "film",
    "title": "Give Me Some Sugah",
    "year": 2026,
@@ -204,7 +204,7 @@
    "backdrop": ""
   },
   {
-   "id": 2004,
+   "id": 223350,
    "type": "film",
    "title": "Mission: Impossible - The Final Reckoning",
    "year": 2025,
@@ -216,7 +216,7 @@
    "backdrop": ""
   },
   {
-   "id": 2005,
+   "id": 131216,
    "type": "film",
    "title": "How to Train Your Dragon",
    "year": 2025,
@@ -228,7 +228,7 @@
    "backdrop": ""
   },
   {
-   "id": 2006,
+   "id": 167150,
    "type": "film",
    "title": "Permafrost",
    "year": 2026,
@@ -240,7 +240,7 @@
    "backdrop": ""
   },
   {
-   "id": 2007,
+   "id": 421855,
    "type": "film",
    "title": "Dr. Seuss' The Grinch",
    "year": 2018,
@@ -252,7 +252,7 @@
    "backdrop": ""
   },
   {
-   "id": 2008,
+   "id": 191348,
    "type": "film",
    "title": "Krampus",
    "year": 2015,
@@ -264,7 +264,7 @@
    "backdrop": ""
   },
   {
-   "id": 2009,
+   "id": 177137,
    "type": "film",
    "title": "Guarding Stars",
    "year": 2026,

@@ -1,9 +1,15 @@
 // Top 10 italiana dal file ufficiale che Netflix pubblica su netflix.com/tudum/top10.
-//   npm run top10
+// Il file si scarica a mano dal browser: il robots.txt di Netflix vieta di farlo con uno script.
+//   npm run top10 -- ~/Downloads/all-weeks-countries.tsv
 // Locandine: TVmaze per le serie, Wikipedia per i film. Se il titolo non è certo resta un riquadro col nome.
 import { readFile, writeFile } from 'node:fs/promises';
 
-const SOURCE = 'https://www.netflix.com/tudum/top10/data/all-weeks-countries.tsv';
+const file = process.argv[2];
+if (!file) {
+  console.error('Scarica "all-weeks-countries.tsv" da https://www.netflix.com/tudum/top10 e passa il percorso:');
+  console.error('  npm run top10 -- ~/Downloads/all-weeks-countries.tsv');
+  process.exit(1);
+}
 const catalog = JSON.parse(await readFile(new URL('../src/data/catalog.json', import.meta.url), 'utf8'));
 const ALIASES = { 'money heist': 'la casa di carta' };
 const GENRES = {
@@ -14,6 +20,8 @@ const GENRES = {
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const clean = (s) => s.toLowerCase().trim();
+// id legato al titolo e non alla posizione, così lista e voti restano sul titolo giusto la settimana dopo
+const stableId = (key) => 100000 + ([...key].reduce((h, c) => Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0, 2166136261) % 900000);
 
 async function get(url) {
   for (let attempt = 1; attempt <= 3; attempt++) {
@@ -63,7 +71,7 @@ async function findFilm(name, year) {
   return {};
 }
 
-const rows = (await (await get(SOURCE)).text())
+const rows = (await readFile(file, 'utf8'))
   .split('\n')
   .map((line) => line.split('\t'))
   .filter((c) => c[1] === 'IT');
@@ -71,10 +79,12 @@ if (!rows.length) throw new Error('Nessuna riga per l\'Italia: il formato del fi
 const week = rows.map((c) => c[2]).sort().at(-1);
 const current = rows.filter((c) => c[2] === week);
 
-async function chart(category, type, firstId) {
+async function chart(category, type) {
   const list = current.filter((c) => c[3] === category).sort((a, b) => a[4] - b[4]);
   const result = [];
   for (const [index, [, , , , , name, season]] of list.entries()) {
+    // il file può avere fine riga Windows
+    const label = season?.trim();
     const wanted = ALIASES[clean(name)] ?? clean(name);
     const known = catalog.find((t) => t.type === type && clean(t.title) === wanted);
     if (known) {
@@ -82,12 +92,13 @@ async function chart(category, type, firstId) {
       continue;
     }
     const repeated = list.filter((c) => c[5] === name).length > 1;
-    const number = season?.match(/Season (\d+)/)?.[1];
+    const number = label?.match(/Season (\d+)/)?.[1];
     const info = type === 'serie' ? await findShow(name) : await findFilm(name, Number(week.slice(0, 4)));
+    const title = repeated && number ? `${name}: stagione ${number}` : name;
     result.push({
-      id: firstId + index,
+      id: stableId(`${type}:${title}`),
       type,
-      title: repeated && number ? `${name}: stagione ${number}` : name,
+      title,
       year: Number(week.slice(0, 4)),
       genres: [],
       cast: [],
@@ -102,6 +113,6 @@ async function chart(category, type, firstId) {
   return result;
 }
 
-const data = { week, serie: await chart('TV', 'serie', 1000), film: await chart('Films', 'film', 2000) };
+const data = { week, serie: await chart('TV', 'serie'), film: await chart('Films', 'film') };
 await writeFile(new URL('../src/data/top10.json', import.meta.url), `${JSON.stringify(data, null, 1)}\n`);
 console.log(`Top 10 Italia, settimana del ${week}: ${data.serie.length} serie e ${data.film.length} film.`);

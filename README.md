@@ -15,11 +15,15 @@ Interfaccia di streaming in stile Netflix, realizzata con React, TypeScript e Vi
 - Sottotitoli dimostrativi, velocità, conto alla rovescia dell'episodio successivo, "Stai ancora guardando?"
 - Barra in basso su telefono e app installabile
 
-Il player mostra sempre lo stesso video dimostrativo: il trailer di Sintel (Blender Foundation, CC BY 3.0).
+Il player mostra sempre lo stesso video dimostrativo: Big Buck Bunny (Blender Foundation, CC BY).
 
 ## Top 10 italiana
 
-`npm run top10` scarica il file ufficiale che Netflix pubblica su [Tudum Top 10](https://www.netflix.com/tudum/top10) e aggiorna le classifiche. Il workflow di pubblicazione lo fa da solo ogni mercoledì.
+Netflix pubblica le classifiche il martedì su [Tudum Top 10](https://www.netflix.com/tudum/top10). Scarica a mano il file `all-weeks-countries.tsv` (il `robots.txt` di Netflix vieta di farlo con uno script) e poi:
+
+```bash
+npm run top10 -- ~/Downloads/all-weeks-countries.tsv
+```
 
 ## Trailer nelle anteprime (facoltativo)
 

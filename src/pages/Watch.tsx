@@ -7,8 +7,8 @@ import { useEpisodes } from '../lib/episodes';
 import { episodeKey } from '../lib/storage';
 import { useStore } from '../lib/store';
 
-// Video dimostrativo libero: trailer di Sintel, Blender Foundation, CC BY 3.0
-const SOURCE = 'https://download.blender.org/durian/trailer/sintel_trailer-720p.mp4';
+// Video dimostrativo libero: Big Buck Bunny, Blender Foundation, CC BY
+const SOURCE = 'https://video.blender.org/object-storage/web_videos/6402b77c-b61f-4a06-96ca-c8420a2becf4-720.mp4';
 
 const SUBTITLES = `${import.meta.env.BASE_URL}sottotitoli-demo.vtt`;
 
@@ -221,7 +221,7 @@ function Player({ id }: { id: number }) {
       )}
 
       <button className="player-back" aria-label="Indietro" onClick={back}><Icon name="back" /></button>
-      <p className="credit">Video dimostrativo: Sintel © Blender Foundation, CC BY 3.0</p>
+      <p className="credit">Video dimostrativo: Big Buck Bunny © Blender Foundation, CC BY</p>
       {error && <p className="player-error">Impossibile caricare il video. Controlla la connessione.</p>}
       {state.time > 1 && state.time < 12 && (
         <button className="skip" onClick={() => { video.current!.currentTime = 12; }}>Salta intro</button>

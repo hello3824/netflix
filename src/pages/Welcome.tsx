@@ -5,7 +5,7 @@ const FAQ = [
   ['Che cos\'è questo sito?', 'Un progetto didattico che riproduce l\'interfaccia di Netflix. Non è Netflix e non è affiliato.'],
   ['Quanto costa?', 'Niente. Non ci sono abbonamenti né pagamenti.'],
   ['Devo registrarmi?', 'No. Non si chiedono email né password: scegli un profilo ed entri.'],
-  ['Cosa posso guardare?', 'Puoi sfogliare il catalogo. Il player riproduce un filmato libero, il trailer di Sintel.'],
+  ['Cosa posso guardare?', 'Puoi sfogliare il catalogo. Il player riproduce un filmato libero, Big Buck Bunny.'],
 ];
 
 export default function Welcome() {
