@@ -56,21 +56,43 @@ export const continueWatching = (progress: Record<number, Progress>) =>
     .sort(([, a], [, b]) => b.at - a.at)
     .map(([id]) => Number(id));
 
+const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+
+/** Il valore salvato vale solo se ha la stessa forma del ripiego (elenco, oggetto o testo). */
+const sameShape = (value: unknown, fallback: unknown) =>
+  Array.isArray(fallback) ? Array.isArray(value)
+    : isObject(fallback) ? isObject(value)
+    : fallback === null ? value === null || typeof value === 'string'
+    : typeof value === typeof fallback;
+
 export function read<T>(store: Pick<Storage, 'getItem'>, key: string, fallback: T): T {
   try {
     const raw = store.getItem(key);
-    return raw === null ? fallback : (JSON.parse(raw) as T);
+    const value: unknown = raw === null ? undefined : JSON.parse(raw);
+    return sameShape(value, fallback) ? (value as T) : fallback;
   } catch {
     return fallback;
   }
 }
 
+/** Completa e ripara i dati di un profilo, campo per campo. */
+export function sanitizeProfile(raw: unknown): ProfileData {
+  const data = emptyProfile();
+  if (!isObject(raw)) return data;
+  for (const key of Object.keys(data) as (keyof ProfileData)[]) {
+    if (sameShape(raw[key], data[key])) Object.assign(data, { [key]: raw[key] });
+  }
+  data.history = data.history.filter(isObject);
+  data.settings = { ...emptyProfile().settings, ...data.settings };
+  return data;
+}
+
 /** Porta nel primo profilo lista e voti salvati dalla versione senza React. */
 export function legacyProfile(store: Pick<Storage, 'getItem'>): ProfileData {
-  const list = read<{ id: number | string }[]>(store, 'netflix-mylist', [])
-    .map((x) => Number(x.id))
+  const list = read<unknown[]>(store, 'netflix-mylist', [])
+    .map((x) => (isObject(x) ? Number(x.id) : NaN))
     .filter(Number.isFinite);
-  const stars = read<Record<string, string | number>>(store, 'netflix-ratings', {});
+  const stars = read<Record<string, unknown>>(store, 'netflix-ratings', {});
   const ratings = Object.fromEntries(
     Object.entries(stars).map(([id, v]): [number, Rating] => {
       const n = Number(v);

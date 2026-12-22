@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { byId, match, similar, type Title } from '../lib/catalog';
 import { useEpisodes } from '../lib/episodes';
 import { episodeKey } from '../lib/storage';
@@ -12,6 +12,8 @@ export default function Modal() {
   const [params, setParams] = useSearchParams();
   const title = byId(Number(params.get('titolo')));
   const id = title?.id;
+  const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     document.body.classList.toggle('locked', Boolean(id));
@@ -21,9 +23,10 @@ export default function Modal() {
   if (!title) return null;
 
   const close = () => {
+    if (location.state?.modal) return navigate(-1);
     const next = new URLSearchParams(params);
     next.delete('titolo');
-    setParams(next);
+    setParams(next, { replace: true });
   };
 
   return <Detail key={title.id} title={title} close={close} />;

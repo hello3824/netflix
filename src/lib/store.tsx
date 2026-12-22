@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import {
-  emptyProfile, episodeKey, legacyProfile, read, remember, toggle,
+  emptyProfile, episodeKey, legacyProfile, read, remember, sanitizeProfile, toggle,
   type ProfileData, type Progress, type Rating, type Settings,
 } from './storage';
 
@@ -32,29 +32,41 @@ interface Store extends ProfileData {
   reset: () => void;
   toggleList: (id: number) => void;
   rate: (id: number, rating: Rating) => void;
-  saveProgress: (id: number, progress: Progress) => void;
+  /** `upNext`: l'episodio da riprendere quando quello appena visto è finito */
+  saveProgress: (id: number, progress: Progress, upNext?: { season: number; episode: number }) => void;
 }
 
 const Context = createContext<Store | null>(null);
 
-function usePersisted<T>(key: string, fallback: () => T) {
+function usePersisted<T>(key: string, fallback: () => T, shared = true) {
   const [value, setValue] = useState<T>(() => read(localStorage, key, fallback()));
   useEffect(() => {
     localStorage.setItem(key, JSON.stringify(value));
   }, [key, value]);
+  // tiene allineate due schede aperte, per non sovrascriversi a vicenda
+  useEffect(() => {
+    if (!shared) return;
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === key && e.newValue) setValue((current) => read(localStorage, key, current));
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, [key, shared]);
   return [value, setValue] as const;
 }
 
 export function StoreProvider({ children }: { children: ReactNode }) {
-  const [profileId, setProfileId] = usePersisted<string | null>('nf-profile', () => null);
-  const [profiles, setProfiles] = usePersisted<Profile[]>('nf-profiles', () => DEFAULT_PROFILES);
+  const [profileId, setProfileId] = usePersisted<string | null>('nf-profile', () => null, false);
+  const [stored, setProfiles] = usePersisted<Profile[]>('nf-profiles', () => DEFAULT_PROFILES);
+  const valid = stored.filter((p) => p && typeof p.id === 'string' && typeof p.name === 'string');
+  const profiles = valid.length ? valid : DEFAULT_PROFILES;
   const [all, setAll] = usePersisted<Record<string, ProfileData>>('nf-data-v2', () => ({ p1: legacyProfile(localStorage) }));
 
   const actions = useMemo(() => {
     const update = (change: (data: ProfileData) => Partial<ProfileData>) =>
       setAll((every) => {
         if (!profileId) return every;
-        const current = every[profileId] ?? emptyProfile();
+        const current = sanitizeProfile(every[profileId]);
         return { ...every, [profileId]: { ...current, ...change(current) } };
       });
     return {
@@ -74,11 +86,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       },
       toggleList: (id: number) => update((d) => ({ list: toggle(d.list, id) })),
       rate: (id: number, rating: Rating) => update((d) => ({ ratings: { ...d.ratings, [id]: rating } })),
-      saveProgress: (id: number, progress: Progress) =>
+      saveProgress: (id: number, progress: Progress, upNext?: { season: number; episode: number }) =>
         update((d) => {
           const { season, episode, time, duration, at } = progress;
           return {
-            progress: { ...d.progress, [id]: progress },
+            progress: { ...d.progress, [id]: upNext ? { ...progress, ...upNext, time: 0 } : progress },
             history: remember(d.history, { id, at, season, episode }),
             episodes: season && episode
               ? { ...d.episodes, [episodeKey(id, season, episode)]: time / duration }
@@ -100,7 +112,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, [profileId, setAll, setProfileId, setProfiles]);
 
   // unione con i valori vuoti: i dati salvati prima non hanno tutti i campi
-  const data = { ...emptyProfile(), ...(profileId ? all[profileId] : undefined) };
+  const data = sanitizeProfile(profileId ? all[profileId] : undefined);
   const value = { ...data, ...actions, profiles, profile: profiles.find((p) => p.id === profileId) };
 
   return <Context.Provider value={value}>{children}</Context.Provider>;

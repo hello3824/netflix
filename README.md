@@ -32,7 +32,8 @@ Serve Node 20.19 o successivo.
 ```bash
 npm install
 npm run dev      # sviluppo
-npm test         # test
+npm test         # test unitari
+npm run test:e2e # test nel browser (serve Google Chrome)
 npm run build    # build in dist/
 npm run preview  # prova la build
 ```

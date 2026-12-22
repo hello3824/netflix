@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import episodes from '../src/data/episodes.json';
 import { catalog, featured, match, search, similar } from '../src/lib/catalog';
-import { continueWatching, emptyProfile, legacyProfile, read, remember, toggle } from '../src/lib/storage';
+import { continueWatching, emptyProfile, legacyProfile, read, remember, sanitizeProfile, toggle } from '../src/lib/storage';
 
 const store = (data: Record<string, string>) => ({ getItem: (key: string) => data[key] ?? null });
 
@@ -59,6 +59,16 @@ describe('salvataggio', () => {
 
   it('ignora dati corrotti', () => {
     expect(read(store({ a: '{' }), 'a', 7)).toBe(7);
+  });
+
+  it('ripiega se i dati hanno la forma sbagliata', () => {
+    expect(read(store({ a: 'null' }), 'a', [1])).toEqual([1]);
+    expect(read(store({ a: '{}' }), 'a', [1])).toEqual([1]);
+    expect(legacyProfile(store({ 'netflix-mylist': '[null]', 'netflix-ratings': 'null' }))).toEqual(emptyProfile());
+    expect(sanitizeProfile({ list: 'x', history: [null], settings: { autoNext: false } })).toEqual({
+      ...emptyProfile(),
+      settings: { autoNext: false, previews: true },
+    });
   });
 
   it('recupera lista e voti della versione precedente', () => {

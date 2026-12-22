@@ -11,7 +11,7 @@ const FAQ = [
 export default function Welcome() {
   const navigate = useNavigate();
   return (
-    <div className="welcome">
+    <main className="welcome">
       <header>
         <div className="wall" aria-hidden="true">
           {[...catalog, ...catalog].slice(0, 72).map((t, i) => <img key={i} src={t.poster} alt="" loading="lazy" />)}
@@ -32,6 +32,6 @@ export default function Welcome() {
           </details>
         ))}
       </section>
-    </div>
+    </main>
   );
 }

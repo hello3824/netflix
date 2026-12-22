@@ -11,13 +11,13 @@ export default function Browse({ type }: { type: Title['type'] }) {
 
   return (
     <>
-      <div className="subnav">
+      <section className="subnav" aria-label={`Generi di ${heading}`}>
         <h1>{heading}</h1>
         <select value="" aria-label="Generi" onChange={(e) => navigate(`${genrePath(e.target.value)}?tipo=${type}`)}>
           <option value="" disabled>Generi</option>
           {genresOf(all).map((g) => <option key={g}>{g}</option>)}
         </select>
-      </div>
+      </section>
       <Billboard title={featured(all)} />
       <main className="rows overlap">
         {type === 'serie' && <Row heading="Top 10 serie TV" titles={topRated(all)} ranked />}

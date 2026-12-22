@@ -1,16 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
-import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import Icon from '../components/Icon';
 import Art from '../components/Art';
 import { byId, similar } from '../lib/catalog';
 import { useEpisodes } from '../lib/episodes';
+import { episodeKey } from '../lib/storage';
 import { useStore } from '../lib/store';
 
 // Video dimostrativo libero: trailer di Sintel, Blender Foundation, CC BY 3.0
 const SOURCE = 'https://download.blender.org/durian/trailer/sintel_trailer-720p.mp4';
-
-// Sopravvive al cambio di episodio, che rimonta il player
-let autoPlayed = 0;
 
 const SUBTITLES = `${import.meta.env.BASE_URL}sottotitoli-demo.vtt`;
 
@@ -19,20 +17,20 @@ const clock = (s: number) =>
 
 export default function Watch() {
   const { id } = useParams();
-  const [params] = useSearchParams();
   const title = byId(Number(id));
   if (!title) return <Navigate to="/" replace />;
-  return <Player key={`${id}-${params}`} id={title.id} />;
+  return <Player key={title.id} id={title.id} />;
 }
 
 function Player({ id }: { id: number }) {
   const title = byId(id)!;
-  const { progress, saveProgress, settings } = useStore();
+  const { progress, saveProgress, settings, episodes: watched } = useStore();
+  const location = useLocation();
   const [params, setParams] = useSearchParams();
   const navigate = useNavigate();
   const episodes = useEpisodes(title.type === 'serie' ? id : undefined);
   const video = useRef<HTMLVideoElement>(null);
-  const screen = useRef<HTMLDivElement>(null);
+  const screen = useRef<HTMLElement>(null);
   const hide = useRef(0);
   const saved = useRef(progress[id]);
   const [state, setState] = useState({ playing: false, time: 0, duration: 0, muted: false, volume: 1 });
@@ -44,6 +42,9 @@ function Player({ id }: { id: number }) {
   const [subtitles, setSubtitles] = useState(false);
   const [ended, setEnded] = useState(false);
   const [countdown, setCountdown] = useState(10);
+  const [ready, setReady] = useState(false);
+  // episodi partiti da soli di fila
+  const autoPlayed = useRef(0);
 
   const season = Number(params.get('s')) || saved.current?.season || (title.type === 'serie' ? 1 : undefined);
   const number = Number(params.get('e')) || saved.current?.episode || (title.type === 'serie' ? 1 : undefined);
@@ -56,21 +57,49 @@ function Player({ id }: { id: number }) {
     setState({ playing: !v.paused, time: v.currentTime, duration: v.duration || 0, muted: v.muted, volume: v.volume });
   };
 
-  const store = () => {
-    const v = video.current;
-    if (v?.duration) saveProgress(id, { time: v.currentTime, duration: v.duration, at: Date.now(), season, episode: number });
+  const store = (v = video.current) => {
+    if (!v?.duration) return;
+    const finished = v.currentTime / v.duration >= 0.95;
+    saveProgress(
+      id,
+      { time: v.currentTime, duration: v.duration, at: Date.now(), season, episode: number },
+      finished && next ? { season: next.season, episode: next.number } : undefined,
+    );
   };
+  const latest = useRef(store);
+  latest.current = store;
 
-  const onLoaded = () => {
-    const v = video.current!;
-    const last = saved.current;
-    if (last && last.season === season && last.episode === number && last.time < last.duration * 0.95) v.currentTime = last.time;
+  const stillThere = autoPlayed.current >= 3;
+
+  // All'avvio e a ogni cambio di episodio: riparte da dove si era arrivati.
+  // Il video resta lo stesso, così non si perdono schermo intero, velocità e sottotitoli.
+  useEffect(() => {
+    const v = video.current;
+    if (!ready || !v) return;
+    const last = progress[id];
+    const same = last && last.season === season && last.episode === number;
+    const fraction = same
+      ? last.time / last.duration
+      : season && number ? watched[episodeKey(id, season, number)] ?? 0 : 0;
+    v.currentTime = fraction < 0.95 ? fraction * v.duration : 0;
+    setEnded(false);
     if (!stillThere) v.play().catch(() => undefined);
     sync();
-  };
+  }, [ready, season, number]);
+
+  // Salva anche uscendo con il tasto Indietro del browser o chiudendo la scheda
+  useEffect(() => {
+    const node = video.current;
+    const save = () => latest.current(node);
+    window.addEventListener('pagehide', save);
+    return () => {
+      window.removeEventListener('pagehide', save);
+      save();
+    };
+  }, []);
 
   const toggle = () => {
-    autoPlayed = 0;
+    autoPlayed.current = 0;
     if (video.current!.paused) {
       setEnded(false);
       void video.current!.play();
@@ -80,7 +109,12 @@ function Player({ id }: { id: number }) {
   const mute = () => { video.current!.muted = !video.current!.muted; };
   const fullscreen = () =>
     document.fullscreenElement ? void document.exitFullscreen() : void screen.current!.requestFullscreen?.();
-  const back = () => { store(); navigate(-1); };
+  const back = () => {
+    store();
+    // su un link diretto non c'è una pagina precedente dentro l'app
+    if (location.key === 'default') navigate('/', { replace: true });
+    else navigate(-1);
+  };
 
   const wake = () => {
     setVisible(true);
@@ -95,7 +129,10 @@ function Player({ id }: { id: number }) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement) return;
+      const target = e.target as HTMLElement;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      // lo spazio su un pulsante raggiunto da tastiera deve premerlo
+      if (e.key === ' ' && target.matches('button:focus-visible')) return;
       const actions: Record<string, () => void> = {
         ' ': toggle, k: toggle, ArrowLeft: () => skip(-10), ArrowRight: () => skip(10), m: mute, f: fullscreen, Escape: back,
       };
@@ -113,11 +150,9 @@ function Player({ id }: { id: number }) {
   const playEpisode = (s: number, e: number, automatic = false) => {
     store();
     // conta gli episodi partiti da soli, per chiedere "Stai ancora guardando?"
-    autoPlayed = automatic ? autoPlayed + 1 : 0;
+    autoPlayed.current = automatic ? autoPlayed.current + 1 : 0;
     setParams({ s: String(s), e: String(e) }, { replace: true });
   };
-  const stillThere = autoPlayed >= 3;
-
   useEffect(() => {
     if (!ended || !next || !settings.autoNext) return;
     if (countdown === 0) {
@@ -138,12 +173,12 @@ function Player({ id }: { id: number }) {
   };
 
   return (
-    <div ref={screen} className={visible || !state.playing || panel || menu ? 'player' : 'player idle'} onMouseMove={wake} onTouchStart={wake}>
+    <main ref={screen} className={visible || !state.playing || panel || menu ? 'player' : 'player idle'} onMouseMove={wake} onTouchStart={wake}>
       <video ref={video} src={SOURCE} playsInline onClick={toggle} onDoubleClick={fullscreen}
-        onLoadedMetadata={onLoaded} onPlay={sync} onPause={() => { sync(); store(); }}
+        onLoadedMetadata={() => setReady(true)} onPlay={() => { setEnded(false); sync(); }} onSeeking={() => setEnded(false)} onPause={() => { sync(); store(); }}
         onTimeUpdate={() => { sync(); if (Math.floor(video.current!.currentTime) % 5 === 0) store(); }}
         onVolumeChange={sync} onError={() => setError(true)}
-        onEnded={() => { store(); setEnded(true); setMenu(false); setPanel(false); }}>
+        onEnded={() => { store(); setCountdown(10); setEnded(true); setMenu(false); setPanel(false); }}>
         <track kind="subtitles" srcLang="it" label="Italiano (dimostrativi)" src={SUBTITLES} />
       </video>
 
@@ -165,7 +200,7 @@ function Player({ id }: { id: number }) {
             <button className="btn primary" onClick={() => playEpisode(next.season, next.number)}>
               <Icon name="play" /> Riproduci
             </button>
-            <button className="btn" onClick={() => setEnded(false)}>Guarda i titoli di coda</button>
+            <button className="btn" onClick={() => setEnded(false)}>Annulla</button>
           </div>
         </div>
       )}
@@ -241,6 +276,6 @@ function Player({ id }: { id: number }) {
           <button aria-label="Schermo intero" onClick={fullscreen}><Icon name="full" /></button>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

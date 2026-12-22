@@ -1,14 +1,17 @@
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import type { Title } from '../lib/catalog';
 import { useStore } from '../lib/store';
 import Icon from './Icon';
 
 export function useOpenTitle() {
   const [params, setParams] = useSearchParams();
+  const location = useLocation();
   return (id: number) => {
+    // da una scheda all'altra si sostituisce la voce, così Indietro chiude
+    const open = params.has('titolo');
     const next = new URLSearchParams(params);
     next.set('titolo', String(id));
-    setParams(next);
+    setParams(next, { replace: open, state: open ? location.state : { modal: true } });
   };
 }
 
