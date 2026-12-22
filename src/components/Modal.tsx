@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { byId, match, similar, type Title } from '../lib/catalog';
 import { useEpisodes } from '../lib/episodes';
+import { episodeKey } from '../lib/storage';
 import { useStore } from '../lib/store';
 import { ListButton, Thumbs, useOpenTitle, usePlay } from './Actions';
 import Art, { Img } from './Art';
@@ -29,7 +30,7 @@ export default function Modal() {
 }
 
 function Detail({ title, close }: { title: Title; close: () => void }) {
-  const { ratings, list, progress } = useStore();
+  const { ratings, list, progress, episodes: watched } = useStore();
   const play = usePlay();
   const dialog = useRef<HTMLDialogElement>(null);
   const episodes = useEpisodes(title.type === 'serie' ? title.id : undefined);
@@ -94,7 +95,13 @@ function Detail({ title, close }: { title: Title; close: () => void }) {
                 <li key={e.number}>
                   <button onClick={() => play(title.id, e.season, e.number)}>
                     <span className="number">{e.number}</span>
-                    <span className="still"><Img src={e.image} title={title.title} /><Icon name="play" /></span>
+                    <span className="still">
+                      <Img src={e.image} title={title.title} />
+                      <Icon name="play" />
+                      {watched[episodeKey(title.id, e.season, e.number)] > 0 && (
+                        <span className="seen" style={{ width: `${watched[episodeKey(title.id, e.season, e.number)] * 100}%` }} />
+                      )}
+                    </span>
                     <span className="episode-name">{e.name}</span>
                     <span className="runtime">{e.runtime ? `${e.runtime} min` : ''}</span>
                   </button>

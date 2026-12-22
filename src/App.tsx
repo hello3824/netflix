@@ -1,23 +1,35 @@
-import { useEffect } from 'react';
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Route, Routes, useLocation } from 'react-router-dom';
+import Intro from './components/Intro';
 import Modal from './components/Modal';
+import TabBar from './components/TabBar';
 import Navbar from './components/Navbar';
 import { StoreProvider, useStore } from './lib/store';
 import Browse from './pages/Browse';
 import { Genre, MyList, News, Search } from './pages/Gallery';
 import Home from './pages/Home';
+import Account from './pages/Account';
 import Profiles from './pages/Profiles';
+import Welcome from './pages/Welcome';
+import NotFound from './pages/NotFound';
 import Watch from './pages/Watch';
 
 function Layout() {
   const { profile } = useStore();
   const { pathname } = useLocation();
+  // l'intro parte solo quando si sceglie un profilo, non a ogni ricarica
+  const [seen, setSeen] = useState(profile?.id);
+  useEffect(() => {
+    if (!profile) setSeen(undefined);
+  }, [profile]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
+  if (pathname === '/benvenuto') return <Welcome />;
   if (!profile) return <Profiles />;
+  if (seen !== profile.id) return <Intro onDone={() => setSeen(profile.id)} />;
 
   if (pathname.startsWith('/guarda/')) {
     return (
@@ -38,9 +50,11 @@ function Layout() {
         <Route path="/lista" element={<MyList />} />
         <Route path="/genere/:genre" element={<Genre />} />
         <Route path="/cerca" element={<Search />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="/account" element={<Account />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
       <Modal />
+      <TabBar />
       <footer>
         <p>Progetto didattico, non affiliato a Netflix.</p>
         <p>

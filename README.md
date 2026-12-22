@@ -10,7 +10,10 @@ Interfaccia di streaming in stile Netflix, realizzata con React, TypeScript e Vi
 - Player a schermo intero: avanzamento salvato, salti di 10 secondi, salta intro, episodio successivo, scorciatoie (spazio, frecce, M, F, Esc)
 - Scheda titolo con episodi per stagione, titoli simili e informazioni
 - Voto con i pollici e percentuale di corrispondenza calcolata sui propri gusti
-- Ricerca, notifiche, menu profilo, layout per telefono
+- Ricerca, notifiche, menu profilo, profili da aggiungere ed eliminare
+- Pagina di benvenuto, intro animata, pagina Account con cronologia, voti e preferenze
+- Sottotitoli dimostrativi, velocità, conto alla rovescia dell'episodio successivo, "Stai ancora guardando?"
+- Barra in basso su telefono e app installabile
 
 Il player mostra sempre lo stesso video dimostrativo: il trailer di Sintel (Blender Foundation, CC BY 3.0).
 
@@ -35,6 +38,10 @@ npm run preview  # prova la build
 ```
 
 L'app usa `HashRouter` e percorsi relativi: `dist/` si può pubblicare su un qualsiasi hosting statico, GitHub Pages compreso.
+
+## Pubblicazione
+
+Il workflow `.github/workflows/pages.yml` pubblica `main` su GitHub Pages. Va attivato una volta da Settings, Pages, Source: GitHub Actions.
 
 ## Struttura
 

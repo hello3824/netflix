@@ -9,13 +9,42 @@ export interface Progress {
   episode?: number;
 }
 
+export interface Watched {
+  id: number;
+  at: number;
+  season?: number;
+  episode?: number;
+}
+
+export interface Settings {
+  autoNext: boolean;
+  previews: boolean;
+}
+
 export interface ProfileData {
   list: number[];
   ratings: Record<number, Rating>;
   progress: Record<number, Progress>;
+  /** Frazione vista di ogni episodio, chiave "id:stagione:numero" */
+  episodes: Record<string, number>;
+  history: Watched[];
+  settings: Settings;
 }
 
-export const emptyProfile = (): ProfileData => ({ list: [], ratings: {}, progress: {} });
+export const emptyProfile = (): ProfileData => ({
+  list: [],
+  ratings: {},
+  progress: {},
+  episodes: {},
+  history: [],
+  settings: { autoNext: true, previews: true },
+});
+
+export const episodeKey = (id: number, season: number, episode: number) => `${id}:${season}:${episode}`;
+
+/** Aggiorna la cronologia: una voce per titolo o episodio, la più recente in cima. */
+export const remember = (history: Watched[], entry: Watched, limit = 100) =>
+  [entry, ...history.filter((h) => h.id !== entry.id || h.season !== entry.season || h.episode !== entry.episode)].slice(0, limit);
 
 export const toggle = (list: number[], id: number) =>
   list.includes(id) ? list.filter((x) => x !== id) : [id, ...list];
@@ -48,5 +77,5 @@ export function legacyProfile(store: Pick<Storage, 'getItem'>): ProfileData {
       return [Number(id), n >= 5 ? 2 : n >= 4 ? 1 : n >= 1 && n <= 2 ? -1 : 0];
     }),
   );
-  return { list, ratings, progress: {} };
+  return { ...emptyProfile(), list, ratings };
 }

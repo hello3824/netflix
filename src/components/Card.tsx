@@ -8,14 +8,14 @@ import Icon from './Icon';
 
 export default function Card({ title, rank }: { title: Title; rank?: number }) {
   const open = useOpenTitle();
-  const { progress } = useStore();
+  const { progress, settings } = useStore();
   const [preview, setPreview] = useState<DOMRect | null>(null);
   const card = useRef<HTMLDivElement>(null);
   const timer = useRef(0);
   const done = progress[title.id];
 
   const enter = () => {
-    if (!matchMedia('(hover: hover) and (min-width: 860px)').matches) return;
+    if (!settings.previews || !matchMedia('(hover: hover) and (min-width: 860px)').matches) return;
     timer.current = window.setTimeout(() => setPreview(card.current!.getBoundingClientRect()), 450);
   };
   const cancel = () => clearTimeout(timer.current);

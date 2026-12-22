@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import episodes from '../src/data/episodes.json';
 import { catalog, featured, match, search, similar } from '../src/lib/catalog';
-import { continueWatching, legacyProfile, read, toggle } from '../src/lib/storage';
+import { continueWatching, emptyProfile, legacyProfile, read, remember, toggle } from '../src/lib/storage';
 
 const store = (data: Record<string, string>) => ({ getItem: (key: string) => data[key] ?? null });
 
@@ -63,6 +63,12 @@ describe('salvataggio', () => {
 
   it('recupera lista e voti della versione precedente', () => {
     const old = store({ 'netflix-mylist': '[{"id":"3"}]', 'netflix-ratings': '{"3":"5","4":"1"}' });
-    expect(legacyProfile(old)).toEqual({ list: [3], ratings: { 3: 2, 4: -1 }, progress: {} });
+    expect(legacyProfile(old)).toEqual({ ...emptyProfile(), list: [3], ratings: { 3: 2, 4: -1 } });
+  });
+
+  it('tiene in cronologia una voce per episodio, la più recente in cima', () => {
+    const first = remember([], { id: 1, at: 1, season: 1, episode: 1 });
+    const second = remember(first, { id: 1, at: 2, season: 1, episode: 2 });
+    expect(remember(second, { id: 1, at: 3, season: 1, episode: 1 }).map((h) => [h.episode, h.at])).toEqual([[1, 3], [2, 2]]);
   });
 });

@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import Icon from '../components/Icon';
-import { useStore } from '../lib/store';
+import { COLORS, MAX_PROFILES, useStore } from '../lib/store';
 
 export default function Profiles() {
-  const { profiles, selectProfile, renameProfile } = useStore();
+  const { profiles, selectProfile, editProfile, addProfile, deleteProfile } = useStore();
   const [managing, setManaging] = useState(false);
   return (
     <main className="profiles">
@@ -13,10 +13,14 @@ export default function Profiles() {
           <li key={p.id}>
             {managing ? (
               <>
-                <span className="avatar big" style={{ background: p.color }}><Icon name="edit" /></span>
+                <button className="avatar big" style={{ background: p.color }} aria-label={`Cambia colore di ${p.name}`}
+                  onClick={() => editProfile(p.id, { color: COLORS[(COLORS.indexOf(p.color) + 1) % COLORS.length] })}>
+                  <Icon name="edit" />
+                </button>
                 <input value={p.name} maxLength={20} aria-label="Nome del profilo"
-                  onChange={(e) => renameProfile(p.id, e.target.value)}
-                  onBlur={(e) => !e.target.value.trim() && renameProfile(p.id, 'Profilo')} />
+                  onChange={(e) => editProfile(p.id, { name: e.target.value })}
+                  onBlur={(e) => !e.target.value.trim() && editProfile(p.id, { name: 'Profilo' })} />
+                {profiles.length > 1 && <button className="delete" onClick={() => deleteProfile(p.id)}>Elimina</button>}
               </>
             ) : (
               <button onClick={() => selectProfile(p.id)}>
@@ -26,6 +30,14 @@ export default function Profiles() {
             )}
           </li>
         ))}
+        {profiles.length < MAX_PROFILES && (
+          <li>
+            <button onClick={addProfile}>
+              <span className="avatar big add"><Icon name="plus" /></span>
+              Aggiungi profilo
+            </button>
+          </li>
+        )}
       </ul>
       <button className={managing ? 'manage done' : 'manage'} onClick={() => setManaging(!managing)}>
         {managing ? 'Fine' : 'Gestisci profili'}

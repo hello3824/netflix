@@ -39,7 +39,7 @@ export default function Navbar() {
 
   const onSearch = (value: string) => {
     if (value) navigate(`/cerca?q=${encodeURIComponent(value)}`, { replace: pathname === '/cerca' });
-    else navigate('/');
+    else navigate('/', { replace: true });
   };
 
   return (
@@ -79,6 +79,8 @@ export default function Navbar() {
             </button>
           ))}
           <button onClick={() => selectProfile(null)}><Icon name="edit" /> Gestisci profili</button>
+          <button onClick={() => navigate('/account')}>Account</button>
+          <button onClick={() => { selectProfile(null); navigate('/benvenuto'); }}>Esci da Netflix</button>
         </div>
       </div>
     </nav>
