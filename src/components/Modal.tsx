@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
-import { byId, match, similar, type Title } from '../lib/catalog';
+import { byId, extras, match, similar, type Title } from '../lib/catalog';
 import { useEpisodes } from '../lib/episodes';
 import { qualityLabel } from '../lib/media';
 import { episodeKey } from '../lib/storage';
 import { useStore } from '../lib/store';
 import { ListButton, Thumbs, useOpenTitle, usePlay } from './Actions';
 import Art, { Img, lettered } from './Art';
+import Clips from './Clips';
 import Icon from './Icon';
 
 export default function Modal() {
@@ -71,6 +72,7 @@ function Detail({ title, close }: { title: Title; close: () => void }) {
               <a className="btn download" href={download.download} target="_blank" rel="noreferrer"
                 title={`Scarica il film in ${qualityLabel(download.height)}`}>
                 <Icon name="download" /> Scarica
+                {download.size && <small>{Math.round(download.size / 1e6)} MB</small>}
               </a>
             )}
             <ListButton title={title} />
@@ -102,6 +104,7 @@ function Detail({ title, close }: { title: Title; close: () => void }) {
             {media ? (
               <>
                 <div><dt>Qualità:</dt> <dd>{media.sources.map((s) => qualityLabel(s.height)).join(', ')}</dd></div>
+                {media.audio && <div><dt>Audio:</dt> <dd>{media.audio}</dd></div>}
                 <div><dt>Sottotitoli:</dt> <dd>{media.subtitles.map((s) => s.label).join(', ') || 'N/D'}</dd></div>
               </>
             ) : (
@@ -137,6 +140,13 @@ function Detail({ title, close }: { title: Title; close: () => void }) {
                 </li>
               ))}
             </ol>
+          </section>
+        )}
+
+        {extras.films[title.id] && (
+          <section>
+            <h3>Trailer e altro</h3>
+            <Clips clips={extras.films[title.id]} />
           </section>
         )}
 

@@ -1,5 +1,6 @@
 // Film liberi di Blender (video.blender.org) per il catalogo: scrive src/data/blender.json.
-//   npm run blender -- <movies.json>
+//   npm run blender                    legge il sito con tools/blender-client e aggiorna anche src/data/extras.json
+//   npm run blender -- <movies.json>   usa un elenco di record già salvato
 // L'ingresso è un elenco di record nella forma di movies[] di PeerTube già normalizzata:
 //   uuid, shortUUID, licence: { id }, description, durationSeconds, downloadEnabled,
 //   mp4Web: [{ height, fileUrl }], captions: [{ language, fileUrl }], chapters, storyboard, thumbnails
@@ -10,6 +11,7 @@ import { existsSync, realpathSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
+import { fetchFilms, PeerTubeClient } from '../tools/blender-client/api_client.js';
 
 // Il film caricato due volte sull'istanza: si tiene la versione 4K a 60 fps (6402b77c)
 const DUPLICATES = ['bf1f3fb5-b119-4f9f-9930-8e20e892b898'];
@@ -62,7 +64,7 @@ const CURATED = {
   },
   '7b2eff2a-35f2-4403-9d88-d0dd6e4b5ba1': {
     id: 9010, slug: 'the-daily-dweebs', title: 'The Daily Dweebs', year: 2017, genres: ['Commedia'],
-    author: 'Blender Animation Studio', makers: ['Hjalti Hjalmarsson'], frame: 25,
+    author: 'Blender Animation Studio', makers: ['Hjalti Hjalmarsson'], cast: ['Devin Compton', 'Hjalti Hjalmarsson'], frame: 25,
     overview: 'L\'episodio pilota di una serie sulle marachelle di Dixey, un animale domestico nella periferia americana degli anni Cinquanta.',
   },
   '8533ea43-4271-4a57-9694-e9d0b35e1aa1': {
@@ -140,12 +142,13 @@ function sourcesOf({ uuid, mp4Web = [], downloadEnabled }) {
   return mp4Web
     .filter((f) => f.height > 0 && safe(f.fileUrl) && f.fileUrl.endsWith('.mp4'))
     .sort((a, b) => b.height - a.height)
-    .map(({ height, fileUrl, fileDownloadUrl }) => ({
+    .map(({ height, fileUrl, fileDownloadUrl, size, sizeBytes }) => ({
       height,
       src: fileUrl,
       // solo dove il sito lo consente; l'indirizzo di PeerTube usa l'uuid del video e l'altezza
       ...(downloadEnabled === true && {
         download: safe(fileDownloadUrl) ? fileDownloadUrl : `https://video.blender.org/download/web-videos/${uuid}-${height}.mp4`,
+        ...((size ?? sizeBytes) > 0 && { size: size ?? sizeBytes }),
       }),
     }));
 }
@@ -225,6 +228,7 @@ export function buildTitles(records) {
       media: {
         duration: record.durationSeconds,
         sources,
+        ...(/^[a-z]{2,3}$/.test(record.language?.id) && { audio: languageLabel(record.language.id) }),
         subtitles: subtitlesOf(record),
         chapters: chaptersOf(record),
         ...(storyboard && { storyboard }),
@@ -246,6 +250,86 @@ export const creditsOf = (titles) => [
   '',
 ].join('\n');
 
+// Video del canale che non sono film: dietro le quinte (legati al loro film) e teaser (film: null)
+const EXTRAS = {
+  '6a12c7a4-6c0f-46db-a5fd-e212a83661f8': { film: '0eb052d0-fd51-43e6-aa33-ecdbf77a5d40', title: 'Dietro le quinte di Sintel', author: 'Ali Boubred' },
+  '515fa4ff-7038-42a3-9e1b-ef7154bd7398': { film: '23f3ef79-15dc-44c5-aa45-cf92e78a4509', title: 'Dietro le quinte di Caminandes: Llamigos', author: 'Maaike Kleverlaan' },
+  'c163ae1a-0bb4-4a91-bd66-e14e131e07bb': { film: '1ba07bbb-1456-4293-99a6-833fa450eda0', title: 'Dietro le quinte di Singularity', author: 'Harukaze Legouge' },
+  'd06afb85-ecea-4df6-be75-005a7954a93c': { film: '04da454b-9893-4184-98f3-248d00625efe', title: 'Dietro le quinte di Charge', author: 'Haru Legogue' },
+  '7ad3cbee-fe5f-41c2-93ea-b108986939f4': { film: null, title: 'OVERGROWN | Teaser', author: 'Blender Studio' },
+};
+
+/** Dal formato del client a quello letto da buildTitles. */
+export const toRecord = (film) => ({
+  uuid: film.uuid,
+  shortUUID: film.shortUUID,
+  licence: film.licence,
+  language: film.language,
+  description: film.description ?? '',
+  durationSeconds: film.duration,
+  downloadEnabled: film.downloadEnabled,
+  mp4Web: film.mp4Files.filter((f) => f.hasVideo),
+  captions: (film.subtitles ?? []).map((s) => ({ language: s.language, fileUrl: s.vttUrl })),
+  chapters: film.chapters ?? [],
+  storyboard: film.storyboard && {
+    fileUrl: film.storyboard.url,
+    totalWidth: film.storyboard.totalWidth,
+    totalHeight: film.storyboard.totalHeight,
+    spriteWidth: film.storyboard.tileWidth,
+    spriteHeight: film.storyboard.tileHeight,
+    spriteDuration: film.storyboard.intervalSeconds,
+  },
+  thumbnails: film.thumbnails.map((t) => ({ width: t.width, height: t.height, fileUrl: t.url })),
+});
+
+/** I video extra, raggruppati per id del film. Parte pura. */
+export function buildExtras(records) {
+  const films = {};
+  const teasers = [];
+  for (const record of records) {
+    const extra = EXTRAS[record.uuid];
+    const sources = extra && sourcesOf(record);
+    if (!sources?.length) continue;
+    const images = (record.thumbnails ?? []).filter((t) => safe(t.fileUrl) && t.width >= t.height).sort((a, b) => a.width - b.width);
+    const page = /^[A-Za-z0-9]+$/.test(record.shortUUID) ? `w/${record.shortUUID}` : `videos/watch/${record.uuid}`;
+    // la più piccola da 720 in su, altrimenti la migliore che c'è
+    const clip = {
+      title: extra.title,
+      author: extra.author,
+      duration: record.durationSeconds,
+      src: (sources.findLast((s) => s.height >= 720) ?? sources[0]).src,
+      poster: (images.find((t) => t.width >= 480) ?? images.at(-1))?.fileUrl ?? '',
+      license: licenseOf(record),
+      sourceUrl: `https://video.blender.org/${page}`,
+    };
+    const id = extra.film && CURATED[extra.film]?.id;
+    if (id) (films[id] ??= []).push(clip);
+    else teasers.push(clip);
+  }
+  return { films, teasers };
+}
+
+/** Un video con un errore o con una parte non letta: meglio non scrivere che perdere dati in silenzio. */
+function complete(videos) {
+  const broken = videos.filter((v) => v.error || v.warnings?.length).length;
+  if (broken) throw new Error(`Lettura incompleta (${broken} video): i dati salvati non vengono toccati`);
+  return videos;
+}
+
+/** Un elenco salvato: nella forma di movies[] oppure come lo stampa `api_client.js --films`. */
+export function recordsFrom(list) {
+  if (!Array.isArray(list)) throw new Error('Serve un elenco di record, nella forma di movies[] o del client');
+  return complete(list).map((r) => (r.mp4Files ? toRecord(r) : r));
+}
+
+/** Film ed extra presi dal sito. */
+export async function fetchRecords(client = new PeerTubeClient({ log: (message) => console.log(message) })) {
+  const films = complete(await fetchFilms(client, { onProgress: (message) => console.log(message) }));
+  const extras = [];
+  for (const uuid of Object.keys(EXTRAS)) extras.push(await client.getPlayback(uuid));
+  return { films: films.map(toRecord), extras: complete(extras).map(toRecord) };
+}
+
 async function extract({ file, src, time }) {
   const target = fileURLToPath(new URL(`../public/${file}`, import.meta.url));
   if (existsSync(target)) return;
@@ -258,18 +342,18 @@ async function extract({ file, src, time }) {
 }
 
 async function main(input) {
-  if (!input) {
-    console.error('Uso: npm run blender -- <movies.json>');
-    process.exit(1);
-  }
-  const records = JSON.parse(await readFile(input, 'utf8'));
-  if (!Array.isArray(records)) throw new Error('Serve un elenco di record, nella forma di movies[]');
+  const site = input ? null : await fetchRecords();
+  const records = site ? site.films : recordsFrom(JSON.parse(await readFile(input, 'utf8')));
   const { titles, frames, skipped } = buildTitles(records);
+  if (!titles.length) throw new Error('Nessun film riconosciuto: i dati salvati non vengono toccati');
   await mkdir(new URL('../public/blender/', import.meta.url), { recursive: true });
   // una richiesta alla volta, per non pesare sul sito
   for (const frame of frames) await extract(frame);
   await writeFile(new URL('../src/data/blender.json', import.meta.url), `${JSON.stringify(titles, null, 1)}\n`);
   await writeFile(new URL('../public/blender/CREDITI.md', import.meta.url), creditsOf(titles));
+  if (site) {
+    await writeFile(new URL('../src/data/extras.json', import.meta.url), `${JSON.stringify(buildExtras(site.extras), null, 1)}\n`);
+  }
   skipped.forEach((line) => console.log(`Scartato ${line}`));
   console.log(`Film liberi di Blender: ${titles.length} titoli in src/data/blender.json.`);
 }

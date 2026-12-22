@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { buildTitles, creditsOf, licenseOf } from '../scripts/blender.mjs';
+import { buildExtras, buildTitles, creditsOf, fetchRecords, licenseOf, recordsFrom, toRecord } from '../scripts/blender.mjs';
+import clips from '../src/data/extras.json';
 import credits from '../public/blender/CREDITI.md?raw';
 import films from '../src/data/blender.json';
 import { originals, type Title } from '../src/lib/catalog';
@@ -48,7 +49,7 @@ describe('blender.json', () => {
   });
 
   it('offre lo scaricamento solo dove il sito lo consente', () => {
-    expect(named((t) => t.media!.sources.some((s) => s.download))).toEqual(['Charge', 'HERO', 'Sintel', 'WING IT!']);
+    expect(named((t) => !t.media!.sources.some((s) => s.download))).toEqual(['Singularity']);
     for (const { media } of titles) {
       for (const s of media!.sources.filter((x) => x.download)) {
         expect(s.download).toMatch(new RegExp(`^https://video\\.blender\\.org/download/web-videos/[0-9a-f-]{36}-${s.height}\\.mp4$`));
@@ -183,5 +184,64 @@ describe('script blender', () => {
     expect(wide.frames).toEqual([]);
     expect([wide.titles[0].poster, wide.titles[0].backdrop])
       .toEqual(['https://video.blender.org/t/850.jpg', 'https://video.blender.org/t/1920.jpg']);
+  });
+});
+
+describe('dal client al catalogo', () => {
+  const at = (path: string) => `https://video.blender.org/${path}`;
+  const film = (uuid: string) => ({
+    uuid, shortUUID: 'abc', licence: { id: 1, label: 'Attribution' }, language: { id: 'en' }, description: null, duration: 634, downloadEnabled: true,
+    mp4Files: [
+      { height: 720, hasVideo: true, fileUrl: at('a-720.mp4'), fileDownloadUrl: at('download/a-720.mp4'), size: 5000000 },
+      { height: 0, hasVideo: false, fileUrl: at('a-0.mp4') },
+    ],
+    subtitles: [{ language: 'it', vttUrl: at('a-it.vtt') }], chapters: [], thumbnails: [],
+    storyboard: { url: at('s.jpg'), totalWidth: 200, totalHeight: 100, tileWidth: 20, tileHeight: 10, intervalSeconds: 2 },
+  });
+
+  it('converte il formato del client', () => {
+    const [title] = buildTitles([toRecord(film('6402b77c-b61f-4a06-96ca-c8420a2becf4'))]).titles;
+    expect(title.media!.sources).toEqual([{ height: 720, src: at('a-720.mp4'), download: at('download/a-720.mp4'), size: 5000000 }]);
+    expect(title.media!.audio).toBe('Inglese');
+    expect(title.media!.subtitles.map((s) => s.lang)).toEqual(['it']);
+    expect(title.media!.storyboard).toMatchObject({ tileWidth: 20, tileHeight: 10, interval: 2 });
+    expect(title.media!.credit.license).toBe('CC BY');
+  });
+
+  it('mette il dietro le quinte sotto il suo film e il teaser a parte', () => {
+    const result = buildExtras([
+      toRecord(film('6a12c7a4-6c0f-46db-a5fd-e212a83661f8')),
+      toRecord(film('7ad3cbee-fe5f-41c2-93ea-b108986939f4')),
+    ]);
+    expect(Object.keys(result.films)).toEqual([String(titles.find((t) => t.title === 'Sintel')!.id)]);
+    expect(result.teasers.map((c) => c.title)).toEqual(['OVERGROWN | Teaser']);
+  });
+
+  it('accetta il file salvato dal client e rifiuta letture parziali', () => {
+    const saved = film('6402b77c-b61f-4a06-96ca-c8420a2becf4');
+    expect(buildTitles(recordsFrom([saved])).titles).toHaveLength(1);
+    expect(() => recordsFrom([{ ...saved, warnings: ['captions: HTTP 500'] }])).toThrow(/incompleta/);
+    expect(() => recordsFrom([{ uuid: 'x', error: { message: 'no' } }])).toThrow(/incompleta/);
+  });
+
+  it('non va avanti se il sito risponde a metà', async () => {
+    const uuid = '6402b77c-b61f-4a06-96ca-c8420a2becf4';
+    const client = {
+      listChannelPlaylists: async () => ({ total: 1, data: [{ id: 1, displayName: 'Blender Open Movies' }] }),
+      listPlaylistElements: async () => ({ total: 1, data: [{ id: 1, position: 1, video: { uuid } }] }),
+      getPlayback: async () => ({ ...film(uuid), warnings: ['storyboards: HTTP 500'] }),
+    };
+    await expect(fetchRecords(client)).rejects.toThrow(/incompleta/);
+  });
+
+  it('extras.json punta solo a film presenti e al sito', () => {
+    for (const id of Object.keys(clips.films)) expect(titles.some((t) => t.id === Number(id))).toBe(true);
+    const all = [...Object.values(clips.films).flat(), ...clips.teasers];
+    expect(all).toHaveLength(5);
+    for (const clip of all) {
+      expect(clip.src).toMatch(site);
+      expect(clip.poster).toMatch(site);
+      expect(clip.duration).toBeGreaterThan(0);
+    }
   });
 });

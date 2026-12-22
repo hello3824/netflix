@@ -31,11 +31,14 @@ Per gli altri titoli il player mostra un video dimostrativo: Big Buck Bunny (Ble
 
 La licenza è quella indicata nel campo apposito o nominata nella descrizione; altrimenti si legge "Licenza: N/D". Prima di riusare un film controlla la sua pagina.
 
-`src/data/blender.json` si rigenera da un elenco di record dei video (la forma è descritta in testa allo script):
+I dati si rigenerano così:
 
 ```bash
-npm run blender -- movies.json
+npm run blender                  # legge il sito e riscrive blender.json ed extras.json
+npm run blender -- movies.json   # usa un elenco di record già salvato (non tocca extras.json)
 ```
+
+La lettura del sito passa da `tools/blender-client/`, un client senza dipendenze per l'API pubblica di video.blender.org. I dietro le quinte compaiono nella scheda del film sotto "Trailer e altro", il teaser in "Nuovi e popolari" sotto "In sviluppo": l'elenco è in `EXTRAS`, sempre in `scripts/blender.mjs`.
 
 Anno, trama, generi, autore e secondo del fotogramma sono curati a mano in `scripts/blender.mjs`, con un id fisso per film. Un film nuovo va aggiunto lì, con il prossimo id libero, altrimenti viene scartato. Se il sito non ha una miniatura larga almeno 800px lo script salva un fotogramma in `public/blender/` (serve `ffmpeg`; per rifarlo, cancella il file) e ne scrive i crediti in `public/blender/CREDITI.md`. Guarda sempre il risultato: un fotogramma può venire nero o pieno di scritte.
 

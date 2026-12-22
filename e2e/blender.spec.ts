@@ -53,12 +53,17 @@ test('home e pagina Film: la riga dei film liberi, senza N di Netflix', async ({
 });
 
 test('scheda: qualità, lingue, credito e Scarica solo dove il sito lo consente', async ({ page }) => {
+  const downloadable = (f: Film) => f.media.sources.some((s) => s.download);
+  const locked = films.find((f) => !downloadable(f))!;
   await enter(page, `#/?titolo=${sprite.id}`);
   const modal = page.locator('.modal');
   await expect(modal).toContainText('Qualità: 1080p, 720p');
   await expect(modal).toContainText('Sottotitoli: Italiano, Inglese, Spagnolo, Tedesco');
   await expect(modal).toContainText('| Licenza: N/D |');
   await expect(modal.getByRole('link', { name: /Pagina originale/ })).toHaveAttribute('href', sprite.media.credit.sourceUrl);
+
+  await page.goto(`#/?titolo=${locked.id}`);
+  await expect(modal).toContainText(locked.title);
   await expect(modal.getByRole('link', { name: 'Scarica' })).toHaveCount(0);
 
   await page.goto(`#/?titolo=${sintel.id}`);
@@ -67,7 +72,32 @@ test('scheda: qualità, lingue, credito e Scarica solo dove il sito lo consente'
 
   await page.goto(`#/?titolo=${bunny.id}`);
   await expect(modal).toContainText('Licenza: CC BY');
-  await expect(modal.getByRole('link', { name: 'Scarica' })).toHaveCount(0);
+});
+
+test('extra: dietro le quinte nella scheda e teaser in Prossimamente', async ({ page }) => {
+  await enter(page, `#/?titolo=${sintel.id}`);
+  const modal = page.locator('.modal');
+  await expect(modal.getByRole('heading', { name: 'Trailer e altro' })).toBeVisible();
+  const clip = modal.locator('.clips video');
+  await expect(clip).toHaveCount(1);
+  await expect(clip).toHaveAttribute('preload', 'none');
+  await clip.evaluate((v: HTMLVideoElement) => { v.muted = true; return v.play(); });
+  await expect.poll(() => clip.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0);
+  const { violations } = await new AxeBuilder({ page }).include('.modal .clips').analyze();
+  expect(violations.map((v) => v.id)).toEqual([]);
+
+  await expect(clip).toHaveAttribute('controlslist', 'nodownload');
+  await expect(modal).toContainText('Autore: Ali Boubred');
+  await expect(modal.getByRole('link', { name: 'Scarica' })).toContainText(/\d+ MB/);
+
+  await page.goto('#/nuovi');
+  await expect(page.getByRole('heading', { name: 'In sviluppo' })).toBeVisible();
+  const teaser = page.locator('.coming video');
+  await expect(teaser).toHaveCount(1);
+  await teaser.evaluate((v: HTMLVideoElement) => { v.muted = true; return v.play(); });
+  await page.goto(`#/nuovi?titolo=${sintel.id}`);
+  await expect(page.locator('.modal')).toBeVisible();
+  await expect.poll(() => teaser.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
 });
 
 test('cambio qualità: restano posizione, velocità e pausa, e il progresso salvato', async ({ page }) => {

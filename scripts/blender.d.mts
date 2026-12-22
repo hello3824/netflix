@@ -14,3 +14,14 @@ export function buildTitles(records: object[]): {
   frames: { file: string; src: string; time: number }[];
   skipped: string[];
 };
+
+export function toRecord(film: object): Record<string, unknown>;
+
+export function recordsFrom(list: unknown): Record<string, unknown>[];
+
+export function fetchRecords(client?: object): Promise<{ films: object[]; extras: object[] }>;
+
+export function buildExtras(records: object[]): {
+  films: Record<string, import('../src/lib/catalog').Clip[]>;
+  teasers: import('../src/lib/catalog').Clip[];
+};

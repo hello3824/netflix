@@ -184,6 +184,14 @@ h3 { font-size: 1.4rem; margin-bottom: 16px; }
 .similar-card > p { padding: 0 14px 16px; color: #d2d2d2; }
 .similar-meta { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; }
 .about { border-top: 2px solid var(--line); padding-top: 32px; }
+.clips { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; list-style: none; padding: 0; }
+.clips video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 4px; background: #000; }
+.clips p { margin-top: 8px; }
+.clips span { margin-left: 8px; color: #a3a3a3; }
+.clips .clip-credit { margin-top: 4px; color: #a3a3a3; font-size: .75rem; }
+.clip-credit a { text-decoration: underline; }
+.btn.download small { font-size: .75em; font-weight: 400; opacity: .75; }
+.coming .clips { max-width: 720px; margin-top: 12px; }
 
 /* player */
 .player { position: fixed; inset: 0; z-index: 50; background: #000; }

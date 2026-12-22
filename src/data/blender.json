@@ -19,17 +19,20 @@
     {
      "height": 1608,
      "src": "https://video.blender.org/object-storage/web_videos/020223f7-9721-4288-afab-71594f8d2411-1608.mp4",
-     "download": "https://video.blender.org/download/web-videos/04da454b-9893-4184-98f3-248d00625efe-1608.mp4"
+     "download": "https://video.blender.org/download/web-videos/04da454b-9893-4184-98f3-248d00625efe-1608.mp4",
+     "size": 191560304
     },
     {
      "height": 1080,
      "src": "https://video.blender.org/object-storage/web_videos/01d4421b-55f7-4349-bb6c-b8aa3053ffe4-1080.mp4",
-     "download": "https://video.blender.org/download/web-videos/04da454b-9893-4184-98f3-248d00625efe-1080.mp4"
+     "download": "https://video.blender.org/download/web-videos/04da454b-9893-4184-98f3-248d00625efe-1080.mp4",
+     "size": 100635721
     },
     {
      "height": 720,
      "src": "https://video.blender.org/object-storage/web_videos/70528f27-fd51-479f-8146-abb5a7a81fff-720.mp4",
-     "download": "https://video.blender.org/download/web-videos/04da454b-9893-4184-98f3-248d00625efe-720.mp4"
+     "download": "https://video.blender.org/download/web-videos/04da454b-9893-4184-98f3-248d00625efe-720.mp4",
+     "size": 54603117
     }
    ],
    "subtitles": [],
@@ -61,27 +64,32 @@
     {
      "height": 818,
      "src": "https://video.blender.org/object-storage/web_videos/0eb052d0-fd51-43e6-aa33-ecdbf77a5d40-818.mp4",
-     "download": "https://video.blender.org/download/web-videos/0eb052d0-fd51-43e6-aa33-ecdbf77a5d40-818.mp4"
+     "download": "https://video.blender.org/download/web-videos/0eb052d0-fd51-43e6-aa33-ecdbf77a5d40-818.mp4",
+     "size": 239096915
     },
     {
      "height": 720,
      "src": "https://video.blender.org/object-storage/web_videos/0eb052d0-fd51-43e6-aa33-ecdbf77a5d40-720.mp4",
-     "download": "https://video.blender.org/download/web-videos/0eb052d0-fd51-43e6-aa33-ecdbf77a5d40-720.mp4"
+     "download": "https://video.blender.org/download/web-videos/0eb052d0-fd51-43e6-aa33-ecdbf77a5d40-720.mp4",
+     "size": 199888486
     },
     {
      "height": 480,
      "src": "https://video.blender.org/object-storage/web_videos/0eb052d0-fd51-43e6-aa33-ecdbf77a5d40-480.mp4",
-     "download": "https://video.blender.org/download/web-videos/0eb052d0-fd51-43e6-aa33-ecdbf77a5d40-480.mp4"
+     "download": "https://video.blender.org/download/web-videos/0eb052d0-fd51-43e6-aa33-ecdbf77a5d40-480.mp4",
+     "size": 119976502
     },
     {
      "height": 360,
      "src": "https://video.blender.org/object-storage/web_videos/0eb052d0-fd51-43e6-aa33-ecdbf77a5d40-360.mp4",
-     "download": "https://video.blender.org/download/web-videos/0eb052d0-fd51-43e6-aa33-ecdbf77a5d40-360.mp4"
+     "download": "https://video.blender.org/download/web-videos/0eb052d0-fd51-43e6-aa33-ecdbf77a5d40-360.mp4",
+     "size": 83747601
     },
     {
      "height": 240,
      "src": "https://video.blender.org/object-storage/web_videos/0eb052d0-fd51-43e6-aa33-ecdbf77a5d40-240.mp4",
-     "download": "https://video.blender.org/download/web-videos/0eb052d0-fd51-43e6-aa33-ecdbf77a5d40-240.mp4"
+     "download": "https://video.blender.org/download/web-videos/0eb052d0-fd51-43e6-aa33-ecdbf77a5d40-240.mp4",
+     "size": 49205262
     }
    ],
    "subtitles": [],
@@ -153,23 +161,33 @@
    "sources": [
     {
      "height": 1080,
-     "src": "https://video.blender.org/object-storage/web_videos/23f3ef79-15dc-44c5-aa45-cf92e78a4509-1080.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/23f3ef79-15dc-44c5-aa45-cf92e78a4509-1080.mp4",
+     "download": "https://video.blender.org/download/web-videos/23f3ef79-15dc-44c5-aa45-cf92e78a4509-1080.mp4",
+     "size": 50940366
     },
     {
      "height": 720,
-     "src": "https://video.blender.org/object-storage/web_videos/23f3ef79-15dc-44c5-aa45-cf92e78a4509-720.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/23f3ef79-15dc-44c5-aa45-cf92e78a4509-720.mp4",
+     "download": "https://video.blender.org/download/web-videos/23f3ef79-15dc-44c5-aa45-cf92e78a4509-720.mp4",
+     "size": 29113055
     },
     {
      "height": 480,
-     "src": "https://video.blender.org/object-storage/web_videos/23f3ef79-15dc-44c5-aa45-cf92e78a4509-480.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/23f3ef79-15dc-44c5-aa45-cf92e78a4509-480.mp4",
+     "download": "https://video.blender.org/download/web-videos/23f3ef79-15dc-44c5-aa45-cf92e78a4509-480.mp4",
+     "size": 16733388
     },
     {
      "height": 360,
-     "src": "https://video.blender.org/object-storage/web_videos/23f3ef79-15dc-44c5-aa45-cf92e78a4509-360.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/23f3ef79-15dc-44c5-aa45-cf92e78a4509-360.mp4",
+     "download": "https://video.blender.org/download/web-videos/23f3ef79-15dc-44c5-aa45-cf92e78a4509-360.mp4",
+     "size": 11861921
     },
     {
      "height": 240,
-     "src": "https://video.blender.org/object-storage/web_videos/23f3ef79-15dc-44c5-aa45-cf92e78a4509-240.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/23f3ef79-15dc-44c5-aa45-cf92e78a4509-240.mp4",
+     "download": "https://video.blender.org/download/web-videos/23f3ef79-15dc-44c5-aa45-cf92e78a4509-240.mp4",
+     "size": 7498263
     }
    ],
    "subtitles": [],
@@ -200,25 +218,36 @@
    "sources": [
     {
      "height": 804,
-     "src": "https://video.blender.org/object-storage/web_videos/264ff760-803e-430e-8d81-15648e904183-804.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/264ff760-803e-430e-8d81-15648e904183-804.mp4",
+     "download": "https://video.blender.org/download/web-videos/264ff760-803e-430e-8d81-15648e904183-804.mp4",
+     "size": 44488699
     },
     {
      "height": 720,
-     "src": "https://video.blender.org/object-storage/web_videos/264ff760-803e-430e-8d81-15648e904183-720.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/264ff760-803e-430e-8d81-15648e904183-720.mp4",
+     "download": "https://video.blender.org/download/web-videos/264ff760-803e-430e-8d81-15648e904183-720.mp4",
+     "size": 45756257
     },
     {
      "height": 480,
-     "src": "https://video.blender.org/object-storage/web_videos/264ff760-803e-430e-8d81-15648e904183-480.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/264ff760-803e-430e-8d81-15648e904183-480.mp4",
+     "download": "https://video.blender.org/download/web-videos/264ff760-803e-430e-8d81-15648e904183-480.mp4",
+     "size": 26262359
     },
     {
      "height": 360,
-     "src": "https://video.blender.org/object-storage/web_videos/264ff760-803e-430e-8d81-15648e904183-360.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/264ff760-803e-430e-8d81-15648e904183-360.mp4",
+     "download": "https://video.blender.org/download/web-videos/264ff760-803e-430e-8d81-15648e904183-360.mp4",
+     "size": 18717633
     },
     {
      "height": 240,
-     "src": "https://video.blender.org/object-storage/web_videos/264ff760-803e-430e-8d81-15648e904183-240.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/264ff760-803e-430e-8d81-15648e904183-240.mp4",
+     "download": "https://video.blender.org/download/web-videos/264ff760-803e-430e-8d81-15648e904183-240.mp4",
+     "size": 11857714
     }
    ],
+   "audio": "Inglese",
    "subtitles": [],
    "chapters": [],
    "credit": {
@@ -249,23 +278,33 @@
    "sources": [
     {
      "height": 804,
-     "src": "https://video.blender.org/object-storage/web_videos/3d95fb3d-c866-42c8-9db1-fe82f48ccb95-804.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/3d95fb3d-c866-42c8-9db1-fe82f48ccb95-804.mp4",
+     "download": "https://video.blender.org/download/web-videos/3d95fb3d-c866-42c8-9db1-fe82f48ccb95-804.mp4",
+     "size": 110388897
     },
     {
      "height": 720,
-     "src": "https://video.blender.org/object-storage/web_videos/3d95fb3d-c866-42c8-9db1-fe82f48ccb95-720.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/3d95fb3d-c866-42c8-9db1-fe82f48ccb95-720.mp4",
+     "download": "https://video.blender.org/download/web-videos/3d95fb3d-c866-42c8-9db1-fe82f48ccb95-720.mp4",
+     "size": 97446257
     },
     {
      "height": 480,
-     "src": "https://video.blender.org/object-storage/web_videos/3d95fb3d-c866-42c8-9db1-fe82f48ccb95-480.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/3d95fb3d-c866-42c8-9db1-fe82f48ccb95-480.mp4",
+     "download": "https://video.blender.org/download/web-videos/3d95fb3d-c866-42c8-9db1-fe82f48ccb95-480.mp4",
+     "size": 54198090
     },
     {
      "height": 360,
-     "src": "https://video.blender.org/object-storage/web_videos/3d95fb3d-c866-42c8-9db1-fe82f48ccb95-360.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/3d95fb3d-c866-42c8-9db1-fe82f48ccb95-360.mp4",
+     "download": "https://video.blender.org/download/web-videos/3d95fb3d-c866-42c8-9db1-fe82f48ccb95-360.mp4",
+     "size": 38025811
     },
     {
      "height": 240,
-     "src": "https://video.blender.org/object-storage/web_videos/3d95fb3d-c866-42c8-9db1-fe82f48ccb95-240.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/3d95fb3d-c866-42c8-9db1-fe82f48ccb95-240.mp4",
+     "download": "https://video.blender.org/download/web-videos/3d95fb3d-c866-42c8-9db1-fe82f48ccb95-240.mp4",
+     "size": 22813737
     }
    ],
    "subtitles": [],
@@ -299,9 +338,11 @@
     {
      "height": 536,
      "src": "https://video.blender.org/object-storage/web_videos/6c79205c-bd3a-42b5-a8a2-ce7a2a166154-536.mp4",
-     "download": "https://video.blender.org/download/web-videos/3eb93cab-79a2-4fd5-a636-d42e5c59ddea-536.mp4"
+     "download": "https://video.blender.org/download/web-videos/3eb93cab-79a2-4fd5-a636-d42e5c59ddea-536.mp4",
+     "size": 19490682
     }
    ],
+   "audio": "Inglese",
    "subtitles": [],
    "chapters": [],
    "storyboard": {
@@ -338,23 +379,33 @@
    "sources": [
     {
      "height": 1080,
-     "src": "https://video.blender.org/object-storage/web_videos/6402b77c-b61f-4a06-96ca-c8420a2becf4-1080.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/6402b77c-b61f-4a06-96ca-c8420a2becf4-1080.mp4",
+     "download": "https://video.blender.org/download/web-videos/6402b77c-b61f-4a06-96ca-c8420a2becf4-1080.mp4",
+     "size": 276266905
     },
     {
      "height": 720,
-     "src": "https://video.blender.org/object-storage/web_videos/6402b77c-b61f-4a06-96ca-c8420a2becf4-720.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/6402b77c-b61f-4a06-96ca-c8420a2becf4-720.mp4",
+     "download": "https://video.blender.org/download/web-videos/6402b77c-b61f-4a06-96ca-c8420a2becf4-720.mp4",
+     "size": 153020278
     },
     {
      "height": 480,
-     "src": "https://video.blender.org/object-storage/web_videos/6402b77c-b61f-4a06-96ca-c8420a2becf4-480.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/6402b77c-b61f-4a06-96ca-c8420a2becf4-480.mp4",
+     "download": "https://video.blender.org/download/web-videos/6402b77c-b61f-4a06-96ca-c8420a2becf4-480.mp4",
+     "size": 94054804
     },
     {
      "height": 360,
-     "src": "https://video.blender.org/object-storage/web_videos/6402b77c-b61f-4a06-96ca-c8420a2becf4-360.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/6402b77c-b61f-4a06-96ca-c8420a2becf4-360.mp4",
+     "download": "https://video.blender.org/download/web-videos/6402b77c-b61f-4a06-96ca-c8420a2becf4-360.mp4",
+     "size": 70264747
     },
     {
      "height": 240,
-     "src": "https://video.blender.org/object-storage/web_videos/6402b77c-b61f-4a06-96ca-c8420a2becf4-240.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/6402b77c-b61f-4a06-96ca-c8420a2becf4-240.mp4",
+     "download": "https://video.blender.org/download/web-videos/6402b77c-b61f-4a06-96ca-c8420a2becf4-240.mp4",
+     "size": 52991998
     }
    ],
    "subtitles": [],
@@ -386,23 +437,33 @@
    "sources": [
     {
      "height": 1080,
-     "src": "https://video.blender.org/object-storage/web_videos/64222c8a-c4c7-4b3b-9850-7fb2078edcf6-1080.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/64222c8a-c4c7-4b3b-9850-7fb2078edcf6-1080.mp4",
+     "download": "https://video.blender.org/download/web-videos/64222c8a-c4c7-4b3b-9850-7fb2078edcf6-1080.mp4",
+     "size": 41836933
     },
     {
      "height": 720,
-     "src": "https://video.blender.org/object-storage/web_videos/64222c8a-c4c7-4b3b-9850-7fb2078edcf6-720.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/64222c8a-c4c7-4b3b-9850-7fb2078edcf6-720.mp4",
+     "download": "https://video.blender.org/download/web-videos/64222c8a-c4c7-4b3b-9850-7fb2078edcf6-720.mp4",
+     "size": 26959910
     },
     {
      "height": 480,
-     "src": "https://video.blender.org/object-storage/web_videos/64222c8a-c4c7-4b3b-9850-7fb2078edcf6-480.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/64222c8a-c4c7-4b3b-9850-7fb2078edcf6-480.mp4",
+     "download": "https://video.blender.org/download/web-videos/64222c8a-c4c7-4b3b-9850-7fb2078edcf6-480.mp4",
+     "size": 17583910
     },
     {
      "height": 360,
-     "src": "https://video.blender.org/object-storage/web_videos/64222c8a-c4c7-4b3b-9850-7fb2078edcf6-360.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/64222c8a-c4c7-4b3b-9850-7fb2078edcf6-360.mp4",
+     "download": "https://video.blender.org/download/web-videos/64222c8a-c4c7-4b3b-9850-7fb2078edcf6-360.mp4",
+     "size": 13101109
     },
     {
      "height": 240,
-     "src": "https://video.blender.org/object-storage/web_videos/64222c8a-c4c7-4b3b-9850-7fb2078edcf6-240.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/64222c8a-c4c7-4b3b-9850-7fb2078edcf6-240.mp4",
+     "download": "https://video.blender.org/download/web-videos/64222c8a-c4c7-4b3b-9850-7fb2078edcf6-240.mp4",
+     "size": 8952140
     }
    ],
    "subtitles": [],
@@ -422,7 +483,10 @@
   "genres": [
    "Commedia"
   ],
-  "cast": [],
+  "cast": [
+   "Devin Compton",
+   "Hjalti Hjalmarsson"
+  ],
   "makers": [
    "Hjalti Hjalmarsson"
   ],
@@ -434,25 +498,36 @@
    "sources": [
     {
      "height": 1080,
-     "src": "https://video.blender.org/object-storage/web_videos/7b2eff2a-35f2-4403-9d88-d0dd6e4b5ba1-1080.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/7b2eff2a-35f2-4403-9d88-d0dd6e4b5ba1-1080.mp4",
+     "download": "https://video.blender.org/download/web-videos/7b2eff2a-35f2-4403-9d88-d0dd6e4b5ba1-1080.mp4",
+     "size": 12925261
     },
     {
      "height": 720,
-     "src": "https://video.blender.org/object-storage/web_videos/7b2eff2a-35f2-4403-9d88-d0dd6e4b5ba1-720.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/7b2eff2a-35f2-4403-9d88-d0dd6e4b5ba1-720.mp4",
+     "download": "https://video.blender.org/download/web-videos/7b2eff2a-35f2-4403-9d88-d0dd6e4b5ba1-720.mp4",
+     "size": 6763799
     },
     {
      "height": 480,
-     "src": "https://video.blender.org/object-storage/web_videos/7b2eff2a-35f2-4403-9d88-d0dd6e4b5ba1-480.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/7b2eff2a-35f2-4403-9d88-d0dd6e4b5ba1-480.mp4",
+     "download": "https://video.blender.org/download/web-videos/7b2eff2a-35f2-4403-9d88-d0dd6e4b5ba1-480.mp4",
+     "size": 3945459
     },
     {
      "height": 360,
-     "src": "https://video.blender.org/object-storage/web_videos/7b2eff2a-35f2-4403-9d88-d0dd6e4b5ba1-360.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/7b2eff2a-35f2-4403-9d88-d0dd6e4b5ba1-360.mp4",
+     "download": "https://video.blender.org/download/web-videos/7b2eff2a-35f2-4403-9d88-d0dd6e4b5ba1-360.mp4",
+     "size": 2835679
     },
     {
      "height": 240,
-     "src": "https://video.blender.org/object-storage/web_videos/7b2eff2a-35f2-4403-9d88-d0dd6e4b5ba1-240.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/7b2eff2a-35f2-4403-9d88-d0dd6e4b5ba1-240.mp4",
+     "download": "https://video.blender.org/download/web-videos/7b2eff2a-35f2-4403-9d88-d0dd6e4b5ba1-240.mp4",
+     "size": 1905684
     }
    ],
+   "audio": "Inglese",
    "subtitles": [],
    "chapters": [],
    "credit": {
@@ -491,23 +566,33 @@
    "sources": [
     {
      "height": 800,
-     "src": "https://video.blender.org/object-storage/web_videos/8533ea43-4271-4a57-9694-e9d0b35e1aa1-800.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/8533ea43-4271-4a57-9694-e9d0b35e1aa1-800.mp4",
+     "download": "https://video.blender.org/download/web-videos/8533ea43-4271-4a57-9694-e9d0b35e1aa1-800.mp4",
+     "size": 247686928
     },
     {
      "height": 720,
-     "src": "https://video.blender.org/object-storage/web_videos/8533ea43-4271-4a57-9694-e9d0b35e1aa1-720.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/8533ea43-4271-4a57-9694-e9d0b35e1aa1-720.mp4",
+     "download": "https://video.blender.org/download/web-videos/8533ea43-4271-4a57-9694-e9d0b35e1aa1-720.mp4",
+     "size": 225159290
     },
     {
      "height": 480,
-     "src": "https://video.blender.org/object-storage/web_videos/8533ea43-4271-4a57-9694-e9d0b35e1aa1-480.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/8533ea43-4271-4a57-9694-e9d0b35e1aa1-480.mp4",
+     "download": "https://video.blender.org/download/web-videos/8533ea43-4271-4a57-9694-e9d0b35e1aa1-480.mp4",
+     "size": 122344375
     },
     {
      "height": 360,
-     "src": "https://video.blender.org/object-storage/web_videos/8533ea43-4271-4a57-9694-e9d0b35e1aa1-360.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/8533ea43-4271-4a57-9694-e9d0b35e1aa1-360.mp4",
+     "download": "https://video.blender.org/download/web-videos/8533ea43-4271-4a57-9694-e9d0b35e1aa1-360.mp4",
+     "size": 86039057
     },
     {
      "height": 240,
-     "src": "https://video.blender.org/object-storage/web_videos/8533ea43-4271-4a57-9694-e9d0b35e1aa1-240.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/8533ea43-4271-4a57-9694-e9d0b35e1aa1-240.mp4",
+     "download": "https://video.blender.org/download/web-videos/8533ea43-4271-4a57-9694-e9d0b35e1aa1-240.mp4",
+     "size": 50493272
     }
    ],
    "subtitles": [],
@@ -538,11 +623,15 @@
    "sources": [
     {
      "height": 804,
-     "src": "https://video.blender.org/object-storage/web_videos/a69d68a5-a0e0-4a80-9d66-49f093c97aaf-804.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/a69d68a5-a0e0-4a80-9d66-49f093c97aaf-804.mp4",
+     "download": "https://video.blender.org/download/web-videos/a69d68a5-a0e0-4a80-9d66-49f093c97aaf-804.mp4",
+     "size": 110581245
     },
     {
      "height": 720,
-     "src": "https://video.blender.org/object-storage/web_videos/a69d68a5-a0e0-4a80-9d66-49f093c97aaf-720.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/a69d68a5-a0e0-4a80-9d66-49f093c97aaf-720.mp4",
+     "download": "https://video.blender.org/download/web-videos/a69d68a5-a0e0-4a80-9d66-49f093c97aaf-720.mp4",
+     "size": 102392846
     }
    ],
    "subtitles": [
@@ -595,14 +684,17 @@
     {
      "height": 1080,
      "src": "https://video.blender.org/object-storage/web_videos/9178581e-4d24-4a67-adf2-a30eadfaf32f-1080.mp4",
-     "download": "https://video.blender.org/download/web-videos/bd0084a5-1d26-4816-ab5e-1bad9e2fb990-1080.mp4"
+     "download": "https://video.blender.org/download/web-videos/bd0084a5-1d26-4816-ab5e-1bad9e2fb990-1080.mp4",
+     "size": 226484097
     },
     {
      "height": 480,
      "src": "https://video.blender.org/object-storage/web_videos/1be4c93c-1fd2-498d-adc7-50126823033e-480.mp4",
-     "download": "https://video.blender.org/download/web-videos/bd0084a5-1d26-4816-ab5e-1bad9e2fb990-480.mp4"
+     "download": "https://video.blender.org/download/web-videos/bd0084a5-1d26-4816-ab5e-1bad9e2fb990-480.mp4",
+     "size": 23049214
     }
    ],
+   "audio": "Inglese",
    "subtitles": [],
    "chapters": [],
    "storyboard": {
@@ -639,19 +731,27 @@
    "sources": [
     {
      "height": 720,
-     "src": "https://video.blender.org/object-storage/web_videos/cccc3e60-0291-4ecc-aa56-39b2e2c7d0d5-720.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/cccc3e60-0291-4ecc-aa56-39b2e2c7d0d5-720.mp4",
+     "download": "https://video.blender.org/download/web-videos/cccc3e60-0291-4ecc-aa56-39b2e2c7d0d5-720.mp4",
+     "size": 117134159
     },
     {
      "height": 480,
-     "src": "https://video.blender.org/object-storage/web_videos/cccc3e60-0291-4ecc-aa56-39b2e2c7d0d5-480.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/cccc3e60-0291-4ecc-aa56-39b2e2c7d0d5-480.mp4",
+     "download": "https://video.blender.org/download/web-videos/cccc3e60-0291-4ecc-aa56-39b2e2c7d0d5-480.mp4",
+     "size": 69682629
     },
     {
      "height": 360,
-     "src": "https://video.blender.org/object-storage/web_videos/cccc3e60-0291-4ecc-aa56-39b2e2c7d0d5-360.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/cccc3e60-0291-4ecc-aa56-39b2e2c7d0d5-360.mp4",
+     "download": "https://video.blender.org/download/web-videos/cccc3e60-0291-4ecc-aa56-39b2e2c7d0d5-360.mp4",
+     "size": 49785927
     },
     {
      "height": 240,
-     "src": "https://video.blender.org/object-storage/web_videos/cccc3e60-0291-4ecc-aa56-39b2e2c7d0d5-240.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/cccc3e60-0291-4ecc-aa56-39b2e2c7d0d5-240.mp4",
+     "download": "https://video.blender.org/download/web-videos/cccc3e60-0291-4ecc-aa56-39b2e2c7d0d5-240.mp4",
+     "size": 31198181
     }
    ],
    "subtitles": [],
@@ -682,23 +782,33 @@
    "sources": [
     {
      "height": 804,
-     "src": "https://video.blender.org/object-storage/web_videos/f507dfdc-e73e-45a4-9778-d758cbe1ce96-804.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/f507dfdc-e73e-45a4-9778-d758cbe1ce96-804.mp4",
+     "download": "https://video.blender.org/download/web-videos/f507dfdc-e73e-45a4-9778-d758cbe1ce96-804.mp4",
+     "size": 229615260
     },
     {
      "height": 720,
-     "src": "https://video.blender.org/object-storage/web_videos/f507dfdc-e73e-45a4-9778-d758cbe1ce96-720.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/f507dfdc-e73e-45a4-9778-d758cbe1ce96-720.mp4",
+     "download": "https://video.blender.org/download/web-videos/f507dfdc-e73e-45a4-9778-d758cbe1ce96-720.mp4",
+     "size": 201297066
     },
     {
      "height": 480,
-     "src": "https://video.blender.org/object-storage/web_videos/f507dfdc-e73e-45a4-9778-d758cbe1ce96-480.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/f507dfdc-e73e-45a4-9778-d758cbe1ce96-480.mp4",
+     "download": "https://video.blender.org/download/web-videos/f507dfdc-e73e-45a4-9778-d758cbe1ce96-480.mp4",
+     "size": 110296781
     },
     {
      "height": 360,
-     "src": "https://video.blender.org/object-storage/web_videos/f507dfdc-e73e-45a4-9778-d758cbe1ce96-360.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/f507dfdc-e73e-45a4-9778-d758cbe1ce96-360.mp4",
+     "download": "https://video.blender.org/download/web-videos/f507dfdc-e73e-45a4-9778-d758cbe1ce96-360.mp4",
+     "size": 76159780
     },
     {
      "height": 240,
-     "src": "https://video.blender.org/object-storage/web_videos/f507dfdc-e73e-45a4-9778-d758cbe1ce96-240.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/f507dfdc-e73e-45a4-9778-d758cbe1ce96-240.mp4",
+     "download": "https://video.blender.org/download/web-videos/f507dfdc-e73e-45a4-9778-d758cbe1ce96-240.mp4",
+     "size": 43111784
     }
    ],
    "subtitles": [],
@@ -729,23 +839,33 @@
    "sources": [
     {
      "height": 1080,
-     "src": "https://video.blender.org/object-storage/web_videos/fb70d459-48d2-4db5-adba-813c84f9200a-1080.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/fb70d459-48d2-4db5-adba-813c84f9200a-1080.mp4",
+     "download": "https://video.blender.org/download/web-videos/fb70d459-48d2-4db5-adba-813c84f9200a-1080.mp4",
+     "size": 47376339
     },
     {
      "height": 720,
-     "src": "https://video.blender.org/object-storage/web_videos/fb70d459-48d2-4db5-adba-813c84f9200a-720.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/fb70d459-48d2-4db5-adba-813c84f9200a-720.mp4",
+     "download": "https://video.blender.org/download/web-videos/fb70d459-48d2-4db5-adba-813c84f9200a-720.mp4",
+     "size": 26712755
     },
     {
      "height": 480,
-     "src": "https://video.blender.org/object-storage/web_videos/fb70d459-48d2-4db5-adba-813c84f9200a-480.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/fb70d459-48d2-4db5-adba-813c84f9200a-480.mp4",
+     "download": "https://video.blender.org/download/web-videos/fb70d459-48d2-4db5-adba-813c84f9200a-480.mp4",
+     "size": 15344877
     },
     {
      "height": 360,
-     "src": "https://video.blender.org/object-storage/web_videos/fb70d459-48d2-4db5-adba-813c84f9200a-360.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/fb70d459-48d2-4db5-adba-813c84f9200a-360.mp4",
+     "download": "https://video.blender.org/download/web-videos/fb70d459-48d2-4db5-adba-813c84f9200a-360.mp4",
+     "size": 10766640
     },
     {
      "height": 240,
-     "src": "https://video.blender.org/object-storage/web_videos/fb70d459-48d2-4db5-adba-813c84f9200a-240.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/fb70d459-48d2-4db5-adba-813c84f9200a-240.mp4",
+     "download": "https://video.blender.org/download/web-videos/fb70d459-48d2-4db5-adba-813c84f9200a-240.mp4",
+     "size": 6784103
     }
    ],
    "subtitles": [],
@@ -776,23 +896,33 @@
    "sources": [
     {
      "height": 804,
-     "src": "https://video.blender.org/object-storage/web_videos/ff8fe61b-026f-4f07-b66b-2a790d6f6ab1-804.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/ff8fe61b-026f-4f07-b66b-2a790d6f6ab1-804.mp4",
+     "download": "https://video.blender.org/download/web-videos/ff8fe61b-026f-4f07-b66b-2a790d6f6ab1-804.mp4",
+     "size": 42603365
     },
     {
      "height": 720,
-     "src": "https://video.blender.org/object-storage/web_videos/ff8fe61b-026f-4f07-b66b-2a790d6f6ab1-720.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/ff8fe61b-026f-4f07-b66b-2a790d6f6ab1-720.mp4",
+     "download": "https://video.blender.org/download/web-videos/ff8fe61b-026f-4f07-b66b-2a790d6f6ab1-720.mp4",
+     "size": 38989727
     },
     {
      "height": 480,
-     "src": "https://video.blender.org/object-storage/web_videos/ff8fe61b-026f-4f07-b66b-2a790d6f6ab1-480.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/ff8fe61b-026f-4f07-b66b-2a790d6f6ab1-480.mp4",
+     "download": "https://video.blender.org/download/web-videos/ff8fe61b-026f-4f07-b66b-2a790d6f6ab1-480.mp4",
+     "size": 22518840
     },
     {
      "height": 360,
-     "src": "https://video.blender.org/object-storage/web_videos/ff8fe61b-026f-4f07-b66b-2a790d6f6ab1-360.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/ff8fe61b-026f-4f07-b66b-2a790d6f6ab1-360.mp4",
+     "download": "https://video.blender.org/download/web-videos/ff8fe61b-026f-4f07-b66b-2a790d6f6ab1-360.mp4",
+     "size": 16098946
     },
     {
      "height": 240,
-     "src": "https://video.blender.org/object-storage/web_videos/ff8fe61b-026f-4f07-b66b-2a790d6f6ab1-240.mp4"
+     "src": "https://video.blender.org/object-storage/web_videos/ff8fe61b-026f-4f07-b66b-2a790d6f6ab1-240.mp4",
+     "download": "https://video.blender.org/download/web-videos/ff8fe61b-026f-4f07-b66b-2a790d6f6ab1-240.mp4",
+     "size": 10422402
     }
    ],
    "subtitles": [],

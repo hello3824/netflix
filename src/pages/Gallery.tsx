@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
 import Card from '../components/Card';
+import Clips from '../components/Clips';
 import Row from '../components/Row';
-import { newest, ofGenre, resolve, search, top10, type Title } from '../lib/catalog';
+import { extras, newest, ofGenre, resolve, search, top10, type Title } from '../lib/catalog';
 import { useStore } from '../lib/store';
 
 const SORTS: Record<string, [string, (a: Title, b: Title) => number]> = {
@@ -55,12 +56,19 @@ export function Search() {
 }
 
 export function News() {
+  const [params] = useSearchParams();
   return (
     <main className="rows page">
       <Row heading="Novità su Netflix" titles={newest()} />
       <h1>La settimana del {top10.week}</h1>
       <Row heading="Top 10 serie TV in Italia" titles={top10.serie} ranked />
       <Row heading="Top 10 film in Italia" titles={top10.film} ranked />
+      {extras.teasers.length > 0 && (
+        <section className="coming">
+          <h2>In sviluppo</h2>
+          <Clips clips={extras.teasers} paused={params.has('titolo')} />
+        </section>
+      )}
     </main>
   );
 }

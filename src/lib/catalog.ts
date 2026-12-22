@@ -1,4 +1,5 @@
 import blender from '../data/blender.json';
+import extrasData from '../data/extras.json';
 import data from '../data/catalog.json';
 import charts from '../data/top10.json';
 
@@ -7,6 +8,8 @@ export interface Source {
   src: string;
   /** Solo dove il sito consente di scaricare il file */
   download?: string;
+  /** Peso in byte del file da scaricare */
+  size?: number;
 }
 
 export interface Subtitle {
@@ -34,6 +37,8 @@ export interface Media {
   duration: number;
   /** Dalla qualità più alta */
   sources: Source[];
+  /** Lingua dell'audio, se il sito la indica */
+  audio?: string;
   subtitles: Subtitle[];
   chapters: Chapter[];
   storyboard?: Storyboard;
@@ -71,6 +76,19 @@ export const openMovies = (blender as Title[])
   .sort((a, b) => b.year - a.year || a.id - b.id);
 
 export const catalog = [...originals, ...openMovies];
+
+export interface Clip {
+  title: string;
+  author: string;
+  duration: number;
+  src: string;
+  poster: string;
+  license: string;
+  sourceUrl: string;
+}
+
+/** Dietro le quinte per film e teaser, anche questi da `npm run blender`. */
+export const extras = extrasData as { films: Record<string, Clip[]>; teasers: Clip[] };
 
 type Entry = Title | { ref: number };
 const chart = (entries: Entry[]) =>
