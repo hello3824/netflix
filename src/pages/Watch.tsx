@@ -143,7 +143,7 @@ function Player({ id }: { id: number }) {
         onLoadedMetadata={onLoaded} onPlay={sync} onPause={() => { sync(); store(); }}
         onTimeUpdate={() => { sync(); if (Math.floor(video.current!.currentTime) % 5 === 0) store(); }}
         onVolumeChange={sync} onError={() => setError(true)}
-        onEnded={() => { store(); setEnded(true); }}>
+        onEnded={() => { store(); setEnded(true); setMenu(false); setPanel(false); }}>
         <track kind="subtitles" srcLang="it" label="Italiano (dimostrativi)" src={SUBTITLES} />
       </video>
 
