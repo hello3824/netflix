@@ -1,15 +1,38 @@
 import { describe, expect, it } from 'vitest';
 import episodes from '../src/data/episodes.json';
-import { byId, catalog, featured, match, search, similar, top10 } from '../src/lib/catalog';
+import { byId, catalog, featured, match, newest, ofGenre, openMovies, originals, search, similar, top10 } from '../src/lib/catalog';
 import { continueWatching, emptyProfile, legacyProfile, read, remember, sanitizeProfile, toggle } from '../src/lib/storage';
 
 const store = (data: Record<string, string>) => ({ getItem: (key: string) => data[key] ?? null });
 
 describe('catalogo', () => {
-  it('ha 50 titoli con id unici, locandina e trama', () => {
-    expect(catalog).toHaveLength(50);
-    expect(new Set(catalog.map((t) => t.id)).size).toBe(50);
+  it('ha i 50 titoli di partenza più i film liberi, con id unici, locandina e trama', () => {
+    expect(originals).toHaveLength(50);
+    expect(catalog).toHaveLength(50 + openMovies.length);
+    expect(new Set(catalog.map((t) => t.id)).size).toBe(catalog.length);
     expect(catalog.filter((t) => !t.poster || !t.overview).map((t) => t.title)).toEqual([]);
+    expect(originals.some((t) => t.media)).toBe(false);
+  });
+
+  it('tiene i film liberi fuori dalle righe di partenza e li apre tutti', () => {
+    expect(newest().some((t) => t.media)).toBe(false);
+    expect(originals.flatMap((t) => similar(t)).some((t) => t.media)).toBe(false);
+    expect(openMovies.flatMap((t) => similar(t)).every((t) => t.media)).toBe(true);
+    const films = catalog.filter((t) => t.type === 'film');
+    for (let day = 0; day < 60; day++) {
+      expect(featured(catalog, day).media).toBeUndefined();
+      expect(featured(films, day)).toBe(featured(originals.filter((t) => t.type === 'film'), day));
+    }
+    expect(openMovies.every((t) => byId(t.id) === t)).toBe(true);
+    // le classifiche non possono puntare a un film libero per un id in comune
+    expect([...top10.serie, ...top10.film].some((t) => t.media)).toBe(false);
+  });
+
+  it('trova i film liberi cercando, anche per autore e per genere', () => {
+    expect(search('blender')).toHaveLength(openMovies.length);
+    expect(search('sintel').map((t) => t.title)).toContain('Sintel');
+    expect(ofGenre('Fantasy').some((t) => t.title === 'Sintel')).toBe(true);
+    expect(newest(openMovies, 3).map((t) => t.year)).toEqual([2026, 2023, 2022]);
   });
 
   it('ha la Top 10 italiana completa e apribile', () => {
@@ -77,6 +100,10 @@ describe('salvataggio', () => {
       ...emptyProfile(),
       settings: { autoNext: false, previews: true },
     });
+  });
+
+  it('conserva la lingua scelta per i sottotitoli', () => {
+    expect(sanitizeProfile({ settings: { subtitles: 'it' } }).settings).toEqual({ autoNext: true, previews: true, subtitles: 'it' });
   });
 
   it('recupera lista e voti della versione precedente', () => {

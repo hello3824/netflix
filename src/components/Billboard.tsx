@@ -11,7 +11,9 @@ export default function Billboard({ title }: { title: Title }) {
         style={{ backgroundImage: `url("${title.backdrop || title.poster}")` }} />
       {!title.backdrop && <img className="billboard-poster" src={title.poster} alt="" />}
       <div className="billboard-content">
-        <p className="kicker"><b>N</b> {title.type === 'serie' ? 'SERIE' : 'FILM'}</p>
+        {title.media
+          ? <p className="kicker">FILM LIBERO | BLENDER</p>
+          : <p className="kicker"><b>N</b> {title.type === 'serie' ? 'SERIE' : 'FILM'}</p>}
         <h1>{title.title}</h1>
         <p className="synopsis">{title.overview}</p>
         <div className="buttons">

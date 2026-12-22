@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
-import { match, type Title } from '../lib/catalog';
+import { match, type Media, type Title } from '../lib/catalog';
+import { crossOriginFor, previewUrl } from '../lib/media';
 import { useStore } from '../lib/store';
 import { ListButton, Thumbs, useOpenTitle, usePlay } from './Actions';
 import Art, { Img } from './Art';
@@ -42,6 +43,8 @@ function Preview({ title, anchor, onClose }: { title: Title; anchor: DOMRect; on
   const play = usePlay();
   const { ratings, list } = useStore();
   const score = match(title, ratings, list);
+  // con la riduzione del movimento resta l'immagine ferma
+  const [still] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   useEffect(() => {
     window.addEventListener('scroll', onClose, { passive: true });
@@ -63,6 +66,7 @@ function Preview({ title, anchor, onClose }: { title: Title; anchor: DOMRect; on
     <div className="preview" style={style} onMouseLeave={onClose}>
       <button className="preview-art" onClick={expand} aria-label={`Apri ${title.title}`}>
         <Art title={title} />
+        {title.media && !still && <Clip media={title.media} />}
         {title.trailer && (
           <iframe title={`Trailer di ${title.title}`} allow="autoplay; encrypted-media" tabIndex={-1}
             src={`https://www.youtube-nocookie.com/embed/${title.trailer}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0`} />
@@ -86,5 +90,29 @@ function Preview({ title, anchor, onClose }: { title: Title; anchor: DOMRect; on
       </div>
     </div>,
     document.body,
+  );
+}
+
+/** Il film vero nell'anteprima: muto, alla qualità più bassa, visibile solo quando parte. */
+function Clip({ media }: { media: Media }) {
+  const video = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const src = previewUrl(media);
+
+  useEffect(() => {
+    const v = video.current!;
+    v.muted = true;
+    v.src = src;
+    v.play().catch(() => undefined);
+    // chiudendo l'anteprima si interrompe anche lo scaricamento
+    return () => {
+      v.removeAttribute('src');
+      v.load();
+    };
+  }, [src]);
+
+  return (
+    <video ref={video} crossOrigin={crossOriginFor(media)} className={playing ? 'on' : ''} muted playsInline aria-hidden="true"
+      onPlaying={() => setPlaying(true)} />
   );
 }

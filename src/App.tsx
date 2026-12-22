@@ -61,6 +61,10 @@ function Layout() {
           Dati e immagini: <a href="https://www.tvmaze.com" target="_blank" rel="noreferrer">TVmaze</a> e{' '}
           <a href="https://www.wikipedia.org" target="_blank" rel="noreferrer">Wikipedia</a> (CC BY-SA). Le locandine appartengono ai rispettivi titolari.
         </p>
+        <p>
+          Film liberi dal sito <a href="https://video.blender.org" target="_blank" rel="noreferrer">video.blender.org</a>:
+          autore e licenza sono indicati nella scheda di ciascuno.
+        </p>
       </footer>
     </>
   );

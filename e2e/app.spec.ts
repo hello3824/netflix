@@ -1,30 +1,8 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
+import { enter, finish, ready, setup, video } from './helpers';
 
-const errors: string[] = [];
-test.beforeEach(async ({ page }) => {
-  errors.length = 0;
-  page.on('pageerror', (e) => errors.push(e.message));
-});
-test.afterEach(() => expect(errors).toEqual([]));
-
-/** Entra direttamente con il primo profilo. */
-async function enter(page: Page, hash = '#/', data: Record<string, string> = {}) {
-  await page.addInitScript((items) => {
-    if (!location.protocol.startsWith('http')) return;
-    if (sessionStorage.getItem('ready')) return;
-    sessionStorage.setItem('ready', '1');
-    localStorage.setItem('nf-profile', '"p1"');
-    Object.entries(items).forEach(([k, v]) => localStorage.setItem(k, v));
-  }, data);
-  await page.goto(hash);
-}
-
-const video = (page: Page) => page.locator('video');
-const ready = (page: Page) =>
-  expect.poll(() => video(page).evaluate((v: HTMLVideoElement) => v.readyState), { timeout: 30_000 }).toBeGreaterThan(1);
-const finish = (page: Page) =>
-  video(page).evaluate((v: HTMLVideoElement) => { v.currentTime = v.duration - 0.3; return v.play(); });
+setup();
 
 test('dal benvenuto ai profili, con intro', async ({ page }) => {
   await page.goto('#/benvenuto');

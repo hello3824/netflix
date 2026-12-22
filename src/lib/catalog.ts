@@ -1,5 +1,44 @@
+import blender from '../data/blender.json';
 import data from '../data/catalog.json';
 import charts from '../data/top10.json';
+
+export interface Source {
+  height: number;
+  src: string;
+  /** Solo dove il sito consente di scaricare il file */
+  download?: string;
+}
+
+export interface Subtitle {
+  lang: string;
+  label: string;
+  src: string;
+}
+
+export interface Chapter {
+  start: number;
+  title: string;
+}
+
+/** Griglia di fotogrammi per l'anteprima sulla barra: uno ogni `interval` secondi */
+export interface Storyboard {
+  src: string;
+  width: number;
+  height: number;
+  tileWidth: number;
+  tileHeight: number;
+  interval: number;
+}
+
+export interface Media {
+  duration: number;
+  /** Dalla qualità più alta */
+  sources: Source[];
+  subtitles: Subtitle[];
+  chapters: Chapter[];
+  storyboard?: Storyboard;
+  credit: { author: string; license: string; sourceUrl: string };
+}
 
 export interface Title {
   id: number;
@@ -16,9 +55,22 @@ export interface Title {
   rating?: number;
   /** ID YouTube, presente solo dopo `npm run tmdb` */
   trailer?: string;
+  /** Video vero: solo i film liberi di Blender */
+  media?: Media;
 }
 
-export const catalog = data as Title[];
+/** I titoli di partenza: le righe "di Netflix" (novità, generi, titolo in evidenza) usano solo questi. */
+export const originals = data as Title[];
+
+// le immagini salvate nel sito hanno percorsi relativi, come il resto della build
+const local = (path: string) => (path.startsWith('blender/') ? `${import.meta.env.BASE_URL}${path}` : path);
+
+/** Film liberi di Blender (`npm run blender`), dal più recente. */
+export const openMovies = (blender as Title[])
+  .map((t) => ({ ...t, poster: local(t.poster), backdrop: local(t.backdrop) }))
+  .sort((a, b) => b.year - a.year || a.id - b.id);
+
+export const catalog = [...originals, ...openMovies];
 
 type Entry = Title | { ref: number };
 const chart = (entries: Entry[]) =>
@@ -41,7 +93,8 @@ const normalize = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '
 export function search(query: string, list: Title[] = catalog): Title[] {
   const q = normalize(query.trim());
   if (!q) return [];
-  return list.filter((t) => normalize([t.title, ...t.cast, ...t.makers, ...t.genres].join(' ')).includes(q));
+  return list.filter((t) =>
+    normalize([t.title, ...t.cast, ...t.makers, ...t.genres, t.media?.credit.author ?? ''].join(' ')).includes(q));
 }
 
 export function genresOf(list: Title[]): string[] {
@@ -50,7 +103,8 @@ export function genresOf(list: Title[]): string[] {
 
 export const ofGenre = (genre: string, list: Title[] = catalog) => list.filter((t) => t.genres.includes(genre));
 
-export function similar(title: Title, list: Title[] = catalog, limit = 9): Title[] {
+/** I film liberi si consigliano tra loro, e lo stesso gli altri titoli. */
+export function similar(title: Title, list: Title[] = title.media ? openMovies : originals, limit = 9): Title[] {
   const score = (t: Title) => t.genres.filter((g) => title.genres.includes(g)).length;
   return list
     .filter((t) => t.id !== title.id && score(t) > 0)
@@ -58,7 +112,7 @@ export function similar(title: Title, list: Title[] = catalog, limit = 9): Title
     .slice(0, limit);
 }
 
-export const newest = (list: Title[] = catalog, limit = 14) =>
+export const newest = (list: Title[] = originals, limit = 14) =>
   [...list].sort((a, b) => b.year - a.year || a.id - b.id).slice(0, limit);
 
 /**
@@ -81,8 +135,11 @@ const HERO_ART = [1, 5, 6, 11];
 
 /** Titolo in evidenza: cambia ogni giorno, tra quelli con uno sfondo orizzontale. */
 export function featured(list: Title[], day = Math.floor(Date.now() / 86_400_000)): Title {
-  const curated = list.filter((t) => HERO_ART.includes(t.id));
-  const wide = list.filter((t) => t.backdrop);
-  const pool = curated.length ? curated : wide.length ? wide : list;
+  // i film liberi non sono produzioni Netflix: vanno in evidenza solo se non c'è altro
+  const own = list.filter((t) => !t.media);
+  const titles = own.length ? own : list;
+  const curated = titles.filter((t) => HERO_ART.includes(t.id));
+  const wide = titles.filter((t) => t.backdrop);
+  const pool = curated.length ? curated : wide.length ? wide : titles;
   return pool[day % pool.length];
 }

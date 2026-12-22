@@ -8,7 +8,8 @@
     "preview": "vite preview",
     "tmdb": "node scripts/tmdb.mjs",
     "test:e2e": "playwright test",
-    "top10": "node scripts/top10.mjs"
+    "top10": "node scripts/top10.mjs",
+    "blender": "node scripts/blender.mjs"
   },
   "repository": {
     "type": "git",

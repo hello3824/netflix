@@ -19,6 +19,8 @@ export interface Watched {
 export interface Settings {
   autoNext: boolean;
   previews: boolean;
+  /** Lingua dei sottotitoli scelta per i film che ne hanno; vuoto o assente: nessuno */
+  subtitles?: string;
 }
 
 export interface ProfileData {

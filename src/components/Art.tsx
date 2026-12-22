@@ -7,13 +7,16 @@ export function Img({ src, title }: { src: string; title: string }) {
   return <img src={src} alt="" loading="lazy" onError={() => setFailed(true)} />;
 }
 
+/** Le miniature grandi dei film Blender hanno già il titolo disegnato. */
+export const lettered = (title: Title) => Boolean(title.media) && title.backdrop.startsWith('https://');
+
 /** Miniatura orizzontale: sfondo se c'è, altrimenti locandina composta sul suo sfondo sfocato. */
 export default function Art({ title, label = true }: { title: Title; label?: boolean }) {
   if (title.backdrop) {
     return (
       <span className="art">
         <Img src={title.backdrop} title={title.title} />
-        {label && <span className="art-title">{title.title}</span>}
+        {label && !lettered(title) && <span className="art-title">{title.title}</span>}
       </span>
     );
   }

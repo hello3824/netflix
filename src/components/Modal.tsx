@@ -2,10 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { byId, match, similar, type Title } from '../lib/catalog';
 import { useEpisodes } from '../lib/episodes';
+import { qualityLabel } from '../lib/media';
 import { episodeKey } from '../lib/storage';
 import { useStore } from '../lib/store';
 import { ListButton, Thumbs, useOpenTitle, usePlay } from './Actions';
-import Art, { Img } from './Art';
+import Art, { Img, lettered } from './Art';
 import Icon from './Icon';
 
 export default function Modal() {
@@ -42,6 +43,10 @@ function Detail({ title, close }: { title: Title; close: () => void }) {
   const done = progress[title.id];
   const seasons = [...new Set(episodes.map((e) => e.season))];
   const shownSeason = seasons.includes(season) ? season : seasons[0];
+  const media = title.media;
+  // le sorgenti vanno dalla più alta: si scarica la migliore disponibile
+  const download = media?.sources.find((s) => s.download);
+  const best = media ? qualityLabel(media.sources[0].height) : undefined;
 
   useEffect(() => {
     if (!dialog.current?.open) dialog.current?.showModal();
@@ -52,7 +57,7 @@ function Detail({ title, close }: { title: Title; close: () => void }) {
     <dialog ref={dialog} className="modal" aria-labelledby="modal-title"
       onCancel={(e) => { e.preventDefault(); close(); }}
       onClick={(e) => e.target === dialog.current && close()}>
-      <div className="modal-cover">
+      <div className={lettered(title) ? 'modal-cover lettered' : 'modal-cover'}>
         <Art title={title} label={false} />
         <button className="round close" aria-label="Chiudi" onClick={close} autoFocus><Icon name="close" /></button>
         <div className="modal-head">
@@ -62,6 +67,12 @@ function Detail({ title, close }: { title: Title; close: () => void }) {
             <button className="btn primary" onClick={() => play(title.id, done?.season, done?.episode)}>
               <Icon name="play" /> {done ? 'Riprendi' : 'Riproduci'}
             </button>
+            {download && (
+              <a className="btn download" href={download.download} target="_blank" rel="noreferrer"
+                title={`Scarica il film in ${qualityLabel(download.height)}`}>
+                <Icon name="download" /> Scarica
+              </a>
+            )}
             <ListButton title={title} />
             <Thumbs title={title} />
           </div>
@@ -75,12 +86,27 @@ function Detail({ title, close }: { title: Title; close: () => void }) {
               {score && <span className="match">{score}% di corrispondenza</span>}
               <span>{title.year}</span>
               {title.seasons ? <span>{title.seasons} {title.seasons === 1 ? 'stagione' : 'stagioni'}</span> : null}
-              <span className="tag">HD</span>
+              {media && <span>{Math.max(1, Math.round(media.duration / 60))} min</span>}
+              <span className="tag">{best ?? 'HD'}</span>
             </p>
             <p>{title.overview || 'Trama non ancora disponibile.'}</p>
+            {media && (
+              <p className="attribution">
+                Film libero | Autore: {media.credit.author} |{' '}
+                Licenza: {media.credit.license} |{' '}
+                <a href={media.credit.sourceUrl} target="_blank" rel="noreferrer">Pagina originale su video.blender.org</a>
+              </p>
+            )}
           </div>
           <dl>
-            <div><dt>Cast:</dt> <dd>{title.cast.join(', ') || 'N/D'}</dd></div>
+            {media ? (
+              <>
+                <div><dt>Qualità:</dt> <dd>{media.sources.map((s) => qualityLabel(s.height)).join(', ')}</dd></div>
+                <div><dt>Sottotitoli:</dt> <dd>{media.subtitles.map((s) => s.label).join(', ') || 'N/D'}</dd></div>
+              </>
+            ) : (
+              <div><dt>Cast:</dt> <dd>{title.cast.join(', ') || 'N/D'}</dd></div>
+            )}
             <div><dt>Generi:</dt> <dd>{title.genres.join(', ') || 'N/D'}</dd></div>
           </dl>
         </div>

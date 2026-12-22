@@ -1,11 +1,11 @@
 import { useNavigate } from 'react-router-dom';
-import { catalog } from '../lib/catalog';
+import { originals } from '../lib/catalog';
 
 const FAQ = [
   ['Che cos\'è questo sito?', 'Un progetto didattico che riproduce l\'interfaccia di Netflix. Non è Netflix e non è affiliato.'],
   ['Quanto costa?', 'Niente. Non ci sono abbonamenti né pagamenti.'],
   ['Devo registrarmi?', 'No. Non si chiedono email né password: scegli un profilo ed entri.'],
-  ['Cosa posso guardare?', 'Puoi sfogliare il catalogo. Il player riproduce un filmato libero, Big Buck Bunny.'],
+  ['Cosa posso guardare?', 'I film liberi di Blender si guardano per intero. Per gli altri titoli il player mostra un filmato dimostrativo, Big Buck Bunny.'],
 ];
 
 export default function Welcome() {
@@ -14,7 +14,7 @@ export default function Welcome() {
     <main className="welcome">
       <header>
         <div className="wall" aria-hidden="true">
-          {[...catalog, ...catalog].slice(0, 72).map((t, i) => <img key={i} src={t.poster} alt="" loading="lazy" />)}
+          {[...originals, ...originals].slice(0, 72).map((t, i) => <img key={i} src={t.poster} alt="" loading="lazy" />)}
         </div>
         <span className="logo">NETFLIX</span>
         <div>
