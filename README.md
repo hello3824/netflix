@@ -4,14 +4,23 @@ Interfaccia di streaming in stile Netflix, realizzata con React, TypeScript e Vi
 
 ## Funzioni
 
-- Schermata profili: lista, voti e visti di recente sono separati per profilo
-- Home con hero a rotazione, righe per genere e classifica delle serie più votate
-- Pagine Serie TV, Film (con filtro per genere), Novità e La mia lista
-- Ricerca per titolo, persona o genere (tasto `/`), anche senza accenti
-- Scheda titolo condivisibile tramite link, con trama, cast, voto personale e titoli simili
-- Tema chiaro e scuro, layout per telefono, navigazione da tastiera
+- Profili con nome modificabile; lista, voti e avanzamento separati
+- Billboard del giorno, righe a pagine, Top 10 con i numeri grandi, "Perché hai guardato"
+- Anteprima che si espande al passaggio del mouse
+- Player a schermo intero: avanzamento salvato, salti di 10 secondi, salta intro, episodio successivo, scorciatoie (spazio, frecce, M, F, Esc)
+- Scheda titolo con episodi per stagione, titoli simili e informazioni
+- Voto con i pollici e percentuale di corrispondenza calcolata sui propri gusti
+- Ricerca, notifiche, menu profilo, layout per telefono
 
-Il pulsante trailer apre la ricerca su YouTube in una nuova scheda. Non c'è riproduzione video.
+Il player mostra sempre lo stesso video dimostrativo: il trailer di Sintel (Blender Foundation, CC BY 3.0).
+
+## Trailer nelle anteprime (facoltativo)
+
+Con una chiave API gratuita di TMDB lo script aggiunge al catalogo i trailer e gli sfondi mancanti. La chiave non viene inclusa nel sito.
+
+```bash
+TMDB_API_KEY=la-tua-chiave npm run tmdb
+```
 
 ## Avvio
 
@@ -31,10 +40,10 @@ L'app usa `HashRouter` e percorsi relativi: `dist/` si può pubblicare su un qua
 
 ```
 src/
-├── components/   Navbar, Hero, Row, Card, Modal, Poster
-├── pages/        Home, Browse, Grid, Profiles
+├── components/   Navbar, Billboard, Row, Card, Modal, Actions, Art
+├── pages/        Home, Browse, Gallery, Watch, Profiles
 ├── lib/          catalogo, ricerca, stato e salvataggio locale
-├── data/         catalog.json
+├── data/         catalog.json, episodes.json
 └── styles/
 tests/
 ```

@@ -1,25 +1,16 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { byId, similar, trailerUrl } from '../lib/catalog';
+import { byId, match, similar, type Title } from '../lib/catalog';
+import { useEpisodes } from '../lib/episodes';
 import { useStore } from '../lib/store';
-import { useOpenTitle } from './Card';
-import Poster from './Poster';
+import { ListButton, Thumbs, useOpenTitle, usePlay } from './Actions';
+import Art, { Img } from './Art';
+import Icon from './Icon';
 
 export default function Modal() {
   const [params, setParams] = useSearchParams();
   const title = byId(Number(params.get('titolo')));
-  const { list, ratings, toggleList, rate, visit, notify } = useStore();
-  const open = useOpenTitle();
-  const dialog = useRef<HTMLDialogElement>(null);
   const id = title?.id;
-
-  useEffect(() => {
-    const node = dialog.current;
-    if (!id || !node) return;
-    if (!node.open) node.showModal();
-    node.scrollTop = 0;
-    visit(id);
-  }, [id, visit]);
 
   useEffect(() => {
     document.body.classList.toggle('locked', Boolean(id));
@@ -34,71 +25,120 @@ export default function Modal() {
     setParams(next);
   };
 
-  const share = async () => {
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-      notify('Link copiato');
-    } catch {
-      notify('Impossibile copiare il link');
-    }
-  };
+  return <Detail key={title.id} title={title} close={close} />;
+}
 
-  const saved = list.includes(title.id);
-  const rows: [string, string][] = [
-    ['Con', title.cast.join(', ')],
-    [title.type === 'serie' ? 'Ideata da' : 'Regia', title.makers.join(', ')],
-    ['Generi', title.genres.join(', ')],
-  ];
+function Detail({ title, close }: { title: Title; close: () => void }) {
+  const { ratings, list, progress } = useStore();
+  const play = usePlay();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const episodes = useEpisodes(title.type === 'serie' ? title.id : undefined);
+  const [season, setSeason] = useState(progress[title.id]?.season ?? 1);
+  const score = match(title, ratings, list);
+  const done = progress[title.id];
+  const seasons = [...new Set(episodes.map((e) => e.season))];
+  const shownSeason = seasons.includes(season) ? season : seasons[0];
+
+  useEffect(() => {
+    if (!dialog.current?.open) dialog.current?.showModal();
+    dialog.current?.scrollTo(0, 0);
+  }, []);
 
   return (
-    <dialog
-      ref={dialog}
-      className="modal"
-      aria-labelledby="modal-title"
+    <dialog ref={dialog} className="modal" aria-labelledby="modal-title"
       onCancel={(e) => { e.preventDefault(); close(); }}
-      onClick={(e) => e.target === dialog.current && close()}
-    >
+      onClick={(e) => e.target === dialog.current && close()}>
       <div className="modal-cover">
-        <Poster key={title.id} src={title.backdrop || title.poster} title={title.title} className="eager" />
-        <button className="round close" aria-label="Chiudi" onClick={close}>✕</button>
-      </div>
-      <div className="modal-body">
-        <h2 id="modal-title">{title.title}</h2>
-        <div className="actions">
-          <a className="btn primary" href={trailerUrl(title)} target="_blank" rel="noreferrer">▶ Guarda il trailer</a>
-          <button className="btn" onClick={() => toggleList(title.id)}>{saved ? '✓ Nella lista' : '+ La mia lista'}</button>
-          <button className="btn" onClick={share}>Condividi</button>
-        </div>
-        <p className="meta">
-          <span>{title.year}</span>
-          <span>{title.type === 'serie' ? 'Serie TV' : 'Film'}</span>
-          {title.seasons ? <span>{title.seasons} {title.seasons === 1 ? 'stagione' : 'stagioni'}</span> : null}
-          {title.rating ? <span>★ {title.rating.toFixed(1)} su TVmaze</span> : null}
-        </p>
-        {title.overview && <p>{title.overview}</p>}
-        <dl>
-          {rows.filter(([, value]) => value).map(([label, value]) => (
-            <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
-          ))}
-        </dl>
-        <div className="stars" role="group" aria-label="Il tuo voto">
-          <span>Il tuo voto</span>
-          {[1, 2, 3, 4, 5].map((n) => (
-            <button key={n} aria-label={`${n} su 5`} aria-pressed={ratings[title.id] === n}
-              className={n <= (ratings[title.id] ?? 0) ? 'on' : ''}
-              onClick={() => rate(title.id, ratings[title.id] === n ? 0 : n)}>★</button>
-          ))}
-        </div>
-        <h3>Titoli simili</h3>
-        <div className="grid compact">
-          {similar(title).map((t) => (
-            <button key={t.id} className="tile" onClick={() => open(t.id)}>
-              <Poster src={t.poster} title={t.title} />
-              <span>{t.title}</span>
+        <Art title={title} label={false} />
+        <button className="round close" aria-label="Chiudi" onClick={close} autoFocus><Icon name="close" /></button>
+        <div className="modal-head">
+          <h2 id="modal-title">{title.title}</h2>
+          {done && <span className="bar"><span style={{ width: `${(done.time / done.duration) * 100}%` }} /></span>}
+          <div className="buttons">
+            <button className="btn primary" onClick={() => play(title.id, done?.season, done?.episode)}>
+              <Icon name="play" /> {done ? 'Riprendi' : 'Riproduci'}
             </button>
-          ))}
+            <ListButton title={title} />
+            <Thumbs title={title} />
+          </div>
         </div>
+      </div>
+
+      <div className="modal-body">
+        <div className="columns">
+          <div>
+            <p className="meta">
+              {score && <span className="match">{score}% di corrispondenza</span>}
+              <span>{title.year}</span>
+              {title.seasons ? <span>{title.seasons} {title.seasons === 1 ? 'stagione' : 'stagioni'}</span> : null}
+              <span className="tag">HD</span>
+            </p>
+            <p>{title.overview}</p>
+          </div>
+          <dl>
+            <div><dt>Cast:</dt> <dd>{title.cast.join(', ') || 'N/D'}</dd></div>
+            <div><dt>Generi:</dt> <dd>{title.genres.join(', ')}</dd></div>
+          </dl>
+        </div>
+
+        {episodes.length > 0 && (
+          <section>
+            <div className="section-head">
+              <h3>Episodi</h3>
+              <select value={shownSeason} onChange={(e) => setSeason(Number(e.target.value))} aria-label="Stagione">
+                {seasons.map((s) => <option key={s} value={s}>Stagione {s}</option>)}
+              </select>
+            </div>
+            <ol className="episodes">
+              {episodes.filter((e) => e.season === shownSeason).map((e) => (
+                <li key={e.number}>
+                  <button onClick={() => play(title.id, e.season, e.number)}>
+                    <span className="number">{e.number}</span>
+                    <span className="still"><Img src={e.image} title={title.title} /><Icon name="play" /></span>
+                    <span className="episode-name">{e.name}</span>
+                    <span className="runtime">{e.runtime ? `${e.runtime} min` : ''}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+
+        <section>
+          <h3>Altri titoli simili</h3>
+          <div className="similar">{similar(title).map((t) => <SimilarCard key={t.id} title={t} />)}</div>
+        </section>
+
+        <section className="about">
+          <h3>Informazioni su {title.title}</h3>
+          <dl>
+            {title.makers.length > 0 && (
+              <div><dt>{title.type === 'serie' ? 'Creatori:' : 'Regia:'}</dt> <dd>{title.makers.join(', ')}</dd></div>
+            )}
+            <div><dt>Cast:</dt> <dd>{title.cast.join(', ') || 'N/D'}</dd></div>
+            <div><dt>Generi:</dt> <dd>{title.genres.join(', ')}</dd></div>
+          </dl>
+        </section>
       </div>
     </dialog>
+  );
+}
+
+function SimilarCard({ title }: { title: Title }) {
+  const open = useOpenTitle();
+  const { ratings, list } = useStore();
+  const score = match(title, ratings, list);
+  return (
+    <div className="similar-card">
+      <button onClick={() => open(title.id)} aria-label={`Apri ${title.title}`}><Art title={title} /></button>
+      <div className="similar-meta">
+        <p className="meta">
+          {score && <span className="match">{score}%</span>}
+          <span>{title.year}</span>
+        </p>
+        <ListButton title={title} />
+      </div>
+      <p>{title.overview}</p>
+    </div>
   );
 }

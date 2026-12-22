@@ -1,25 +1,28 @@
-import Hero from '../components/Hero';
+import Billboard from '../components/Billboard';
 import Row from '../components/Row';
-import { byId, catalog, newest, topRated, type Title } from '../lib/catalog';
+import { byId, catalog, featured, newest, ofGenre, resolve, similar, topRated } from '../lib/catalog';
+import { continueWatching } from '../lib/storage';
 import { useStore } from '../lib/store';
 
-const HERO_IDS = [1, 3, 6, 11, 5];
-const resolve = (ids: number[]) => ids.map(byId).filter((t): t is Title => Boolean(t));
-const ofGenre = (genre: string) => catalog.filter((t) => t.genres.includes(genre));
+const GENRES = ['Thriller', 'Azione', 'Dramma', 'Commedia', 'Crimine', 'Documentario'];
+export const genrePath = (genre: string) => `/genere/${encodeURIComponent(genre)}`;
 
 export default function Home() {
-  const { list, recent } = useStore();
+  const { profile, list, progress, ratings } = useStore();
+  const watching = continueWatching(progress);
+  const liked = Object.keys(ratings).map(Number).filter((id) => ratings[id] > 0);
+  const because = byId(watching[0] ?? liked[0]);
+
   return (
     <>
-      <Hero titles={resolve(HERO_IDS)} />
+      <Billboard title={featured(catalog)} />
       <main className="rows overlap">
-        <Row heading="Visti di recente" titles={resolve(recent)} />
-        <Row heading="La mia lista" titles={resolve(list)} />
-        <Row heading="Le 10 serie più votate" titles={topRated()} ranked />
-        <Row heading="Novità" titles={newest()} />
-        {['Thriller', 'Azione', 'Dramma', 'Commedia', 'Crimine', 'Documentario'].map((g) => (
-          <Row key={g} heading={g} titles={ofGenre(g)} />
-        ))}
+        <Row heading={`Continua a guardare come ${profile?.name}`} titles={resolve(watching)} />
+        <Row heading="Novità su Netflix" titles={newest()} />
+        <Row heading="Top 10 serie TV" titles={topRated(catalog.filter((t) => t.type === 'serie'))} ranked />
+        <Row heading="La mia lista" titles={resolve(list)} explore="/lista" />
+        {because && <Row heading={`Perché hai guardato ${because.title}`} titles={similar(because, catalog, 14)} />}
+        {GENRES.map((g) => <Row key={g} heading={g} titles={ofGenre(g)} explore={genrePath(g)} />)}
       </main>
     </>
   );

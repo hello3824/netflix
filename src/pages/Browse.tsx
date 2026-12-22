@@ -1,39 +1,30 @@
-import { useState } from 'react';
-import Card from '../components/Card';
-import Hero from '../components/Hero';
+import { useNavigate } from 'react-router-dom';
+import Billboard from '../components/Billboard';
 import Row from '../components/Row';
-import { catalog, genresOf, newest, type Title } from '../lib/catalog';
+import { catalog, featured, genresOf, newest, ofGenre, topRated, type Title } from '../lib/catalog';
+import { genrePath } from './Home';
 
 export default function Browse({ type }: { type: Title['type'] }) {
-  const [genre, setGenre] = useState('');
+  const navigate = useNavigate();
   const all = catalog.filter((t) => t.type === type);
   const heading = type === 'serie' ? 'Serie TV' : 'Film';
 
   return (
     <>
-      <Hero titles={newest(all.filter((t) => t.backdrop || t.poster), 4)} />
+      <div className="subnav">
+        <h1>{heading}</h1>
+        <select value="" aria-label="Generi" onChange={(e) => navigate(`${genrePath(e.target.value)}?tipo=${type}`)}>
+          <option value="" disabled>Generi</option>
+          {genresOf(all).map((g) => <option key={g}>{g}</option>)}
+        </select>
+      </div>
+      <Billboard title={featured(all)} />
       <main className="rows overlap">
-        <div className="toolbar">
-          <h2>{heading}</h2>
-          <select value={genre} onChange={(e) => setGenre(e.target.value)} aria-label="Filtra per genere">
-            <option value="">Tutti i generi</option>
-            {genresOf(all).map((g) => <option key={g}>{g}</option>)}
-          </select>
-        </div>
-        {genre ? (
-          <div className="grid">{all.filter((t) => t.genres.includes(genre)).map((t) => <Card key={t.id} title={t} />)}</div>
-        ) : (
-          genresOf(all).map((g) => {
-            const titles = all.filter((t) => t.genres.includes(g));
-            return titles.length >= 4 ? <Row key={g} heading={g} titles={titles} /> : null;
-          })
-        )}
-        {!genre && (
-          <>
-            <h2>Tutti i titoli</h2>
-            <div className="grid">{all.map((t) => <Card key={t.id} title={t} />)}</div>
-          </>
-        )}
+        {type === 'serie' && <Row heading="Top 10 serie TV" titles={topRated(all)} ranked />}
+        <Row heading="Novità" titles={newest(all)} />
+        {genresOf(all).filter((g) => ofGenre(g, all).length >= 4).map((g) => (
+          <Row key={g} heading={g} titles={ofGenre(g, all)} explore={`${genrePath(g)}?tipo=${type}`} />
+        ))}
       </main>
     </>
   );

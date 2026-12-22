@@ -4,12 +4,13 @@ import Modal from './components/Modal';
 import Navbar from './components/Navbar';
 import { StoreProvider, useStore } from './lib/store';
 import Browse from './pages/Browse';
-import { MyList, News, Search } from './pages/Grid';
+import { Genre, MyList, News, Search } from './pages/Gallery';
 import Home from './pages/Home';
 import Profiles from './pages/Profiles';
+import Watch from './pages/Watch';
 
 function Layout() {
-  const { profile, message } = useStore();
+  const { profile } = useStore();
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -17,6 +18,14 @@ function Layout() {
   }, [pathname]);
 
   if (!profile) return <Profiles />;
+
+  if (pathname.startsWith('/guarda/')) {
+    return (
+      <Routes>
+        <Route path="/guarda/:id" element={<Watch />} />
+      </Routes>
+    );
+  }
 
   return (
     <>
@@ -27,11 +36,11 @@ function Layout() {
         <Route path="/film" element={<Browse key="film" type="film" />} />
         <Route path="/nuovi" element={<News />} />
         <Route path="/lista" element={<MyList />} />
+        <Route path="/genere/:genre" element={<Genre />} />
         <Route path="/cerca" element={<Search />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <Modal />
-      <div className="toast" role="status">{message}</div>
       <footer>
         <p>Progetto didattico, non affiliato a Netflix.</p>
         <p>

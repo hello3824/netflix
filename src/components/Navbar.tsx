@@ -1,26 +1,34 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { newest } from '../lib/catalog';
 import { useStore } from '../lib/store';
+import { useOpenTitle } from './Actions';
+import Art from './Art';
+import Icon from './Icon';
 
-const LINKS = [['/', 'Home'], ['/serie', 'Serie TV'], ['/film', 'Film'], ['/nuovi', 'Novità'], ['/lista', 'La mia lista']];
+const LINKS = [['/', 'Home'], ['/serie', 'Serie TV'], ['/film', 'Film'], ['/nuovi', 'Nuovi e popolari'], ['/lista', 'La mia lista']];
 
 export default function Navbar() {
-  const { profile, selectProfile, theme, toggleTheme, list } = useStore();
+  const { profile, profiles, selectProfile } = useStore();
   const [scrolled, setScrolled] = useState(false);
   const [params] = useSearchParams();
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  const open = useOpenTitle();
   const input = useRef<HTMLInputElement>(null);
   const query = pathname === '/cerca' ? params.get('q') ?? '' : '';
+  const [searching, setSearching] = useState(Boolean(query));
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => setScrolled(window.scrollY > 10);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === '/' && !(e.target instanceof HTMLInputElement)) {
         e.preventDefault();
+        setSearching(true);
         input.current?.focus();
       }
     };
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('keydown', onKey);
     return () => {
@@ -38,18 +46,41 @@ export default function Navbar() {
     <nav className={scrolled ? 'navbar solid' : 'navbar'}>
       <Link className="logo" to="/">NETFLIX</Link>
       <div className="links">
-        {LINKS.map(([to, label]) => (
-          <NavLink key={to} to={to} end>
-            {label}
-            {to === '/lista' && list.length > 0 && <span className="badge">{list.length}</span>}
-          </NavLink>
-        ))}
+        {LINKS.map(([to, label]) => <NavLink key={to} to={to} end>{label}</NavLink>)}
       </div>
-      <input ref={input} type="search" value={query} placeholder="Titoli, persone, generi" aria-label="Cerca"
-        onChange={(e) => onSearch(e.target.value)} />
-      <button className="round small" aria-label="Cambia tema" onClick={toggleTheme}>{theme === 'dark' ? '☾' : '☀'}</button>
-      <button className="avatar" style={{ background: profile?.color }} aria-label="Cambia profilo" title="Cambia profilo"
-        onClick={() => selectProfile(null)}>{profile?.name[0]}</button>
+
+      <div className={searching ? 'search open' : 'search'}>
+        <button aria-label="Cerca" onClick={() => { setSearching(true); input.current?.focus(); }}><Icon name="search" /></button>
+        <input ref={input} value={query} placeholder="Titoli, persone, generi" aria-label="Cerca"
+          onChange={(e) => onSearch(e.target.value)} onBlur={() => !query && setSearching(false)} />
+      </div>
+
+      <div className="menu">
+        <button aria-label="Notifiche"><Icon name="bell" /></button>
+        <div className="dropdown news">
+          {newest(undefined, 4).map((t) => (
+            <button key={t.id} onClick={() => open(t.id)}>
+              <Art title={t} label={false} />
+              <span><b>Da vedere</b>{t.title}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="menu">
+        <button className="who" aria-label="Menu profilo">
+          <span className="avatar" style={{ background: profile?.color }}>{profile?.name[0]}</span>
+          <span className="caret"><Icon name="down" /></span>
+        </button>
+        <div className="dropdown">
+          {profiles.filter((p) => p.id !== profile?.id).map((p) => (
+            <button key={p.id} onClick={() => selectProfile(p.id)}>
+              <span className="avatar" style={{ background: p.color }}>{p.name[0]}</span> {p.name}
+            </button>
+          ))}
+          <button onClick={() => selectProfile(null)}><Icon name="edit" /> Gestisci profili</button>
+        </div>
+      </div>
     </nav>
   );
 }
