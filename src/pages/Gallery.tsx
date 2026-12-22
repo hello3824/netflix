@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
 import Card from '../components/Card';
 import Row from '../components/Row';
-import { catalog, newest, ofGenre, resolve, search, topRated, type Title } from '../lib/catalog';
+import { newest, ofGenre, resolve, search, top10, type Title } from '../lib/catalog';
 import { useStore } from '../lib/store';
 
 const SORTS: Record<string, [string, (a: Title, b: Title) => number]> = {
@@ -48,7 +48,7 @@ export function Search() {
     <>
       <input className="mobile-search" value={query} placeholder="Titoli, persone, generi" aria-label="Cerca nel catalogo"
         onChange={(e) => setParams({ q: e.target.value }, { replace: true })} />
-      <Page heading={query ? `Risultati per “${query}”` : 'Esplora il catalogo'} titles={query ? search(query) : topRated()}
+      <Page heading={query ? `Risultati per “${query}”` : 'Esplora il catalogo'} titles={query ? search(query) : newest(undefined, 18)}
         empty="La ricerca non ha prodotto risultati." />
     </>
   );
@@ -58,8 +58,9 @@ export function News() {
   return (
     <main className="rows page">
       <Row heading="Novità su Netflix" titles={newest()} />
-      <Row heading="Top 10 serie TV" titles={topRated(catalog.filter((t) => t.type === 'serie'))} ranked />
-      <Row heading="Top 10 film" titles={newest(catalog.filter((t) => t.type === 'film'), 10)} ranked />
+      <h1>La settimana del {top10.week}</h1>
+      <Row heading="Top 10 serie TV in Italia" titles={top10.serie} ranked />
+      <Row heading="Top 10 film in Italia" titles={top10.film} ranked />
     </main>
   );
 }

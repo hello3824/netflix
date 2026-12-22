@@ -17,6 +17,10 @@ Interfaccia di streaming in stile Netflix, realizzata con React, TypeScript e Vi
 
 Il player mostra sempre lo stesso video dimostrativo: il trailer di Sintel (Blender Foundation, CC BY 3.0).
 
+## Top 10 italiana
+
+`npm run top10` scarica il file ufficiale che Netflix pubblica su [Tudum Top 10](https://www.netflix.com/tudum/top10) e aggiorna le classifiche. Il workflow di pubblicazione lo fa da solo ogni mercoledì.
+
 ## Trailer nelle anteprime (facoltativo)
 
 Con una chiave API gratuita di TMDB lo script aggiunge al catalogo i trailer e gli sfondi mancanti. La chiave non viene inclusa nel sito.

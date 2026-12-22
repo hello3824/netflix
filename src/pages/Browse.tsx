@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import Billboard from '../components/Billboard';
 import Row from '../components/Row';
-import { catalog, featured, genresOf, newest, ofGenre, topRated, type Title } from '../lib/catalog';
+import { catalog, featured, genresOf, newest, ofGenre, top10, type Title } from '../lib/catalog';
 import { genrePath } from './Home';
 
 export default function Browse({ type }: { type: Title['type'] }) {
@@ -20,7 +20,7 @@ export default function Browse({ type }: { type: Title['type'] }) {
       </section>
       <Billboard title={featured(all)} />
       <main className="rows overlap">
-        {type === 'serie' && <Row heading="Top 10 serie TV" titles={topRated(all)} ranked />}
+        <Row heading={`Top 10 ${type === 'serie' ? 'serie TV' : 'film'} in Italia`} titles={top10[type]} ranked />
         <Row heading="Novità" titles={newest(all)} />
         {genresOf(all).filter((g) => ofGenre(g, all).length >= 4).map((g) => (
           <Row key={g} heading={g} titles={ofGenre(g, all)} explore={`${genrePath(g)}?tipo=${type}`} />

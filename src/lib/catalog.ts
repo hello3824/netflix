@@ -1,4 +1,5 @@
 import data from '../data/catalog.json';
+import charts from '../data/top10.json';
 
 export interface Title {
   id: number;
@@ -19,7 +20,20 @@ export interface Title {
 
 export const catalog = data as Title[];
 
-export const byId = (id: number) => catalog.find((t) => t.id === id);
+type Entry = Title | { ref: number };
+const chart = (entries: Entry[]) =>
+  entries.map((e) => ('ref' in e ? catalog.find((t) => t.id === e.ref)! : e)).filter(Boolean);
+
+/** Classifica ufficiale Netflix per l'Italia, aggiornata con `npm run top10`. */
+export const top10 = {
+  week: new Date(`${charts.week}T12:00:00`).toLocaleDateString('it-IT', { day: 'numeric', month: 'long' }),
+  serie: chart(charts.serie as Entry[]),
+  film: chart(charts.film as Entry[]),
+};
+
+// i titoli in classifica ma fuori catalogo si aprono comunque
+const everything = new Map([...top10.serie, ...top10.film, ...catalog].map((t) => [t.id, t]));
+export const byId = (id: number) => everything.get(id);
 export const resolve = (ids: number[]) => ids.map(byId).filter((t): t is Title => Boolean(t));
 
 const normalize = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
@@ -47,9 +61,6 @@ export function similar(title: Title, list: Title[] = catalog, limit = 9): Title
 export const newest = (list: Title[] = catalog, limit = 14) =>
   [...list].sort((a, b) => b.year - a.year || a.id - b.id).slice(0, limit);
 
-export const topRated = (list: Title[] = catalog, limit = 10) =>
-  [...list].sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0) || b.year - a.year).slice(0, limit);
-
 /**
  * Percentuale di corrispondenza con i gusti del profilo: quanto i generi del titolo
  * compaiono tra quelli che piacciono o sono in lista. Senza segnali non si mostra.
@@ -60,7 +71,7 @@ export function match(title: Title, ratings: Record<number, number>, list: numbe
   Object.entries(ratings).forEach(([id, value]) => add(Number(id), value));
   list.forEach((id) => add(id, 1));
   const max = Math.max(0, ...weights.values());
-  if (max === 0) return undefined;
+  if (max === 0 || title.genres.length === 0) return undefined;
   const affinity = title.genres.reduce((sum, g) => sum + (weights.get(g) ?? 0), 0) / (title.genres.length * max);
   return Math.round(Math.min(99, Math.max(40, 65 + affinity * 34)));
 }

@@ -124,6 +124,8 @@ h2 a:hover small, h2 a:focus-visible small { opacity: 1; }
 .ranked .card-open { width: 52%; flex: none; margin-left: -4%; z-index: 1; }
 .rank { width: 52%; height: 100%; overflow: visible; }
 .ranked:has(.rank[viewBox='0 0 130 150']) { width: calc((92vw - 2vw) / 5); }
+.ranked:has(.rank[viewBox='0 0 130 150']) .card-open { width: 43.3%; }
+.ranked:has(.rank[viewBox='0 0 130 150']) .rank { width: 60%; }
 .rank text { font: 800 190px 'Bebas Neue', sans-serif; letter-spacing: -8px; fill: var(--bg); stroke: #595959; stroke-width: 4; }
 .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4vw .4vw; padding: 24px 0 40px; }
 .grid .card { width: 100%; }

@@ -1,0 +1,279 @@
+{
+ "week": "2026-12-20",
+ "serie": [
+  {
+   "id": 1000,
+   "type": "serie",
+   "title": "The Murder of JonBenét Ramsey",
+   "year": 2026,
+   "genres": [
+    "Dramma",
+    "Crimine"
+   ],
+   "cast": [],
+   "makers": [],
+   "overview": "",
+   "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/656/1641915.jpg",
+   "backdrop": "",
+   "rating": 6.9
+  },
+  {
+   "id": 1001,
+   "type": "serie",
+   "title": "Pride and Prejudice",
+   "year": 2026,
+   "genres": [
+    "Dramma",
+    "Romantico",
+    "Storico"
+   ],
+   "cast": [],
+   "makers": [],
+   "overview": "",
+   "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/641/1604172.jpg",
+   "backdrop": "",
+   "rating": 6.6
+  },
+  {
+   "id": 1002,
+   "type": "serie",
+   "title": "Grifters",
+   "year": 2026,
+   "genres": [],
+   "cast": [],
+   "makers": [],
+   "overview": "",
+   "poster": "",
+   "backdrop": ""
+  },
+  {
+   "id": 1003,
+   "type": "serie",
+   "title": "The Cage",
+   "year": 2022,
+   "genres": [
+    "Dramma",
+    "Commedia",
+    "Romantico"
+   ],
+   "cast": [],
+   "makers": [],
+   "overview": "",
+   "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/424/1062303.jpg",
+   "backdrop": ""
+  },
+  {
+   "id": 1004,
+   "type": "serie",
+   "title": "Trinity",
+   "year": 2026,
+   "genres": [
+    "Dramma",
+    "Thriller"
+   ],
+   "cast": [],
+   "makers": [],
+   "overview": "",
+   "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/652/1631194.jpg",
+   "backdrop": "",
+   "rating": 5.7
+  },
+  {
+   "id": 1005,
+   "type": "serie",
+   "title": "The Good Boss",
+   "year": 2026,
+   "genres": [],
+   "cast": [],
+   "makers": [],
+   "overview": "",
+   "poster": "",
+   "backdrop": ""
+  },
+  {
+   "id": 1006,
+   "type": "serie",
+   "title": "Hide and See!",
+   "year": 2026,
+   "genres": [],
+   "cast": [],
+   "makers": [],
+   "overview": "",
+   "poster": "",
+   "backdrop": ""
+  },
+  {
+   "id": 1007,
+   "type": "serie",
+   "title": "ChiaroScuro",
+   "year": 2026,
+   "genres": [
+    "Dramma",
+    "Commedia",
+    "Crimine"
+   ],
+   "cast": [],
+   "makers": [],
+   "overview": "",
+   "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/644/1611035.jpg",
+   "backdrop": "",
+   "rating": 7.6
+  },
+  {
+   "id": 1008,
+   "type": "serie",
+   "title": "From: stagione 1",
+   "year": 2022,
+   "genres": [
+    "Dramma",
+    "Horror",
+    "Sci-Fi"
+   ],
+   "cast": [],
+   "makers": [],
+   "overview": "",
+   "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/621/1554646.jpg",
+   "backdrop": "",
+   "rating": 7.8
+  },
+  {
+   "id": 1009,
+   "type": "serie",
+   "title": "From: stagione 3",
+   "year": 2022,
+   "genres": [
+    "Dramma",
+    "Horror",
+    "Sci-Fi"
+   ],
+   "cast": [],
+   "makers": [],
+   "overview": "",
+   "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/621/1554646.jpg",
+   "backdrop": "",
+   "rating": 7.8
+  }
+ ],
+ "film": [
+  {
+   "id": 2000,
+   "type": "film",
+   "title": "The Champs",
+   "year": 2026,
+   "genres": [],
+   "cast": [],
+   "makers": [],
+   "overview": "",
+   "poster": "",
+   "backdrop": ""
+  },
+  {
+   "id": 2001,
+   "type": "film",
+   "title": "Proxies",
+   "year": 2026,
+   "genres": [],
+   "cast": [],
+   "makers": [],
+   "overview": "",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/8/8b/Proxies_%282026_film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "backdrop": ""
+  },
+  {
+   "id": 2002,
+   "type": "film",
+   "title": "Bad Day",
+   "year": 2026,
+   "genres": [],
+   "cast": [],
+   "makers": [],
+   "overview": "",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/f/f1/Bad_Day_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "backdrop": ""
+  },
+  {
+   "id": 2003,
+   "type": "film",
+   "title": "Give Me Some Sugah",
+   "year": 2026,
+   "genres": [],
+   "cast": [],
+   "makers": [],
+   "overview": "",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/9/92/Give_Me_Some_Sugah_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "backdrop": ""
+  },
+  {
+   "id": 2004,
+   "type": "film",
+   "title": "Mission: Impossible - The Final Reckoning",
+   "year": 2025,
+   "genres": [],
+   "cast": [],
+   "makers": [],
+   "overview": "",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/1/1f/Mission_Impossible_%E2%80%93_The_Final_Reckoning_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "backdrop": ""
+  },
+  {
+   "id": 2005,
+   "type": "film",
+   "title": "How to Train Your Dragon",
+   "year": 2025,
+   "genres": [],
+   "cast": [],
+   "makers": [],
+   "overview": "",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/8/80/How_To_Train_Your_Dragon_2025_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "backdrop": ""
+  },
+  {
+   "id": 2006,
+   "type": "film",
+   "title": "Permafrost",
+   "year": 2026,
+   "genres": [],
+   "cast": [],
+   "makers": [],
+   "overview": "",
+   "poster": "",
+   "backdrop": ""
+  },
+  {
+   "id": 2007,
+   "type": "film",
+   "title": "Dr. Seuss' The Grinch",
+   "year": 2018,
+   "genres": [],
+   "cast": [],
+   "makers": [],
+   "overview": "",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/4/4f/The_Grinch%2C_final_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "backdrop": ""
+  },
+  {
+   "id": 2008,
+   "type": "film",
+   "title": "Krampus",
+   "year": 2015,
+   "genres": [],
+   "cast": [],
+   "makers": [],
+   "overview": "",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/1/1e/Krampus_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "backdrop": ""
+  },
+  {
+   "id": 2009,
+   "type": "film",
+   "title": "Guarding Stars",
+   "year": 2026,
+   "genres": [],
+   "cast": [],
+   "makers": [],
+   "overview": "",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/8/89/Guarding_Stars_film_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "backdrop": ""
+  }
+ ]
+}

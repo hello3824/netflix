@@ -77,11 +77,11 @@ function Detail({ title, close }: { title: Title; close: () => void }) {
               {title.seasons ? <span>{title.seasons} {title.seasons === 1 ? 'stagione' : 'stagioni'}</span> : null}
               <span className="tag">HD</span>
             </p>
-            <p>{title.overview}</p>
+            <p>{title.overview || 'Trama non ancora disponibile.'}</p>
           </div>
           <dl>
             <div><dt>Cast:</dt> <dd>{title.cast.join(', ') || 'N/D'}</dd></div>
-            <div><dt>Generi:</dt> <dd>{title.genres.join(', ')}</dd></div>
+            <div><dt>Generi:</dt> <dd>{title.genres.join(', ') || 'N/D'}</dd></div>
           </dl>
         </div>
 
@@ -114,10 +114,12 @@ function Detail({ title, close }: { title: Title; close: () => void }) {
           </section>
         )}
 
-        <section>
-          <h3>Altri titoli simili</h3>
-          <div className="similar">{similar(title).map((t) => <SimilarCard key={t.id} title={t} />)}</div>
-        </section>
+        {similar(title).length > 0 && (
+          <section>
+            <h3>Altri titoli simili</h3>
+            <div className="similar">{similar(title).map((t) => <SimilarCard key={t.id} title={t} />)}</div>
+          </section>
+        )}
 
         <section className="about">
           <h3>Informazioni su {title.title}</h3>

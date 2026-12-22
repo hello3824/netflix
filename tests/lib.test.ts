@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import episodes from '../src/data/episodes.json';
-import { catalog, featured, match, search, similar } from '../src/lib/catalog';
+import { byId, catalog, featured, match, search, similar, top10 } from '../src/lib/catalog';
 import { continueWatching, emptyProfile, legacyProfile, read, remember, sanitizeProfile, toggle } from '../src/lib/storage';
 
 const store = (data: Record<string, string>) => ({ getItem: (key: string) => data[key] ?? null });
@@ -10,6 +10,14 @@ describe('catalogo', () => {
     expect(catalog).toHaveLength(50);
     expect(new Set(catalog.map((t) => t.id)).size).toBe(50);
     expect(catalog.filter((t) => !t.poster || !t.overview).map((t) => t.title)).toEqual([]);
+  });
+
+  it('ha la Top 10 italiana completa e apribile', () => {
+    for (const list of [top10.serie, top10.film]) {
+      expect(list).toHaveLength(10);
+      expect(new Set(list.map((t) => t.id)).size).toBe(10);
+      expect(list.every((t) => byId(t.id) === t)).toBe(true);
+    }
   });
 
   it('ha gli episodi di ogni serie', () => {

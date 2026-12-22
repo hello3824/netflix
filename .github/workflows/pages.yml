@@ -3,6 +3,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Netflix pubblica le classifiche il martedì
+  schedule:
+    - cron: '0 6 * * 3'
 permissions:
   contents: read
   pages: write
@@ -20,6 +23,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # se la fonte non risponde si tiene la classifica salvata
+      - run: npm run top10
+        continue-on-error: true
       - run: npm test
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3

@@ -50,6 +50,14 @@ test('lista, scheda e tasto Indietro', async ({ page }) => {
   await expect(page.locator('.modal')).toHaveCount(0);
 });
 
+test('un titolo della Top 10 fuori catalogo si apre', async ({ page }) => {
+  await enter(page, '#/nuovi');
+  const row = page.locator('.row', { hasText: 'Top 10 film in Italia' });
+  await expect(row.locator('.card')).toHaveCount(10);
+  await row.locator('.card-open').first().click();
+  await expect(page.locator('.modal-head h2')).toBeVisible();
+});
+
 test('anteprima al passaggio del mouse', async ({ page }) => {
   await enter(page);
   await page.locator('.row .card').first().hover();

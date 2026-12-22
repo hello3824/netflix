@@ -1,6 +1,6 @@
 import Billboard from '../components/Billboard';
 import Row from '../components/Row';
-import { byId, catalog, featured, newest, ofGenre, resolve, similar, topRated } from '../lib/catalog';
+import { byId, catalog, featured, newest, ofGenre, resolve, similar, top10 } from '../lib/catalog';
 import { continueWatching } from '../lib/storage';
 import { useStore } from '../lib/store';
 
@@ -19,7 +19,8 @@ export default function Home() {
       <main className="rows overlap">
         <Row heading={`Continua a guardare come ${profile?.name}`} titles={resolve(watching)} />
         <Row heading="Novità su Netflix" titles={newest()} />
-        <Row heading="Top 10 serie TV" titles={topRated(catalog.filter((t) => t.type === 'serie'))} ranked />
+        <Row heading="Top 10 serie TV in Italia" titles={top10.serie} ranked />
+        <Row heading="Top 10 film in Italia" titles={top10.film} ranked />
         <Row heading="La mia lista" titles={resolve(list)} explore="/lista" />
         {because && <Row heading={`Perché hai guardato ${because.title}`} titles={similar(because, catalog, 14)} />}
         {GENRES.map((g) => <Row key={g} heading={g} titles={ofGenre(g)} explore={genrePath(g)} />)}
