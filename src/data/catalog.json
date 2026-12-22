@@ -1,0 +1,1105 @@
+[
+ {
+  "id": 1,
+  "title": "Stranger Things",
+  "year": 2016,
+  "genres": [
+   "Thriller",
+   "Sci-Fi"
+  ],
+  "cast": [
+   "Winona Ryder",
+   "Caleb McLaughlin",
+   "Finn Wolfhard",
+   "Gaten Matarazzo",
+   "Natalia Dyer"
+  ],
+  "makers": [
+   "Ross Duffer",
+   "Matt Duffer"
+  ],
+  "overview": "Nella cittadina di Hawkins un ragazzino scompare. Gli amici, la madre e lo sceriffo si imbattono in esperimenti segreti, forze soprannaturali e una misteriosa bambina.",
+  "poster": "https://static.tvmaze.com/uploads/images/original_untouched/595/1489169.jpg",
+  "backdrop": "https://static.tvmaze.com/uploads/images/original_untouched/70/175852.jpg",
+  "type": "serie",
+  "seasons": 5,
+  "rating": 8.4
+ },
+ {
+  "id": 2,
+  "title": "The Witcher",
+  "year": 2019,
+  "genres": [
+   "Fantasy",
+   "Avventura"
+  ],
+  "cast": [
+   "Freya Allan",
+   "Henry Cavill",
+   "Liam Hemsworth",
+   "Anya Chalotra",
+   "Mimî M. Khayisa"
+  ],
+  "makers": [
+   "Lauren Schmidt Hissrich"
+  ],
+  "overview": "Geralt di Rivia, cacciatore di mostri mutante, attraversa un continente in guerra dove spesso gli uomini si rivelano peggiori delle creature che combatte.",
+  "poster": "https://static.tvmaze.com/uploads/images/original_untouched/594/1486674.jpg",
+  "backdrop": "https://static.tvmaze.com/uploads/images/original_untouched/174/436259.jpg",
+  "type": "serie",
+  "seasons": 4,
+  "rating": 7.8
+ },
+ {
+  "id": 3,
+  "title": "Squid Game",
+  "year": 2021,
+  "genres": [
+   "Dramma",
+   "Thriller"
+  ],
+  "cast": [
+   "Lee Jung Jae",
+   "Wi Ha Joon",
+   "Lee Byung Hun",
+   "Park Hae Soo",
+   "Jung Ho Yun"
+  ],
+  "makers": [
+   "Hwang Dong-hyuk"
+  ],
+  "overview": "Centinaia di persone sommerse dai debiti accettano di sfidarsi in giochi per bambini per un premio enorme. Chi perde, muore.",
+  "poster": "https://static.tvmaze.com/uploads/images/original_untouched/576/1440521.jpg",
+  "backdrop": "https://static.tvmaze.com/uploads/images/original_untouched/352/881314.jpg",
+  "type": "serie",
+  "seasons": 3,
+  "rating": 7.9
+ },
+ {
+  "id": 4,
+  "title": "La casa di carta",
+  "year": 2017,
+  "genres": [
+   "Thriller",
+   "Crimine"
+  ],
+  "cast": [
+   "Darko Peric",
+   "Jaime Lorente",
+   "Miguel Herrán",
+   "Úrsula Corberó",
+   "Álvaro Morte"
+  ],
+  "makers": [
+   "Álex Pina"
+  ],
+  "overview": "Il Professore recluta otto rapinatori per un colpo senza precedenti: occupare la Zecca di Spagna e stampare miliardi di euro tenendo in ostaggio chi c'è dentro.",
+  "poster": "https://static.tvmaze.com/uploads/images/original_untouched/376/940830.jpg",
+  "backdrop": "https://static.tvmaze.com/uploads/images/original_untouched/209/523445.jpg",
+  "type": "serie",
+  "seasons": 4,
+  "rating": 8
+ },
+ {
+  "id": 5,
+  "title": "Dark",
+  "year": 2017,
+  "genres": [
+   "Mistero",
+   "Sci-Fi"
+  ],
+  "cast": [
+   "Louis Hofmann",
+   "Karoline Eichhorn",
+   "Stephan Kampwirth",
+   "Maja Schöne",
+   "Lisa Vicari"
+  ],
+  "makers": [
+   "Jantje Friese",
+   "Baran bo Odar"
+  ],
+  "overview": "La scomparsa di un bambino a Winden porta alla luce i segreti di quattro famiglie e un intreccio di viaggi nel tempo che attraversa generazioni.",
+  "poster": "https://static.tvmaze.com/uploads/images/original_untouched/504/1262352.jpg",
+  "backdrop": "https://static.tvmaze.com/uploads/images/original_untouched/219/547866.jpg",
+  "type": "serie",
+  "seasons": 3,
+  "rating": 8.2
+ },
+ {
+  "id": 6,
+  "title": "Breaking Bad",
+  "year": 2008,
+  "genres": [
+   "Crimine",
+   "Dramma"
+  ],
+  "cast": [
+   "Bryan Cranston",
+   "Aaron Paul",
+   "Anna Gunn",
+   "RJ Mitte",
+   "Dean Norris"
+  ],
+  "makers": [
+   "Vince Gilligan"
+  ],
+  "overview": "Un professore di chimica scopre di avere un cancro e inizia a produrre metanfetamina per assicurare un futuro alla famiglia, fino a diventare un boss spietato.",
+  "poster": "https://static.tvmaze.com/uploads/images/original_untouched/501/1253519.jpg",
+  "backdrop": "https://static.tvmaze.com/uploads/images/original_untouched/219/547904.jpg",
+  "type": "serie",
+  "seasons": 5,
+  "rating": 9.2
+ },
+ {
+  "id": 7,
+  "title": "Peaky Blinders",
+  "year": 2013,
+  "genres": [
+   "Dramma",
+   "Crimine"
+  ],
+  "cast": [
+   "Cillian Murphy",
+   "Sophie Rundle",
+   "Paul Anderson",
+   "Harry Kirton",
+   "Helen McCrory"
+  ],
+  "makers": [
+   "Steven Knight"
+  ],
+  "overview": "Birmingham, primo dopoguerra: Tommy Shelby guida la sua banda dalle corse truccate fino alle stanze del potere.",
+  "poster": "https://static.tvmaze.com/uploads/images/original_untouched/48/122213.jpg",
+  "backdrop": "https://static.tvmaze.com/uploads/images/original_untouched/90/226570.jpg",
+  "type": "serie",
+  "seasons": 6,
+  "rating": 8.5
+ },
+ {
+  "id": 8,
+  "title": "Narcos",
+  "year": 2015,
+  "genres": [
+   "Crimine",
+   "Dramma"
+  ],
+  "cast": [
+   "Pedro Pascal",
+   "Boyd Holbrook",
+   "Wagner Moura",
+   "Alberto Ammann",
+   "Paulina Gaitán"
+  ],
+  "makers": [
+   "Chris Brancato",
+   "Doug Miro",
+   "Carlo Bernard"
+  ],
+  "overview": "L'ascesa e la caduta dei grandi cartelli colombiani della cocaina e la caccia degli agenti americani ai loro capi.",
+  "poster": "https://static.tvmaze.com/uploads/images/original_untouched/498/1246087.jpg",
+  "backdrop": "https://static.tvmaze.com/uploads/images/original_untouched/71/179118.jpg",
+  "type": "serie",
+  "seasons": 3,
+  "rating": 8.4
+ },
+ {
+  "id": 9,
+  "title": "The Crown",
+  "year": 2016,
+  "genres": [
+   "Dramma",
+   "Storico"
+  ],
+  "cast": [
+   "Claire Foy",
+   "Olivia Colman",
+   "Imelda Staunton",
+   "Matt Smith",
+   "Tobias Menzies"
+  ],
+  "makers": [
+   "Peter Morgan"
+  ],
+  "overview": "Il regno di Elisabetta II, tra doveri di Stato, crisi politiche e drammi privati della famiglia reale.",
+  "poster": "https://static.tvmaze.com/uploads/images/original_untouched/632/1580063.jpg",
+  "backdrop": "https://static.tvmaze.com/uploads/images/original_untouched/83/208921.jpg",
+  "type": "serie",
+  "seasons": 6,
+  "rating": 8.4
+ },
+ {
+  "id": 10,
+  "title": "Ozark",
+  "year": 2017,
+  "genres": [
+   "Crimine",
+   "Dramma"
+  ],
+  "cast": [
+   "Jason Bateman",
+   "Laura Linney",
+   "Sofia Hublitz",
+   "Skylar Gaertner",
+   "Julia Garner"
+  ],
+  "makers": [
+   "Bill Dubuque",
+   "Mark Williams"
+  ],
+  "overview": "Un consulente finanziario trascina la famiglia sul lago di Ozark per riciclare il denaro di un cartello e salvarsi la vita.",
+  "poster": "https://static.tvmaze.com/uploads/images/original_untouched/398/996611.jpg",
+  "backdrop": "https://static.tvmaze.com/uploads/images/original_untouched/219/547674.jpg",
+  "type": "serie",
+  "seasons": 4,
+  "rating": 8.2
+ },
+ {
+  "id": 11,
+  "title": "Wednesday",
+  "year": 2022,
+  "genres": [
+   "Mistero",
+   "Commedia Nera"
+  ],
+  "cast": [
+   "Jenna Ortega",
+   "Hunter Doohan",
+   "Georgie Farmer",
+   "Emma Myers",
+   "Joy Sunday"
+  ],
+  "makers": [
+   "Miles Millar",
+   "Alfred Gough"
+  ],
+  "overview": "Mercoledì Addams arriva alla Nevermore Academy, dove indaga su una serie di omicidi e sui segreti legati al passato dei genitori.",
+  "poster": "https://static.tvmaze.com/uploads/images/original_untouched/657/1643958.jpg",
+  "backdrop": "https://static.tvmaze.com/uploads/images/original_untouched/423/1059627.jpg",
+  "type": "serie",
+  "seasons": 2,
+  "rating": 7.9
+ },
+ {
+  "id": 12,
+  "title": "You",
+  "year": 2018,
+  "genres": [
+   "Thriller",
+   "Dramma"
+  ],
+  "cast": [
+   "Penn Badgley",
+   "Victoria Pedretti",
+   "Charlotte Ritchie",
+   "Tati Gabrielle",
+   "Elizabeth Lail"
+  ],
+  "makers": [
+   "Greg Berlanti",
+   "Sera Gamble"
+  ],
+  "overview": "Un libraio affascinante e intelligente nasconde un'ossessione che lo spinge a inserirsi nella vita delle donne che ama, a qualunque costo.",
+  "poster": "https://static.tvmaze.com/uploads/images/original_untouched/564/1412472.jpg",
+  "backdrop": "https://static.tvmaze.com/uploads/images/original_untouched/203/507908.jpg",
+  "type": "serie",
+  "seasons": 5,
+  "rating": 7.5
+ },
+ {
+  "id": 13,
+  "title": "Cobra Kai",
+  "year": 2018,
+  "genres": [
+   "Azione",
+   "Dramma"
+  ],
+  "cast": [
+   "Ralph Macchio",
+   "William Zabka",
+   "Xolo Maridueña",
+   "Mary Mouser",
+   "Courtney Henggeler"
+  ],
+  "makers": [
+   "Jon Hurwitz",
+   "Hayden Schlossberg",
+   "Josh Heald"
+  ],
+  "overview": "Trent'anni dopo il torneo che li ha resi rivali, Johnny Lawrence riapre il dojo Cobra Kai e la sfida con Daniel LaRusso si riaccende.",
+  "poster": "https://static.tvmaze.com/uploads/images/original_untouched/536/1340290.jpg",
+  "backdrop": "https://static.tvmaze.com/uploads/images/original_untouched/146/365708.jpg",
+  "type": "serie",
+  "seasons": 6,
+  "rating": 7.2
+ },
+ {
+  "id": 14,
+  "title": "Emily in Paris",
+  "year": 2020,
+  "genres": [
+   "Commedia",
+   "Romantico"
+  ],
+  "cast": [
+   "Lily Collins",
+   "Ashley Park",
+   "Philippine Leroy-Baulieu",
+   "Samuel Arnold",
+   "Bruno Gouery"
+  ],
+  "makers": [
+   "Darren Star"
+  ],
+  "overview": "Una giovane esperta di marketing di Chicago si trasferisce a Parigi, tra un lavoro che non perdona, nuove amicizie e amori complicati.",
+  "poster": "https://static.tvmaze.com/uploads/images/original_untouched/652/1630937.jpg",
+  "backdrop": "https://static.tvmaze.com/uploads/images/original_untouched/266/665802.jpg",
+  "type": "serie",
+  "seasons": 6,
+  "rating": 7
+ },
+ {
+  "id": 15,
+  "title": "The Night Agent",
+  "year": 2023,
+  "genres": [
+   "Thriller",
+   "Azione"
+  ],
+  "cast": [
+   "Gabriel Basso",
+   "Luciane Buchanan",
+   "Fola Evans-Akingbola",
+   "Louis Herthum",
+   "Amanda Warren"
+  ],
+  "makers": [
+   "Shawn Ryan"
+  ],
+  "overview": "Un giovane agente dell'FBI assegnato a un telefono notturno della Casa Bianca riceve una chiamata che lo trascina in una cospirazione.",
+  "poster": "https://static.tvmaze.com/uploads/images/original_untouched/614/1536331.jpg",
+  "backdrop": "https://static.tvmaze.com/uploads/images/original_untouched/453/1133467.jpg",
+  "type": "serie",
+  "seasons": 3,
+  "rating": 7.7
+ },
+ {
+  "id": 16,
+  "title": "Ginny & Georgia",
+  "year": 2021,
+  "genres": [
+   "Commedia",
+   "Dramma"
+  ],
+  "cast": [
+   "Brianne Howey",
+   "Antonia Gentry",
+   "Diesel La Torraca",
+   "Felix Mallard",
+   "Sara Waisglass"
+  ],
+  "makers": [
+   "Sarah Lampert"
+  ],
+  "overview": "Georgia e sua figlia Ginny cercano di ricominciare in una tranquilla città del New England, ma il passato della madre torna a galla.",
+  "poster": "https://static.tvmaze.com/uploads/images/original_untouched/570/1427139.jpg",
+  "backdrop": "https://static.tvmaze.com/uploads/images/original_untouched/297/744590.jpg",
+  "type": "serie",
+  "seasons": 4,
+  "rating": 7.1
+ },
+ {
+  "id": 17,
+  "title": "The Diplomat",
+  "year": 2023,
+  "genres": [
+   "Thriller",
+   "Dramma"
+  ],
+  "cast": [
+   "Keri Russell",
+   "Rufus Sewell",
+   "Ali Ahn",
+   "Ato Essandoh",
+   "Nana Mensah"
+  ],
+  "makers": [
+   "Debora Cahn"
+  ],
+  "overview": "Una diplomatica esperta di crisi viene nominata ambasciatrice nel Regno Unito mentre il matrimonio e la politica internazionale vacillano.",
+  "poster": "https://static.tvmaze.com/uploads/images/original_untouched/646/1615567.jpg",
+  "backdrop": "https://static.tvmaze.com/uploads/images/original_untouched/456/1141071.jpg",
+  "type": "serie",
+  "seasons": 4,
+  "rating": 7.9
+ },
+ {
+  "id": 18,
+  "title": "Outer Banks",
+  "year": 2020,
+  "genres": [
+   "Avventura",
+   "Mistero"
+  ],
+  "cast": [
+   "Madelyn Cline",
+   "Chase Stokes",
+   "Jonathan Daviss",
+   "Madison Bailey",
+   "Drew Starkey"
+  ],
+  "makers": [
+   "Josh Pate",
+   "Jonas Pate",
+   "Shannon Burke"
+  ],
+  "overview": "Su un'isola divisa tra ricchi e lavoratori, un gruppo di ragazzi va a caccia di un tesoro leggendario legato a un padre scomparso.",
+  "poster": "https://static.tvmaze.com/uploads/images/original_untouched/635/1589150.jpg",
+  "backdrop": "https://static.tvmaze.com/uploads/images/original_untouched/328/821701.jpg",
+  "type": "serie",
+  "seasons": 5,
+  "rating": 6.9
+ },
+ {
+  "id": 19,
+  "title": "Never Have I Ever",
+  "year": 2020,
+  "genres": [
+   "Commedia",
+   "Dramma"
+  ],
+  "cast": [
+   "Maitreyi Ramakrishnan",
+   "Poorna Jagannathan",
+   "Darren Barnet",
+   "John McEnroe",
+   "Jaren Lewison"
+  ],
+  "makers": [
+   "Mindy Kaling",
+   "Lang Fisher"
+  ],
+  "overview": "Dopo un anno terribile, un'adolescente indo-americana vuole cambiare reputazione a scuola, tra amicizie, famiglia e primi amori.",
+  "poster": "https://static.tvmaze.com/uploads/images/original_untouched/461/1152604.jpg",
+  "backdrop": "https://static.tvmaze.com/uploads/images/original_untouched/248/621423.jpg",
+  "type": "serie",
+  "seasons": 4,
+  "rating": 7.7
+ },
+ {
+  "id": 20,
+  "title": "All of Us Are Dead",
+  "year": 2022,
+  "genres": [
+   "Azione",
+   "Horror"
+  ],
+  "cast": [
+   "Park Ji Hoo",
+   "Yoon Chan Young",
+   "Jo Yi Hyun",
+   "Park Solomon",
+   "Lee Kyu Hyung"
+  ],
+  "makers": [],
+  "overview": "Un virus trasforma gli studenti di un liceo coreano in zombie: chi è rimasto intrappolato deve sopravvivere senza aspettare i soccorsi.",
+  "poster": "https://static.tvmaze.com/uploads/images/original_untouched/394/985544.jpg",
+  "backdrop": "https://static.tvmaze.com/uploads/images/original_untouched/387/968730.jpg",
+  "type": "serie",
+  "seasons": 1,
+  "rating": 7.5
+ },
+ {
+  "id": 21,
+  "title": "Extraction",
+  "year": 2020,
+  "genres": [
+   "Azione",
+   "Thriller"
+  ],
+  "cast": [
+   "Chris Hemsworth",
+   "Randeep Hooda"
+  ],
+  "makers": [
+   "Sam Hargrave"
+  ],
+  "overview": "Un mercenario viene ingaggiato per liberare il figlio di un boss rapito a Dacca, e la missione si trasforma in una fuga senza tregua.",
+  "poster": "https://upload.wikimedia.org/wikipedia/en/8/89/Extraction_%282020_film%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "backdrop": "",
+  "type": "film"
+ },
+ {
+  "id": 22,
+  "title": "The Gray Man",
+  "year": 2022,
+  "genres": [
+   "Azione",
+   "Thriller"
+  ],
+  "cast": [
+   "Ryan Gosling",
+   "Chris Evans"
+  ],
+  "makers": [
+   "Anthony Russo",
+   "Joe Russo"
+  ],
+  "overview": "Un agente segreto della CIA scopre segreti compromettenti e diventa il bersaglio di un ex collega senza scrupoli.",
+  "poster": "https://upload.wikimedia.org/wikipedia/en/5/59/The_Gray_Man_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "backdrop": "",
+  "type": "film"
+ },
+ {
+  "id": 23,
+  "title": "Red Notice",
+  "year": 2021,
+  "genres": [
+   "Azione",
+   "Commedia"
+  ],
+  "cast": [
+   "Dwayne Johnson",
+   "Ryan Reynolds"
+  ],
+  "makers": [
+   "Rawson Marshall Thurber"
+  ],
+  "overview": "Un profiler dell'FBI è costretto ad allearsi con un ladro d'arte per fermare la truffatrice più ricercata al mondo.",
+  "poster": "https://upload.wikimedia.org/wikipedia/en/0/0c/Red_Notice_-_film_promotional_image.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "backdrop": "",
+  "type": "film"
+ },
+ {
+  "id": 24,
+  "title": "6 Underground",
+  "year": 2019,
+  "genres": [
+   "Azione",
+   "Avventura"
+  ],
+  "cast": [
+   "Ryan Reynolds",
+   "Corey Hawkins"
+  ],
+  "makers": [
+   "Michael Bay"
+  ],
+  "overview": "Un miliardario inscena la propria morte e forma una squadra di specialisti fantasma per rovesciare un dittatore.",
+  "poster": "https://upload.wikimedia.org/wikipedia/en/8/86/6_Underground_%28film%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "backdrop": "",
+  "type": "film"
+ },
+ {
+  "id": 25,
+  "title": "Army of the Dead",
+  "year": 2021,
+  "genres": [
+   "Azione",
+   "Horror"
+  ],
+  "cast": [
+   "Dave Bautista",
+   "Ella Purnell"
+  ],
+  "makers": [
+   "Zack Snyder"
+  ],
+  "overview": "In una Las Vegas invasa dagli zombie, un gruppo di mercenari tenta il colpo grosso nel casinò prima che la città venga distrutta.",
+  "poster": "https://upload.wikimedia.org/wikipedia/en/8/82/Army_of_the_Dead_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "backdrop": "",
+  "type": "film"
+ },
+ {
+  "id": 26,
+  "title": "Triple Frontier",
+  "year": 2019,
+  "genres": [
+   "Azione",
+   "Thriller"
+  ],
+  "cast": [
+   "Ben Affleck",
+   "Oscar Isaac"
+  ],
+  "makers": [
+   "J. C. Chandor"
+  ],
+  "overview": "Cinque veterani delle forze speciali tornano insieme per derubare un narcotrafficante nella giungla sudamericana.",
+  "poster": "https://upload.wikimedia.org/wikipedia/en/8/80/Triple_Frontier.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "backdrop": "",
+  "type": "film"
+ },
+ {
+  "id": 27,
+  "title": "Kate",
+  "year": 2021,
+  "genres": [
+   "Azione",
+   "Thriller"
+  ],
+  "cast": [
+   "Mary Elizabeth Winstead"
+  ],
+  "makers": [
+   "Cedric Nicolas-Troyan"
+  ],
+  "overview": "Avvelenata durante un incarico, una sicaria ha meno di un giorno per trovare chi l'ha tradita a Tokyo.",
+  "poster": "https://upload.wikimedia.org/wikipedia/en/e/e5/Kate_%28film%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "backdrop": "",
+  "type": "film"
+ },
+ {
+  "id": 28,
+  "title": "The Old Guard",
+  "year": 2020,
+  "genres": [
+   "Azione",
+   "Fantasy"
+  ],
+  "cast": [
+   "Charlize Theron",
+   "Kiki Layne"
+  ],
+  "makers": [
+   "Gina Prince-Bythewood"
+  ],
+  "overview": "Un gruppo di mercenari immortali che combatte da secoli scopre di essere braccato proprio mentre compare una nuova come loro.",
+  "poster": "https://upload.wikimedia.org/wikipedia/en/0/02/The_Old_Guard_2020_film_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "backdrop": "",
+  "type": "film"
+ },
+ {
+  "id": 29,
+  "title": "Spenser Confidential",
+  "year": 2020,
+  "genres": [
+   "Azione",
+   "Thriller"
+  ],
+  "cast": [
+   "Mark Wahlberg",
+   "Winston Duke"
+  ],
+  "makers": [
+   "Peter Berg"
+  ],
+  "overview": "Un ex poliziotto appena uscito di prigione indaga a Boston su un duplice omicidio che nasconde una rete di corruzione.",
+  "poster": "https://upload.wikimedia.org/wikipedia/en/c/c6/Spenser_Confidential_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "backdrop": "",
+  "type": "film"
+ },
+ {
+  "id": 30,
+  "title": "Project Power",
+  "year": 2020,
+  "genres": [
+   "Azione",
+   "Sci-Fi"
+  ],
+  "cast": [
+   "Jamie Foxx",
+   "Joseph Gordon-Levitt"
+  ],
+  "makers": [
+   "Henry Joost",
+   "Ariel Schulman"
+  ],
+  "overview": "A New Orleans una pillola regala per cinque minuti un superpotere imprevedibile: un padre, un agente e una ragazza cercano chi la produce.",
+  "poster": "https://upload.wikimedia.org/wikipedia/en/b/b3/Project_Power_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "backdrop": "",
+  "type": "film"
+ },
+ {
+  "id": 31,
+  "title": "Murder Mystery",
+  "year": 2019,
+  "genres": [
+   "Commedia",
+   "Mistero"
+  ],
+  "cast": [
+   "Adam Sandler",
+   "Jennifer Aniston"
+  ],
+  "makers": [
+   "Kyle Newacheck"
+  ],
+  "overview": "Un poliziotto di New York e la moglie, finalmente in vacanza in Europa, finiscono accusati dell'omicidio di un miliardario.",
+  "poster": "https://upload.wikimedia.org/wikipedia/en/1/19/Murder_Mystery_%28film%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "backdrop": "",
+  "type": "film"
+ },
+ {
+  "id": 32,
+  "title": "Don't Look Up",
+  "year": 2021,
+  "genres": [
+   "Commedia",
+   "Dramma"
+  ],
+  "cast": [
+   "Leonardo DiCaprio",
+   "Jennifer Lawrence"
+  ],
+  "makers": [
+   "Adam McKay"
+  ],
+  "overview": "Due astronomi scoprono una cometa diretta verso la Terra e devono convincere un mondo distratto a prenderli sul serio.",
+  "poster": "https://upload.wikimedia.org/wikipedia/en/5/5c/Don%27t_Look_Up_2021_film.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "backdrop": "",
+  "type": "film"
+ },
+ {
+  "id": 33,
+  "title": "Glass Onion",
+  "year": 2022,
+  "genres": [
+   "Mistero",
+   "Commedia"
+  ],
+  "cast": [
+   "Daniel Craig",
+   "Janelle Monáe"
+  ],
+  "makers": [
+   "Rian Johnson"
+  ],
+  "overview": "Il detective Benoit Blanc raggiunge un miliardario e i suoi amici su un'isola greca, dove un gioco del delitto diventa reale.",
+  "poster": "https://upload.wikimedia.org/wikipedia/en/6/62/Glass_Onion_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "backdrop": "",
+  "type": "film"
+ },
+ {
+  "id": 34,
+  "title": "The Adam Project",
+  "year": 2022,
+  "genres": [
+   "Commedia",
+   "Sci-Fi"
+  ],
+  "cast": [
+   "Ryan Reynolds",
+   "Mark Ruffalo"
+  ],
+  "makers": [
+   "Shawn Levy"
+  ],
+  "overview": "Un pilota viaggiatore nel tempo si ritrova nel 2022 e unisce le forze con il se stesso dodicenne per salvare il futuro.",
+  "poster": "https://upload.wikimedia.org/wikipedia/en/d/d7/The_Adam_Project_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "backdrop": "",
+  "type": "film"
+ },
+ {
+  "id": 35,
+  "title": "Senior Year",
+  "year": 2022,
+  "genres": [
+   "Commedia",
+   "Romantico"
+  ],
+  "cast": [
+   "Rebel Wilson",
+   "Kathryn Hahn"
+  ],
+  "makers": [
+   "Alex Hardcastle"
+  ],
+  "overview": "Una cheerleader si risveglia dopo vent'anni di coma e torna al liceo decisa a diventare reginetta del ballo.",
+  "poster": "https://upload.wikimedia.org/wikipedia/en/2/2f/SeniorYearNetflixTeaser.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "backdrop": "",
+  "type": "film"
+ },
+ {
+  "id": 36,
+  "title": "Do Revenge",
+  "year": 2022,
+  "genres": [
+   "Commedia",
+   "Dramma"
+  ],
+  "cast": [
+   "Camila Mendes",
+   "Maya Hawke"
+  ],
+  "makers": [
+   "Jennifer Kaytin Robinson"
+  ],
+  "overview": "Due ragazze del liceo stringono un patto: ciascuna si vendicherà del nemico dell'altra.",
+  "poster": "https://upload.wikimedia.org/wikipedia/en/9/98/Do_Revenge.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "backdrop": "",
+  "type": "film"
+ },
+ {
+  "id": 37,
+  "title": "The Lovebirds",
+  "year": 2020,
+  "genres": [
+   "Commedia",
+   "Romantico"
+  ],
+  "cast": [
+   "Issa Rae",
+   "Kumail Nanjiani"
+  ],
+  "makers": [
+   "Michael Showalter"
+  ],
+  "overview": "Una coppia sul punto di lasciarsi viene coinvolta in un omicidio e passa una notte folle per scagionarsi.",
+  "poster": "https://upload.wikimedia.org/wikipedia/en/6/62/The_Lovebirds_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "backdrop": "",
+  "type": "film"
+ },
+ {
+  "id": 38,
+  "title": "Eurovision",
+  "year": 2020,
+  "genres": [
+   "Commedia",
+   "Musicale"
+  ],
+  "cast": [
+   "Will Ferrell",
+   "Rachel McAdams"
+  ],
+  "makers": [
+   "David Dobkin"
+  ],
+  "overview": "Due cantanti islandesi inseguono il sogno di vincere l'Eurovision, tra incidenti, rivali e l'orgoglio del loro paesino.",
+  "poster": "https://upload.wikimedia.org/wikipedia/en/d/da/Eurovision_Song_Contest-_The_Story_of_Fire_Saga_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "backdrop": "",
+  "type": "film"
+ },
+ {
+  "id": 39,
+  "title": "We Have a Ghost",
+  "year": 2023,
+  "genres": [
+   "Commedia",
+   "Fantastico"
+  ],
+  "cast": [
+   "David Harbour",
+   "Jenna Ortega"
+  ],
+  "makers": [
+   "Christopher Landon"
+  ],
+  "overview": "Una famiglia trova un fantasma nella nuova casa: il video diventa virale e attira anche la CIA.",
+  "poster": "https://upload.wikimedia.org/wikipedia/en/a/a3/We_have_a_ghost_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "backdrop": "",
+  "type": "film"
+ },
+ {
+  "id": 40,
+  "title": "You People",
+  "year": 2023,
+  "genres": [
+   "Commedia",
+   "Romantico"
+  ],
+  "cast": [
+   "Jonah Hill",
+   "Lauren London"
+  ],
+  "makers": [
+   "Kenya Barris"
+  ],
+  "overview": "Due fidanzati di Los Angeles fanno conoscere le rispettive famiglie, che non potrebbero essere più diverse.",
+  "poster": "https://upload.wikimedia.org/wikipedia/en/7/75/You_People_Film_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "backdrop": "",
+  "type": "film"
+ },
+ {
+  "id": 41,
+  "title": "Our Planet",
+  "year": 2019,
+  "genres": [
+   "Documentario",
+   "Natura"
+  ],
+  "cast": [
+   "David Attenborough"
+  ],
+  "makers": [],
+  "overview": "Un viaggio negli habitat più preziosi della Terra, raccontato mostrando la natura e le minacce che il cambiamento climatico le pone.",
+  "poster": "https://static.tvmaze.com/uploads/images/original_untouched/606/1516540.jpg",
+  "backdrop": "https://static.tvmaze.com/uploads/images/original_untouched/220/551891.jpg",
+  "type": "serie",
+  "seasons": 2,
+  "rating": 8.1
+ },
+ {
+  "id": 42,
+  "title": "The Social Dilemma",
+  "year": 2020,
+  "genres": [
+   "Documentario",
+   "Tecnologia"
+  ],
+  "cast": [
+   "Tristan Harris",
+   "Jaron Lanier"
+  ],
+  "makers": [
+   "Jeff Orlowski"
+  ],
+  "overview": "Ex dirigenti della Silicon Valley spiegano come i social network sono progettati per catturare attenzione e influenzare comportamenti.",
+  "poster": "https://upload.wikimedia.org/wikipedia/en/2/27/Social_dilemma_xlg.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "backdrop": "",
+  "type": "film"
+ },
+ {
+  "id": 43,
+  "title": "My Octopus Teacher",
+  "year": 2020,
+  "genres": [
+   "Documentario",
+   "Natura"
+  ],
+  "cast": [
+   "Craig Foster"
+  ],
+  "makers": [
+   "Pippa Ehrlich",
+   "James Reed"
+  ],
+  "overview": "In una foresta di alghe del Sudafrica, un regista stringe per un anno un rapporto straordinario con un polpo.",
+  "poster": "https://upload.wikimedia.org/wikipedia/en/0/06/My_Octopus_Teacher_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "backdrop": "",
+  "type": "film"
+ },
+ {
+  "id": 44,
+  "title": "Formula 1: Drive to Survive",
+  "year": 2019,
+  "genres": [
+   "Documentario",
+   "Sport"
+  ],
+  "cast": [],
+  "makers": [],
+  "overview": "Dietro le quinte del mondiale di Formula 1: piloti, team principal e rivalità stagione dopo stagione.",
+  "poster": "https://static.tvmaze.com/uploads/images/original_untouched/615/1539219.jpg",
+  "backdrop": "https://static.tvmaze.com/uploads/images/original_untouched/227/567521.jpg",
+  "type": "serie",
+  "seasons": 8,
+  "rating": 7.6
+ },
+ {
+  "id": 45,
+  "title": "The Tinder Swindler",
+  "year": 2022,
+  "genres": [
+   "Documentario",
+   "Crimine"
+  ],
+  "cast": [
+   "Simon Leviev"
+  ],
+  "makers": [
+   "Felicity Morris"
+  ],
+  "overview": "Alcune donne raccontano l'uomo che su Tinder si fingeva ricchissimo per sottrarre loro enormi somme, e come hanno reagito.",
+  "poster": "https://upload.wikimedia.org/wikipedia/en/c/ca/Tinder_swindler.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "backdrop": "",
+  "type": "film"
+ },
+ {
+  "id": 46,
+  "title": "14 Peaks",
+  "year": 2021,
+  "genres": [
+   "Documentario",
+   "Avventura"
+  ],
+  "cast": [
+   "Nirmal Purja"
+  ],
+  "makers": [
+   "Torquil Jones"
+  ],
+  "overview": "L'alpinista nepalese Nirmal Purja tenta di scalare le 14 vette oltre gli ottomila metri in soli sette mesi.",
+  "poster": "https://upload.wikimedia.org/wikipedia/en/e/ed/14_Peaks-_Nothing_Is_Impossible.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "backdrop": "",
+  "type": "film"
+ },
+ {
+  "id": 47,
+  "title": "Seaspiracy",
+  "year": 2021,
+  "genres": [
+   "Documentario",
+   "Ambiente"
+  ],
+  "cast": [
+   "Ali Tabrizi"
+  ],
+  "makers": [
+   "Ali Tabrizi"
+  ],
+  "overview": "Un giovane regista indaga sull'impatto della pesca industriale sugli oceani.",
+  "poster": "https://upload.wikimedia.org/wikipedia/en/3/34/Seaspiracy_2021_Film_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "backdrop": "",
+  "type": "film"
+ },
+ {
+  "id": 48,
+  "title": "The Last Dance",
+  "year": 2020,
+  "genres": [
+   "Documentario",
+   "Sport"
+  ],
+  "cast": [
+   "Michael Jordan"
+  ],
+  "makers": [
+   "Jason Hehir"
+  ],
+  "overview": "L'ultima stagione dei Chicago Bulls di Michael Jordan, con filmati inediti e la storia di una dinastia.",
+  "poster": "https://static.tvmaze.com/uploads/images/original_untouched/252/632118.jpg",
+  "backdrop": "https://static.tvmaze.com/uploads/images/original_untouched/252/630413.jpg",
+  "type": "serie",
+  "seasons": 1,
+  "rating": 8
+ },
+ {
+  "id": 49,
+  "title": "Inside Job",
+  "year": 2010,
+  "genres": [
+   "Documentario",
+   "Finanza"
+  ],
+  "cast": [
+   "Matt Damon (narratore)"
+  ],
+  "makers": [
+   "Charles Ferguson"
+  ],
+  "overview": "Un'inchiesta sulle cause della crisi finanziaria del 2008, con interviste a economisti, banchieri e politici.",
+  "poster": "https://upload.wikimedia.org/wikipedia/en/a/a1/InsideJob2010Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "backdrop": "",
+  "type": "film"
+ },
+ {
+  "id": 50,
+  "title": "American Murder",
+  "year": 2020,
+  "genres": [
+   "Documentario",
+   "Crimine"
+  ],
+  "cast": [
+   "Chris Watts"
+  ],
+  "makers": [
+   "Jenny Popplewell"
+  ],
+  "overview": "La scomparsa di una donna incinta e delle sue figlie in Colorado, ricostruita solo con filmati, messaggi e post reali.",
+  "poster": "https://upload.wikimedia.org/wikipedia/en/4/40/American_Murder_The_Family_Next_Door_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "backdrop": "",
+  "type": "film"
+ }
+]
