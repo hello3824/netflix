@@ -1,54 +1,27 @@
+<div align="center">
+
 # Netflix Clone
 
-**A Netflix-style streaming interface built with React, TypeScript and Vite, with 17 open movies you can watch in full.**
+**A Netflix-style streaming interface built with React and TypeScript, with 17 open movies you can watch in full.**
 
-![React 19](https://img.shields.io/badge/React-19-149eca) ![TypeScript 7](https://img.shields.io/badge/TypeScript-7-3178c6) ![Vite 8](https://img.shields.io/badge/Vite-8-646cff) ![Status: in development](https://img.shields.io/badge/status-in%20development-e50914)
+[![Version 5.0](https://img.shields.io/badge/version-5.0-e50914)](https://github.com/hello3824/netflix/releases/tag/v5.0) ![React 19](https://img.shields.io/badge/React-19-149eca) ![TypeScript 7](https://img.shields.io/badge/TypeScript-7-3178c6) ![Vite 8](https://img.shields.io/badge/Vite-8-646cff) ![Status: in development](https://img.shields.io/badge/status-in%20development-f59e0b)
 
-The goal is to get as close as possible to the real Netflix experience in the browser: profiles, rows, previews, title pages and a full player. It is a single page app with no backend, and the interface is in Italian.
+[Quick start](#quick-start) | [Screenshots](#screenshots) | [What works](#what-works-and-what-is-missing) | [Open movies](#blender-open-movies) | [How it works](#how-it-works) | [Roadmap](ROADMAP.md) | [Changelog](CHANGELOG.md)
 
-This is an educational project and is not affiliated with Netflix.
+<img src="docs/screenshots/demo.webp" alt="Animated tour: a preview plays on a card, the title page opens, the film resumes in the player, frame previews follow the pointer on the seek bar and the quality and speed menu opens" width="100%">
 
-[Screenshots](#screenshots) | [Project status](#project-status) | [Quick start](#quick-start) | [Features](#features) | [How it works](#how-it-works) | [Roadmap](ROADMAP.md) | [Changelog](CHANGELOG.md)
+<sub>From the list to the player: hover preview, title page, resume, frame previews, quality and speed.<br>Film: <a href="https://video.blender.org/w/8KerEHuf8qyGtCVoAoEdzQ">HERO</a> by Daniel M. Lara, Blender Studio (CC BY).</sub>
 
-## Screenshots
+</div>
 
-![Full screen player with a frame preview above the seek bar](docs/screenshots/player.jpg)
+The goal is to get as close as possible to the real Netflix experience in the browser. It is a single page app with no backend, and the interface is in Italian.
 
-*Full screen player with a frame preview on the seek bar. Film: [HERO](https://video.blender.org/w/8KerEHuf8qyGtCVoAoEdzQ) by Daniel M. Lara, Blender Studio (CC BY).*
-
-![Title page of the film Spring, with play and download buttons](docs/screenshots/title-page.jpg)
-
-*Title page with download, quality list and credits. Film: [Spring](https://video.blender.org/w/8B5QmoLSS3mWJ4fmZZu3Ye) by Blender Animation Studio (CC BY).*
-
-![Profile selection screen](docs/screenshots/profiles.jpg)
-
-*Profile selection. Each profile keeps its own list, ratings and progress.*
-
-## Project status
-
-**Version 5.0** (2026-12-23) is a complete rewrite of the earlier HTML, CSS and JavaScript version.
-
-| Area | Status |
-|---|---|
-| Profiles, browsing, search and title pages | Done |
-| Full screen player | Done |
-| Italian Top 10 | Done, updated by hand (week of 2026-12-20) |
-| Blender open movies | 17 films, 8 with a license still to confirm |
-| Tests | 43 unit tests and 39 browser tests pass locally in Chrome |
-| Live demo | Not online yet |
-| Trailers | Waiting for a TMDB API key |
-| Safari, Firefox and real phones | Not tested yet |
-
-**Working on now**
-
-- Putting the live demo online with GitHub Pages
-- Confirming the licenses of the open movies that do not state one clearly
-
-[ROADMAP.md](ROADMAP.md) lists everything that is still missing. [CHANGELOG.md](CHANGELOG.md) has the full history of the project.
+> [!NOTE]
+> This is an educational project, not affiliated with Netflix. There is no live demo yet, so run it on your computer.
 
 ## Quick start
 
-You need Node.js 22, 24 or 26 (22.12 at least).
+You need [Node.js](https://nodejs.org) 22, 24 or 26 (22.12 at least).
 
 ```bash
 git clone https://github.com/hello3824/netflix.git
@@ -57,68 +30,78 @@ npm install
 npm run dev
 ```
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | Starts the development server |
-| `npm run build` | Type-checks and builds into `dist/` |
-| `npm run preview` | Serves the build |
-| `npm test` | Runs the unit tests (Vitest) |
-| `npm run test:e2e` | Runs the browser tests (Playwright), needs Google Chrome and `ffmpeg` |
+Open the address printed in the terminal and pick a profile.
 
-## Features
+## Screenshots
 
-### Profiles and account
+<table>
+<tr>
+<td width="50%" valign="top">
+<img src="docs/screenshots/previews.jpg" alt="A card expanded on hover, with the film playing inside it and the match score below">
+<p><b>Hover preview.</b> The card grows and the film starts, muted.<br><sub>Big Buck Bunny, Blender Foundation (CC BY).</sub></p>
+</td>
+<td width="50%" valign="top">
+<img src="docs/screenshots/title-page.jpg" alt="Title page of the film Spring, with play and download buttons">
+<p><b>Title page.</b> Download, quality list, credits and similar titles.<br><sub>Spring, Blender Animation Studio (CC BY).</sub></p>
+</td>
+</tr>
+<tr>
+<td valign="top">
+<img src="docs/screenshots/player.jpg" alt="Full screen player with a frame preview above the seek bar">
+<p><b>Player.</b> A frame preview follows the pointer on the seek bar.<br><sub>HERO, Daniel M. Lara, Blender Studio (CC BY).</sub></p>
+</td>
+<td valign="top">
+<img src="docs/screenshots/profiles.jpg" alt="Profile selection screen with four profiles">
+<p><b>Profiles.</b> Each one has its own list, ratings and progress.</p>
+</td>
+</tr>
+</table>
 
-- "Who is watching?" screen where you can add, rename, recolor and delete profiles
-- Each profile has its own list, ratings, progress, viewing history and settings
-- Welcome page with frequently asked questions, and an animated intro
-- Account page: viewing history, ratings, autoplay and preview settings, reset of the profile data
+<div align="center">
+<img src="docs/screenshots/mobile-list.jpg" width="260" alt="My list on a phone, in two columns with a bottom tab bar">
+<img src="docs/screenshots/mobile-title.jpg" width="260" alt="Title page of the film Spring on a phone">
+<br>
+<sub>On a phone: bottom tab bar and a full width title page. Credits for every film are <a href="#films-and-licenses">below</a>.</sub>
+</div>
 
-### Browsing
+## What works and what is missing
 
-- A billboard that changes every day and rows that scroll one page at a time
-- "Continue watching" and "My list" rows
-- Italian Top 10 for series and films, with the large ranking numbers
-- A "because you watched" row and a match percentage based on your ratings and list
-- Cards that expand on hover
-- Search by title, cast, creator or genre, plus genre pages
-- A "New & Popular" page and a notifications menu
+| | Works today | Not there yet |
+|---|---|---|
+| **Profiles** | Add, rename, recolor and delete them. Each has its own list, ratings, progress, history and settings | Kids profile and parental controls |
+| **Browsing** | Daily billboard, rows, Italian Top 10, "because you watched", match score, search, genre pages, New & Popular, notifications | "Surprise me", up and down arrows between rows, "New" badge |
+| **Title page** | Episodes by season, similar titles, cast and genres, My List, thumbs ratings | Trailers (waiting for a TMDB API key), age rating, country and score |
+| **Player** | Resume, 10 second skip, skip intro, next episode countdown, "are you still watching?", speed, subtitles, quality, frame previews, full screen | Adaptive streaming, multiple audio tracks, Chromecast and AirPlay |
+| **Video** | The 17 open movies play in full | Every other title plays the same demo clip |
+| **Account** | Saved in your browser, no sign up | Real accounts, sync between devices, offline viewing |
+| **Devices** | Desktop Chrome, phone layout, add to home screen | Safari, Firefox and real phones are untested, no TV remote support |
+| **Language** | Italian | Other languages |
 
-### Title page
+## Project status
 
-- Opens over the current page and has its own address, so the Back button closes it
-- Episodes by season with progress, similar titles, cast, creators and genres
-- Add to your list, and rate with thumbs: not for me, I like it, love it
-- For the open movies: download with file size, author, license and behind-the-scenes videos
+Version **5.0** (2026-12-23) is a complete rewrite of the earlier HTML, CSS and JavaScript version.
 
-### Player
+- **Tests:** 43 unit tests and 39 browser tests pass locally in Chrome. The GitHub workflows have not completed a run yet.
+- **Italian Top 10:** updated by hand, week of 2026-12-20.
+- **Working on now:** putting the live demo online with GitHub Pages, and confirming the licenses of 8 open movies.
 
-- Resume where you left off, 10-second skip, volume and full screen
-- "Skip intro", episode list and next episode countdown
-- "Are you still watching?" after several episodes in a row
-- Playback speed, subtitles and video quality
-- Frame preview on the seek bar where the film provides it
+[ROADMAP.md](ROADMAP.md) lists what is left to do. [CHANGELOG.md](CHANGELOG.md) has the history of the project.
 
-Keyboard shortcuts in the player:
+## Keyboard shortcuts
 
-| Key | Action |
-|---|---|
-| `Space` or `K` | Play or pause |
-| `←` `→` | Back or forward 10 seconds |
-| `M` | Mute |
-| `F` | Full screen |
-| `Esc` | Go back |
-
-Inside a row, the left and right arrows move between cards.
-
-### Mobile
-
-- Bottom tab bar on phones
-- Web app manifest, to add the app to the home screen
+| Key | Where | Action |
+|---|---|---|
+| `Space` or `K` | Player | Play or pause |
+| `←` `→` | Player | Back or forward 10 seconds |
+| `M` | Player | Mute |
+| `F` | Player | Full screen |
+| `Esc` | Player | Go back |
+| `/` | Browsing | Search |
+| `←` `→` | Inside a row | Move between cards |
 
 ## Blender open movies
 
-Home and the movies page have a row called "Film liberi di Blender": 17 films from the official [video.blender.org](https://video.blender.org) site that you can watch in full. They also show up in search and on genre pages. They are not Netflix productions.
+Home and the movies page have a row called "Film liberi di Blender", with 17 films from the official [video.blender.org](https://video.blender.org) site. They also show up in search and on genre pages. They are not Netflix productions.
 
 - Automatic or manual video quality. Switching keeps the position, speed and pause state
 - Subtitles where the film has them (today only *Sprite Fright*: Italian, English, Spanish and German), with your language saved per profile
@@ -128,23 +111,76 @@ Home and the movies page have a row called "Film liberi di Blender": 17 films fr
 - Download button on 16 films. *Singularity* has none because the site does not allow it
 - Behind-the-scenes videos for *Charge*, *Sintel*, *Singularity* and *Caminandes 3* under "Trailer e altro", and the *OVERGROWN* teaser under "In sviluppo" on the "Nuovi e popolari" page
 
-### Licenses: check before reusing
+### Films and licenses
 
-The app shows the license stated on each film's page. For these 8 films it is missing or incomplete (shown as "N/D", not available):
+The app shows the license stated on each film's page. Where it is missing or incomplete, the app shows "N/D" (not available).
 
-*Charge*, *Sintel*, *Sprite Fright*, *WING IT!*, *Elephants Dream*, *Caminandes 2: Gran Dillama*, *Coffee Run* and *Agent 327: Operation Barbershop* (Creative Commons, variant not stated).
+> [!IMPORTANT]
+> Check the source page before you publish or reuse any of this material. The behind-the-scenes videos and the teaser have no stated license, and `public/blender/` includes frames from some of these films, with credits in [`CREDITI.md`](public/blender/CREDITI.md).
 
-The behind-the-scenes videos and the teaser have no stated license either. `public/blender/` includes frames from some of the films listed above, with credits in [`CREDITI.md`](public/blender/CREDITI.md). Check the source page before you publish or reuse any of this material.
+<details>
+<summary><b>All 17 films: 9 with a stated license, 8 still to confirm</b></summary>
+
+| Film | Year | Author | License |
+|---|---|---|---|
+| [Singularity](https://video.blender.org/w/4pSeQCu9XXz9wWMh5gTNMf) | 2026 | Blender Studio | CC BY-SA |
+| [WING IT!](https://video.blender.org/w/pkDDcE7HiLU3UTGmRV1nJG) | 2023 | Blender Studio | Not stated |
+| [Charge](https://video.blender.org/w/1AKMruUNPJQQQ4bvtHYVZQ) | 2022 | Blender Studio | Not stated |
+| [Sprite Fright](https://video.blender.org/w/mziZQzmf95pGMSqk7BPZvi) | 2021 | Blender Studio | Not stated |
+| [Coffee Run](https://video.blender.org/w/xymLD6rkpHNug3fzzMyhmZ) | 2020 | Blender Foundation | Not stated |
+| [Spring](https://video.blender.org/w/8B5QmoLSS3mWJ4fmZZu3Ye) | 2019 | Blender Animation Studio | CC BY |
+| [HERO](https://video.blender.org/w/8KerEHuf8qyGtCVoAoEdzQ) | 2018 | Daniel M. Lara, Blender Studio | CC BY |
+| [Agent 327: Operation Barbershop](https://video.blender.org/w/5JoZUZzbUdpNqGXpd5QJ5T) | 2017 | Blender Animation Studio | Creative Commons, variant not stated |
+| [The Daily Dweebs](https://video.blender.org/w/gdfAeNysimipmpo7AbgaTp) | 2017 | Blender Animation Studio | CC BY |
+| [Caminandes 3: Llamigos](https://video.blender.org/w/5ruRYckTcQMTMQvyqMnVsr) | 2016 | Blender Institute | CC BY |
+| [Glass Half](https://video.blender.org/w/dnayqfMS4PAE9pSZ3kyVUb) | 2015 | Blender Institute | CC BY |
+| [Cosmos Laundromat: First Cycle](https://video.blender.org/w/wfW3bDTkUhQKRnEfT9Wpeq) | 2015 | Blender Foundation | CC BY |
+| [Caminandes 2: Gran Dillama](https://video.blender.org/w/x3QKwgFXGZQ7yvCTD2wHJA) | 2013 | Blender Institute | Not stated |
+| [Tears of Steel](https://video.blender.org/w/hs1zJY8mdr3iH2JNmxpeGV) | 2012 | Blender Foundation | CC BY 3.0 |
+| [Sintel](https://video.blender.org/w/2PcJe5aZqozRvH7MJ8BTmC) | 2010 | Blender Foundation | Not stated |
+| [Big Buck Bunny](https://video.blender.org/w/dmhvQNzwBnrWy1iYzVv5g7) | 2008 | Blender Foundation | CC BY |
+| [Elephants Dream](https://video.blender.org/w/rhMeBiBURa2KgsAfkC6kda) | 2006 | Blender Foundation | Not stated |
+
+</details>
 
 ## How it works
 
-- **No backend.** The catalogue is a set of JSON files in `src/data/` that ship with the app. Scripts regenerate them.
+```mermaid
+flowchart LR
+    file["Netflix Top 10 file<br>downloaded by hand"] --> top10["npm run top10"]
+    posters["TVmaze and Wikipedia"] --> top10
+    peertube["video.blender.org"] --> blender["npm run blender"]
+    tmdb["TMDB API<br>optional"] -.-> trailers["npm run tmdb"]
+    top10 --> data[("JSON files<br>in src/data")]
+    blender --> data
+    trailers -.-> data
+    data --> app["React app"]
+    peertube -- "video, subtitles, frames" --> app
+    app <--> saved[("localStorage<br>one set per profile")]
+```
+
+- **No backend.** The catalogue is a set of JSON files that ship with the app. Scripts regenerate them.
 - **Your data stays in your browser.** Lists, ratings, progress and settings are saved per profile in `localStorage`. There are no real accounts.
 - **Hash routing.** Pages have addresses such as `#/film` or `#/guarda/9006`, so the build works on any static host.
 - **Catalogue.** 50 series and films with data from TVmaze and Wikipedia, 17 open movies and the weekly Italian Top 10.
-- **Video.** Only the open movies play their own film, streamed as MP4 files from video.blender.org. Every other title plays the same demo clip, *Big Buck Bunny* (Blender Foundation, CC BY).
+- **Demo clip.** Titles that are not open movies play *Big Buck Bunny* (Blender Foundation, CC BY).
 
-## Updating the data
+## Development
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Starts the development server |
+| `npm run build` | Type-checks and builds into `dist/` |
+| `npm run preview` | Serves the build |
+| `npm test` | Runs the unit tests (Vitest) |
+| `npm run test:e2e` | Runs the browser tests (Playwright), needs Google Chrome and `ffmpeg` |
+
+The browser tests do not use the network: videos, subtitles and images are test files generated with `ffmpeg`, and external hostnames do not resolve. They include accessibility checks with axe. The workflow in `.github/workflows/test.yml` is set to run both suites on pull requests and on pushes to branches other than `main`.
+
+**Deployment.** The app uses `HashRouter` and relative paths, so `dist/` can go on any static host. `.github/workflows/pages.yml` publishes `main` to GitHub Pages once you enable it under Settings > Pages > Source: GitHub Actions.
+
+<details>
+<summary><b>Updating the data</b>: open movies, Italian Top 10 and trailers</summary>
 
 ### Open movies
 
@@ -177,22 +213,10 @@ With a free TMDB API key, this script adds trailers and missing backdrops to the
 TMDB_API_KEY=your-key npm run tmdb
 ```
 
-## Testing
+</details>
 
-```bash
-npm test
-npm run test:e2e
-```
-
-The browser tests do not use the network: videos, subtitles and images are test files generated with `ffmpeg`, and external hostnames do not resolve. They include accessibility checks with axe. The workflow in `.github/workflows/test.yml` is set to run both suites on pull requests and on pushes to branches other than `main`.
-
-The app has been tested with Google Chrome. Safari, Firefox and real phones have not been checked.
-
-## Deployment
-
-The app uses `HashRouter` and relative paths, so `dist/` can go on any static host. `.github/workflows/pages.yml` publishes `main` to GitHub Pages once you enable it under Settings > Pages > Source: GitHub Actions.
-
-## Project structure
+<details>
+<summary><b>Project structure</b></summary>
 
 ```
 src/
@@ -208,6 +232,8 @@ docs/             screenshots
 tests/            unit tests
 e2e/              browser tests
 ```
+
+</details>
 
 ## Feedback
 
