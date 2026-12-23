@@ -3,12 +3,20 @@ import type { Title } from '../lib/catalog';
 import { useStore } from '../lib/store';
 import Icon from './Icon';
 
+// chi ha aperto la scheda: alla chiusura il fuoco torna lì, e le frecce ripartono da quel punto
+let opener: HTMLElement | null = null;
+export const restoreFocus = () => {
+  if (opener?.isConnected) opener.focus({ preventScroll: true });
+  opener = null;
+};
+
 export function useOpenTitle() {
   const [params, setParams] = useSearchParams();
   const location = useLocation();
   return (id: number) => {
     // da una scheda all'altra si sostituisce la voce, così Indietro chiude
     const open = params.has('titolo');
+    if (!open) opener = document.activeElement as HTMLElement | null;
     const next = new URLSearchParams(params);
     next.set('titolo', String(id));
     setParams(next, { replace: open, state: open ? location.state : { modal: true } });

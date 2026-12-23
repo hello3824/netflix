@@ -69,8 +69,8 @@ Open the address printed in the terminal and pick a profile.
 | | Works today | Not there yet |
 |---|---|---|
 | **Profiles** | Add, rename, recolor and delete them. Each has its own list, ratings, progress, history and settings | Kids profile and parental controls |
-| **Browsing** | Daily billboard, rows, Italian Top 10, "because you watched", match score, search, genre pages, New & Popular, notifications | "Surprise me", up and down arrows between rows, "New" badge |
-| **Title page** | Episodes by season, similar titles, cast and genres, My List, thumbs ratings | Trailers (waiting for a TMDB API key), age rating, country and score |
+| **Browsing** | Daily billboard, rows, Italian Top 10, "because you watched", match score, "Surprise me", "New" badge, arrow key navigation, search, genre pages, New & Popular, notifications | Video behind the featured title |
+| **Title page** | Episodes by season, similar titles, cast and genres, country, age rating on films, TVmaze score, My List, thumbs ratings | Trailers (waiting for a TMDB API key), age rating on series |
 | **Player** | Resume, 10 second skip, skip intro, next episode countdown, "are you still watching?", speed, subtitles, quality, frame previews, full screen | Adaptive streaming, multiple audio tracks, Chromecast and AirPlay |
 | **Video** | The 17 open movies play in full | Every other title plays the same demo clip |
 | **Account** | Saved in your browser, no sign up | Real accounts, sync between devices, offline viewing |
@@ -81,7 +81,8 @@ Open the address printed in the terminal and pick a profile.
 
 Version **5.0** (2026-12-23) is a complete rewrite of the earlier HTML, CSS and JavaScript version.
 
-- **Tests:** 43 unit tests and 39 browser tests pass locally in Chrome. The GitHub workflows have not completed a run yet.
+- **Added since 5.0:** "Surprise me", arrow keys between rows, the "New" badge, country and age rating ([changelog](CHANGELOG.md#unreleased)).
+- **Tests:** 52 unit tests and 48 browser tests pass locally in Chrome. The GitHub workflows have not completed a run yet.
 - **Italian Top 10:** updated by hand, week of 2026-12-20.
 - **Working on now:** putting the live demo online with GitHub Pages, and confirming the licenses of 8 open movies.
 
@@ -97,7 +98,10 @@ Version **5.0** (2026-12-23) is a complete rewrite of the earlier HTML, CSS and 
 | `F` | Player | Full screen |
 | `Esc` | Player | Go back |
 | `/` | Browsing | Search |
-| `←` `→` | Inside a row | Move between cards |
+| `←` `→` | Browsing, nothing selected | Jump to the cards |
+| `←` `→` `↑` `↓` | Browsing, on a card | Move between cards and rows |
+| `Enter` | Browsing, on a card | Open the title page |
+| `Esc` | Title page | Close it |
 
 ## Blender open movies
 
@@ -151,6 +155,8 @@ flowchart LR
     posters["TVmaze and Wikipedia"] --> top10
     peertube["video.blender.org"] --> blender["npm run blender"]
     tmdb["TMDB API<br>optional"] -.-> trailers["npm run tmdb"]
+    wikidata["Wikidata"] --> details["npm run wikidata"]
+    details --> data
     top10 --> data[("JSON files<br>in src/data")]
     blender --> data
     trailers -.-> data
@@ -163,6 +169,7 @@ flowchart LR
 - **Your data stays in your browser.** Lists, ratings, progress and settings are saved per profile in `localStorage`. There are no real accounts.
 - **Hash routing.** Pages have addresses such as `#/film` or `#/guarda/9006`, so the build works on any static host.
 - **Catalogue.** 50 series and films with data from TVmaze and Wikipedia, 17 open movies and the weekly Italian Top 10.
+- **Nothing is made up.** Country and age rating come from Wikidata, and a title without data shows none.
 - **Demo clip.** Titles that are not open movies play *Big Buck Bunny* (Blender Foundation, CC BY).
 
 ## Development
@@ -180,7 +187,7 @@ The browser tests do not use the network: videos, subtitles and images are test 
 **Deployment.** The app uses `HashRouter` and relative paths, so `dist/` can go on any static host. `.github/workflows/pages.yml` publishes `main` to GitHub Pages once you enable it under Settings > Pages > Source: GitHub Actions.
 
 <details>
-<summary><b>Updating the data</b>: open movies, Italian Top 10 and trailers</summary>
+<summary><b>Updating the data</b>: open movies, Italian Top 10, country and age rating, trailers</summary>
 
 ### Open movies
 
@@ -205,6 +212,14 @@ npm run top10 -- ~/Downloads/all-weeks-countries.tsv
 
 Posters come from TVmaze for series and Wikipedia for films. When a title can't be matched with confidence, it appears as a plain tile with its name.
 
+### Country and age rating
+
+```bash
+npm run wikidata    # rewrites src/data/info.json
+```
+
+Run it after `npm run top10` too, so the new titles get their data. It reads the [Wikidata](https://www.wikidata.org) API one request at a time and matches each title by name, type and year. Age ratings come from Kijkwijzer (Netherlands), ClassInd (Brazil) or MPA (United States), in that order, and the title page says which one. Wikidata has them for films only.
+
 ### Trailers (optional)
 
 With a free TMDB API key, this script adds trailers and missing backdrops to the catalogue. The key is not included in the site. It has not been tried with a real key yet.
@@ -222,10 +237,10 @@ TMDB_API_KEY=your-key npm run tmdb
 src/
 ├── components/   Navbar, Billboard, Row, Card, Modal, Clips and more
 ├── pages/        Welcome, Profiles, Home, Browse, Gallery, Watch, Account
-├── lib/          catalogue, media helpers, episodes, state and local storage
-├── data/         catalog.json, episodes.json, top10.json, blender.json, extras.json
+├── lib/          catalogue, arrow keys, media helpers, episodes, state and local storage
+├── data/         catalog, episodes, top10, blender, extras and info (JSON)
 └── styles/
-scripts/          top10, tmdb, blender
+scripts/          top10, tmdb, blender, wikidata
 tools/            blender-client
 public/blender/   frames from the open movies
 docs/             screenshots
@@ -244,6 +259,7 @@ Found a bug or have an idea? [Open an issue](https://github.com/hello3824/netfli
 - Series and episode data: [TVmaze](https://www.tvmaze.com) (CC BY-SA)
 - Film data and posters: [Wikipedia](https://www.wikipedia.org)
 - Rankings: Netflix Tudum Top 10
+- Country and age ratings: [Wikidata](https://www.wikidata.org) (CC0)
 - Open movies, thumbnails, subtitles and storyboards: [video.blender.org](https://video.blender.org)
 
 Posters and images are loaded from their own servers and belong to their owners.

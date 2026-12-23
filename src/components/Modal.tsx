@@ -5,10 +5,13 @@ import { useEpisodes } from '../lib/episodes';
 import { qualityLabel } from '../lib/media';
 import { episodeKey } from '../lib/storage';
 import { useStore } from '../lib/store';
-import { ListButton, Thumbs, useOpenTitle, usePlay } from './Actions';
+import { ListButton, restoreFocus, Thumbs, useOpenTitle, usePlay } from './Actions';
 import Art, { Img, lettered } from './Art';
 import Clips from './Clips';
 import Icon from './Icon';
+
+/** Dove si usa ogni scala per l'età. */
+const SCALES: Record<string, string> = { Kijkwijzer: 'Paesi Bassi', ClassInd: 'Brasile', MPA: 'Stati Uniti' };
 
 export default function Modal() {
   const [params, setParams] = useSearchParams();
@@ -20,6 +23,12 @@ export default function Modal() {
   useEffect(() => {
     document.body.classList.toggle('locked', Boolean(id));
     return () => document.body.classList.remove('locked');
+  }, [id]);
+
+  const wasOpen = useRef(false);
+  useEffect(() => {
+    if (wasOpen.current && !id) restoreFocus();
+    wasOpen.current = Boolean(id);
   }, [id]);
 
   if (!title) return null;
@@ -87,6 +96,7 @@ function Detail({ title, close }: { title: Title; close: () => void }) {
             <p className="meta">
               {score && <span className="match">{score}% di corrispondenza</span>}
               <span>{title.year}</span>
+              {title.age && <span className="maturity">{title.age}</span>}
               {title.seasons ? <span>{title.seasons} {title.seasons === 1 ? 'stagione' : 'stagioni'}</span> : null}
               {media && <span>{Math.max(1, Math.round(media.duration / 60))} min</span>}
               <span className="tag">{best ?? 'HD'}</span>
@@ -165,7 +175,19 @@ function Detail({ title, close }: { title: Title; close: () => void }) {
             )}
             <div><dt>Cast:</dt> <dd>{title.cast.join(', ') || 'N/D'}</dd></div>
             <div><dt>Generi:</dt> <dd>{title.genres.join(', ')}</dd></div>
+            {title.rating ? <div><dt>Voto su TVmaze:</dt> <dd>{title.rating.toLocaleString('it-IT')} su 10</dd></div> : null}
+            {title.country && (
+              <div><dt>{title.country.length > 1 ? 'Paesi:' : 'Paese:'}</dt> <dd>{title.country.join(', ')}</dd></div>
+            )}
+            {title.age && (
+              <div><dt>Classificazione per età:</dt> <dd>{title.age} | scala {title.system} ({SCALES[title.system!]})</dd></div>
+            )}
           </dl>
+          {title.wikidata && (
+            <p className="attribution">
+              {title.country ? (title.age ? 'Paese ed età' : 'Paese') : 'Età'} da <a href={`https://www.wikidata.org/wiki/${title.wikidata}`} target="_blank" rel="noreferrer">Wikidata</a>
+            </p>
+          )}
         </section>
       </div>
     </dialog>

@@ -9,7 +9,8 @@
     "tmdb": "node scripts/tmdb.mjs",
     "test:e2e": "playwright test",
     "top10": "node scripts/top10.mjs",
-    "blender": "node scripts/blender.mjs"
+    "blender": "node scripts/blender.mjs",
+    "wikidata": "node scripts/wikidata.mjs"
   },
   "repository": {
     "type": "git",

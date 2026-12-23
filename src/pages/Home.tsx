@@ -1,6 +1,6 @@
 import Billboard from '../components/Billboard';
 import Row from '../components/Row';
-import { byId, featured, newest, ofGenre, openMovies, originals, resolve, similar, top10 } from '../lib/catalog';
+import { byId, catalog, featured, newest, ofGenre, openMovies, originals, resolve, similar, top10 } from '../lib/catalog';
 import { continueWatching } from '../lib/storage';
 import { useStore } from '../lib/store';
 
@@ -15,7 +15,7 @@ export default function Home() {
 
   return (
     <>
-      <Billboard title={featured(originals)} />
+      <Billboard title={featured(originals)} pool={catalog} />
       <main className="rows overlap">
         <Row heading={`Continua a guardare come ${profile?.name}`} titles={resolve(watching)} />
         <Row heading="Novità su Netflix" titles={newest()} />

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
-import { match, type Media, type Title } from '../lib/catalog';
+import { isNew, match, type Media, type Title } from '../lib/catalog';
 import { crossOriginFor, previewUrl } from '../lib/media';
 import { useStore } from '../lib/store';
 import { ListButton, Thumbs, useOpenTitle, usePlay } from './Actions';
@@ -14,6 +14,7 @@ export default function Card({ title, rank }: { title: Title; rank?: number }) {
   const card = useRef<HTMLDivElement>(null);
   const timer = useRef(0);
   const done = progress[title.id];
+  const fresh = isNew(title);
 
   const enter = () => {
     if (!settings.previews || !matchMedia('(hover: hover) and (min-width: 860px)').matches) return;
@@ -29,8 +30,12 @@ export default function Card({ title, rank }: { title: Title; rank?: number }) {
           <text x="50%" y="146" textAnchor="middle">{rank}</text>
         </svg>
       )}
-      <button className="card-open" aria-label={`Apri ${title.title}`} onClick={() => { cancel(); open(title.id); }}>
-        {rank ? <span className="art-tall"><Img src={title.poster} title={title.title} /></span> : <Art title={title} />}
+      <button className="card-open" aria-label={fresh ? `Apri ${title.title}, nuovo` : `Apri ${title.title}`} onClick={() => { cancel(); open(title.id); }}>
+        <span className="card-art">
+          {rank ? <span className="art-tall"><Img src={title.poster} title={title.title} /></span> : <Art title={title} />}
+          {/* lo spazio tiene "Nuovo" separato dal titolo nel testo della scheda */}
+          {fresh && <> <span className="badge-new">Nuovo</span></>}
+        </span>
         {done && !rank && <span className="bar"><span style={{ width: `${(done.time / done.duration) * 100}%` }} /></span>}
       </button>
       {preview && <Preview title={title} anchor={preview} onClose={() => setPreview(null)} />}
@@ -83,6 +88,7 @@ function Preview({ title, anchor, onClose }: { title: Title; anchor: DOMRect; on
         </div>
         <p className="meta">
           {score && <span className="match">{score}% di corrispondenza</span>}
+          {title.age && <span className="maturity">{title.age}</span>}
           <span>{title.seasons ? `${title.seasons} ${title.seasons === 1 ? 'stagione' : 'stagioni'}` : title.year}</span>
           <span className="tag">HD</span>
         </p>

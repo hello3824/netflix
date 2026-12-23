@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Title } from '../lib/catalog';
 import Card from './Card';
@@ -42,17 +42,6 @@ export default function Row({ heading, titles, ranked, explore }: Props) {
     else node.scrollBy({ left: direction * node.clientWidth * 0.92, behavior: 'smooth' });
   };
 
-  const onKeyDown = (event: KeyboardEvent) => {
-    const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
-    if (!step) return;
-    const cards = [...track.current!.querySelectorAll<HTMLButtonElement>('.card-open')];
-    const next = cards[cards.indexOf(document.activeElement as HTMLButtonElement) + step];
-    if (next) {
-      event.preventDefault();
-      next.focus();
-    }
-  };
-
   return (
     <section className="row">
       <div className="row-head">
@@ -65,7 +54,7 @@ export default function Row({ heading, titles, ranked, explore }: Props) {
       </div>
       <div className="row-wrap">
         {pages.count > 1 && <button className="arrow left" aria-label="Scorri indietro" onClick={() => scroll(-1)}><Icon name="left" /></button>}
-        <div className="track" ref={track} onScroll={measure} onKeyDown={onKeyDown}>
+        <div className="track" ref={track} onScroll={measure}>
           {titles.map((t, i) => <Card key={t.id} title={t} rank={ranked ? i + 1 : undefined} />)}
         </div>
         {pages.count > 1 && <button className="arrow right" aria-label="Scorri avanti" onClick={() => scroll(1)}><Icon name="right" /></button>}

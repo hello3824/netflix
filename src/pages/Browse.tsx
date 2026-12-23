@@ -18,7 +18,7 @@ export default function Browse({ type }: { type: Title['type'] }) {
           {genresOf(all).map((g) => <option key={g}>{g}</option>)}
         </select>
       </section>
-      <Billboard title={featured(all)} />
+      <Billboard title={featured(all)} pool={type === 'film' ? [...all, ...openMovies] : all} />
       <main className="rows overlap">
         <Row heading={`Top 10 ${type === 'serie' ? 'serie TV' : 'film'} in Italia`} titles={top10[type]} ranked />
         <Row heading="Novità" titles={newest(all)} />

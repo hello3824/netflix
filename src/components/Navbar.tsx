@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { useArrows } from '../lib/arrows';
 import { newest } from '../lib/catalog';
 import { useStore } from '../lib/store';
 import { useOpenTitle } from './Actions';
@@ -16,6 +17,7 @@ export default function Navbar() {
   const navigate = useNavigate();
   const open = useOpenTitle();
   const input = useRef<HTMLInputElement>(null);
+  useArrows();
   const query = pathname === '/cerca' ? params.get('q') ?? '' : '';
   const [searching, setSearching] = useState(Boolean(query));
 

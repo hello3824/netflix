@@ -65,6 +65,9 @@ function Layout() {
           Film liberi dal sito <a href="https://video.blender.org" target="_blank" rel="noreferrer">video.blender.org</a>:
           autore e licenza sono indicati nella scheda di ciascuno.
         </p>
+        <p>
+          Paese e classificazione per età: <a href="https://www.wikidata.org" target="_blank" rel="noreferrer">Wikidata</a> (CC0).
+        </p>
       </footer>
     </>
   );

@@ -14,17 +14,20 @@ Last updated: 2026-12-23.
 
 The rewrite did not carry these over.
 
-- [ ] "Surprise me" random pick
-- [ ] Up and down arrow keys to move between rows
-- [ ] "New" badge on recent titles
+- [x] "Surprise me" random pick
+- [x] Up and down arrow keys to move between rows
+- [x] "New" badge on recent titles
 - [ ] Trailers. The script is ready, it needs a TMDB API key and has not been tried with a real one
-- [ ] Age rating, country and score on title pages, from a real data source
+- [x] Country and score on title pages, from real data (Wikidata and TVmaze)
+- [x] Age rating on films, where Wikidata has it
+- [ ] Age rating on series: Wikidata has none, so it needs another source
 
 ## Closer to Netflix
 
 - [ ] Kids profile with content filtering and parental controls (today "Bambini" is only a profile name)
 - [ ] Real accounts and sync between devices (today the data stays in one browser)
 - [ ] Offline viewing inside the app
+- [ ] Video behind the featured title (today it is a still image)
 - [ ] Adaptive streaming (today each quality is a separate MP4 file)
 - [ ] Multiple audio tracks
 - [ ] Chromecast and AirPlay

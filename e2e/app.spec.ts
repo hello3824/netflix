@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { enter, finish, ready, setup, video } from './helpers';
@@ -101,7 +102,97 @@ test('su telefono non ci sono sforamenti e la ricerca funziona', async ({ page }
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
 });
 
-for (const [name, hash] of [['home', '#/'], ['scheda', '#/?titolo=6'], ['serie', '#/serie'], ['account', '#/account'], ['benvenuto', '#/benvenuto']]) {
+test('sorpresami apre un titolo diverso da quello in evidenza', async ({ page }) => {
+  await enter(page);
+  const shown = await page.locator('.billboard h1').textContent();
+  await page.getByRole('button', { name: 'Sorpresami' }).click();
+  await expect(page.locator('.modal-head h2')).toBeVisible();
+  await expect(page.locator('.modal-head h2')).not.toHaveText(shown!);
+});
+
+test('frecce tra righe e schede, e chiusa la scheda si riparte da lì', async ({ page }) => {
+  await enter(page);
+  await expect(page.locator('.billboard')).toBeVisible();
+  const focused = () => page.evaluate(() => {
+    const el = document.activeElement!;
+    const where = el.closest('.billboard') ? 'in evidenza' : el.closest('.row')?.querySelector('h2')?.textContent;
+    return `${where} | ${el.getAttribute('aria-label') ?? el.textContent}`;
+  });
+
+  await page.keyboard.press('ArrowRight');
+  const first = await focused();
+  expect(first).toContain('Novità su Netflix');
+  await page.keyboard.press('ArrowDown');
+  expect(await focused()).toContain('Top 10 serie TV');
+  await page.keyboard.press('ArrowUp');
+  expect(await focused()).toBe(first);
+  await page.keyboard.press('ArrowUp');
+  expect(await focused()).toContain('in evidenza');
+  await page.keyboard.press('ArrowDown');
+  expect(await focused()).toContain('Novità su Netflix');
+
+  await page.keyboard.press('ArrowRight');
+  const chosen = await focused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.modal')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.modal')).toHaveCount(0);
+  expect(await focused()).toBe(chosen);
+});
+
+test('con il mouse, chiusa la scheda non resta il contorno', async ({ page }) => {
+  await enter(page);
+  const card = page.locator('.row', { hasText: 'Novità su Netflix' }).locator('.card-open').first();
+  await card.click();
+  await page.getByRole('button', { name: 'Chiudi' }).click();
+  await expect(card).toBeFocused();
+  expect(await card.evaluate((el) => el.matches(':focus-visible'))).toBe(false);
+});
+
+test('senza niente di selezionato la freccia in giù scorre la pagina', async ({ page }) => {
+  await enter(page);
+  await expect(page.locator('.billboard')).toBeVisible();
+  await page.keyboard.press('ArrowDown');
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
+  expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true);
+});
+
+test('"Nuovo" solo sui titoli usciti da poco', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-23T12:00:00'));
+  await enter(page);
+  const badge = (name: string) =>
+    page.locator('.row', { hasText: 'Film liberi di Blender' })
+      .locator('.card', { has: page.getByRole('button', { name: `Apri ${name}` }) }).locator('.badge-new');
+  await expect(badge('Singularity')).toHaveText('Nuovo');
+  await expect(badge('Big Buck Bunny')).toHaveCount(0);
+});
+
+test('età e paese solo dove il dato c\'è', async ({ page }) => {
+  const details = JSON.parse(readFileSync('src/data/info.json', 'utf8'));
+  const ids = Array.from({ length: 50 }, (_, i) => i + 1);
+  const rated = ids.find((id) => details[id]?.age)!;
+  const unrated = ids.find((id) => details[id] && !details[id].age)!;
+
+  await enter(page, `#/?titolo=${rated}`);
+  await expect(page.locator('.modal .maturity')).toHaveText(details[rated].age);
+  await expect(page.locator('.modal .about')).toContainText('Classificazione per età');
+
+  await page.goto(`#/?titolo=${unrated}`);
+  await expect(page.locator('.modal .about')).toContainText(details[unrated].country[0]);
+  await expect(page.locator('.modal .maturity')).toHaveCount(0);
+  await expect(page.locator('.modal .about')).not.toContainText('Classificazione');
+});
+
+test('su telefono i pulsanti in evidenza stanno su una riga', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await enter(page);
+  const buttons = page.locator('.billboard .btn');
+  await expect(buttons).toHaveCount(3);
+  const centers = await buttons.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().top + e.getBoundingClientRect().height / 2));
+  expect(Math.max(...centers) - Math.min(...centers)).toBeLessThan(5);
+});
+
+for (const [name, hash] of [['home', '#/'], ['scheda', '#/?titolo=6'], ['serie', '#/serie'], ['account', '#/account'], ['benvenuto', '#/benvenuto'], ['film con età', '#/?titolo=21'], ['nuovi', '#/nuovi']]) {
   test(`accessibilità: ${name}`, async ({ page }) => {
     await enter(page, hash);
     await page.waitForTimeout(1000);

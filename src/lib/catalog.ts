@@ -1,6 +1,7 @@
 import blender from '../data/blender.json';
 import extrasData from '../data/extras.json';
 import data from '../data/catalog.json';
+import details from '../data/info.json';
 import charts from '../data/top10.json';
 
 export interface Source {
@@ -62,17 +63,26 @@ export interface Title {
   trailer?: string;
   /** Video vero: solo i film liberi di Blender */
   media?: Media;
+  /** Questi quattro arrivano da Wikidata (`npm run wikidata`), solo dove il dato c'è */
+  country?: string[];
+  age?: string;
+  /** La scala usata per l'età: Kijkwijzer, ClassInd o MPA */
+  system?: string;
+  wikidata?: string;
 }
 
+type Details = Pick<Title, 'country' | 'age' | 'system' | 'wikidata'>;
+const withDetails = (t: Title): Title => ({ ...t, ...(details as Record<string, Details>)[t.id] });
+
 /** I titoli di partenza: le righe "di Netflix" (novità, generi, titolo in evidenza) usano solo questi. */
-export const originals = data as Title[];
+export const originals = (data as Title[]).map(withDetails);
 
 // le immagini salvate nel sito hanno percorsi relativi, come il resto della build
 const local = (path: string) => (path.startsWith('blender/') ? `${import.meta.env.BASE_URL}${path}` : path);
 
 /** Film liberi di Blender (`npm run blender`), dal più recente. */
 export const openMovies = (blender as Title[])
-  .map((t) => ({ ...t, poster: local(t.poster), backdrop: local(t.backdrop) }))
+  .map((t) => withDetails({ ...t, poster: local(t.poster), backdrop: local(t.backdrop) }))
   .sort((a, b) => b.year - a.year || a.id - b.id);
 
 export const catalog = [...originals, ...openMovies];
@@ -92,7 +102,7 @@ export const extras = extrasData as { films: Record<string, Clip[]>; teasers: Cl
 
 type Entry = Title | { ref: number };
 const chart = (entries: Entry[]) =>
-  entries.map((e) => ('ref' in e ? catalog.find((t) => t.id === e.ref)! : e)).filter(Boolean);
+  entries.map((e) => ('ref' in e ? catalog.find((t) => t.id === e.ref)! : withDetails(e))).filter(Boolean);
 
 /** Classifica ufficiale Netflix per l'Italia, aggiornata con `npm run top10`. */
 export const top10 = {
@@ -132,6 +142,16 @@ export function similar(title: Title, list: Title[] = title.media ? openMovies :
 
 export const newest = (list: Title[] = originals, limit = 14) =>
   [...list].sort((a, b) => b.year - a.year || a.id - b.id).slice(0, limit);
+
+/** Il bollino "Nuovo": uscito quest'anno o l'anno scorso. */
+export const isNew = (title: Title, now = new Date().getFullYear()) => title.year >= now - 1;
+
+/** Un titolo a caso per "Sorpresami": tra quelli non ancora visti, finché ce ne sono. */
+export function surprise(pool: Title[], seen: number[] = [], random = Math.random): Title | undefined {
+  const fresh = pool.filter((t) => !seen.includes(t.id));
+  const from = fresh.length ? fresh : pool;
+  return from[Math.floor(random() * from.length)];
+}
 
 /**
  * Percentuale di corrispondenza con i gusti del profilo: quanto i generi del titolo

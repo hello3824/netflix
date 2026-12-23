@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+Features from version 4.0 are back, this time with real data.
+
+### Added
+
+- "Surprise me" button on the featured title, which opens a title you have not watched
+- Arrow keys between rows and cards. Left or right enters the cards, and closing a title page takes you back to the card you came from
+- "New" badge on titles released this year or last year
+- Country and age rating from Wikidata, where it has them, and the TVmaze score on series pages
+- `npm run wikidata` to refresh that data
+
 ## 5.0 | 2026-12-23
 
 A complete rewrite. The page built with plain HTML, CSS and JavaScript is now a React 19 and TypeScript app built with Vite.
