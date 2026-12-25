@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import Avatar from '../components/Avatar';
 import { byId } from '../lib/catalog';
 import { useStore } from '../lib/store';
 
@@ -7,7 +8,9 @@ const day = (at: number) => new Date(at).toLocaleDateString('it-IT');
 
 export default function Account() {
   const { profile, history, ratings, settings, setSetting, forget, rate, reset, selectProfile } = useStore();
-  const rated = Object.entries(ratings).filter(([, value]) => value !== 0);
+  // i titoli nascosti dal pannello non hanno più un nome da mostrare
+  const rated = Object.entries(ratings).filter(([id, value]) => value !== 0 && byId(Number(id)));
+  const viewed = history.filter((h) => byId(h.id));
 
   return (
     <main className="rows page account">
@@ -15,8 +18,9 @@ export default function Account() {
 
       <section>
         <h2>Profilo</h2>
-        <p><span className="avatar" style={{ background: profile?.color }}>{profile?.name[0]}</span> {profile?.name}</p>
+        <p><Avatar profile={profile} /> {profile?.name}</p>
         <button className="link" onClick={() => selectProfile(null)}>Cambia o gestisci profili</button>
+        <Link className="link" to="/admin">Apri il pannello admin</Link>
       </section>
 
       <section>
@@ -29,13 +33,17 @@ export default function Account() {
           <input type="checkbox" checked={settings.previews} onChange={(e) => setSetting({ previews: e.target.checked })} />
           Mostra le anteprime al passaggio del mouse
         </label>
+        <label>
+          <input type="checkbox" checked={settings.sound !== false} onChange={(e) => setSetting({ sound: e.target.checked })} />
+          Suono all'apertura
+        </label>
       </section>
 
       <section>
         <h2>Attività di visione</h2>
-        {history.length === 0 && <p className="muted">Non hai ancora guardato niente.</p>}
+        {viewed.length === 0 && <p className="muted">Non hai ancora guardato niente.</p>}
         <ul>
-          {history.map((h) => (
+          {viewed.map((h) => (
             <li key={`${h.id}:${h.season}:${h.episode}`}>
               <span className="muted">{day(h.at)}</span>
               <Link to={`/account?titolo=${h.id}`}>

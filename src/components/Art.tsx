@@ -20,6 +20,9 @@ export default function Art({ title, label = true }: { title: Title; label?: boo
       </span>
     );
   }
+  if (!title.poster) {
+    return <span className="art">{label && <span className="art-title">{title.title}</span>}</span>;
+  }
   return (
     <span className="art art-composed">
       <span className="art-blur" style={{ backgroundImage: `url("${title.poster}")` }} />

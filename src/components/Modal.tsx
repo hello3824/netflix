@@ -9,6 +9,7 @@ import { ListButton, restoreFocus, Thumbs, useOpenTitle, usePlay } from './Actio
 import Art, { Img, lettered } from './Art';
 import Clips from './Clips';
 import Icon from './Icon';
+import TopLine from './TopLine';
 
 /** Dove si usa ogni scala per l'età. */
 const SCALES: Record<string, string> = { Kijkwijzer: 'Paesi Bassi', ClassInd: 'Brasile', MPA: 'Stati Uniti' };
@@ -71,6 +72,7 @@ function Detail({ title, close }: { title: Title; close: () => void }) {
         <Art title={title} label={false} />
         <button className="round close" aria-label="Chiudi" onClick={close} autoFocus><Icon name="close" /></button>
         <div className="modal-head">
+          {title.netflix && <p className="kicker"><b>N</b> {title.type === 'serie' ? 'SERIE' : 'FILM'}</p>}
           <h2 id="modal-title">{title.title}</h2>
           {done && <span className="bar"><span style={{ width: `${(done.time / done.duration) * 100}%` }} /></span>}
           <div className="buttons">
@@ -101,6 +103,7 @@ function Detail({ title, close }: { title: Title; close: () => void }) {
               {media && <span>{Math.max(1, Math.round(media.duration / 60))} min</span>}
               <span className="tag">{best ?? 'HD'}</span>
             </p>
+            <TopLine id={title.id} />
             <p>{title.overview || 'Trama non ancora disponibile.'}</p>
             {media && (
               <p className="attribution">
@@ -174,18 +177,19 @@ function Detail({ title, close }: { title: Title; close: () => void }) {
               <div><dt>{title.type === 'serie' ? 'Creatori:' : 'Regia:'}</dt> <dd>{title.makers.join(', ')}</dd></div>
             )}
             <div><dt>Cast:</dt> <dd>{title.cast.join(', ') || 'N/D'}</dd></div>
-            <div><dt>Generi:</dt> <dd>{title.genres.join(', ')}</dd></div>
+            <div><dt>Generi:</dt> <dd>{title.genres.join(', ') || 'N/D'}</dd></div>
             {title.rating ? <div><dt>Voto su TVmaze:</dt> <dd>{title.rating.toLocaleString('it-IT')} su 10</dd></div> : null}
             {title.country && (
               <div><dt>{title.country.length > 1 ? 'Paesi:' : 'Paese:'}</dt> <dd>{title.country.join(', ')}</dd></div>
             )}
             {title.age && (
-              <div><dt>Classificazione per età:</dt> <dd>{title.age} | scala {title.system} ({SCALES[title.system!]})</dd></div>
+              <div><dt>Classificazione per età:</dt> <dd>{title.age}{title.system && ` | scala ${title.system} (${SCALES[title.system]})`}</dd></div>
             )}
           </dl>
-          {title.wikidata && (
+          {/* la scala c'è solo se l'età viene da Wikidata, non se è scritta a mano */}
+          {title.wikidata && (title.country || title.system) && (
             <p className="attribution">
-              {title.country ? (title.age ? 'Paese ed età' : 'Paese') : 'Età'} da <a href={`https://www.wikidata.org/wiki/${title.wikidata}`} target="_blank" rel="noreferrer">Wikidata</a>
+              {title.country ? (title.system ? 'Paese ed età' : 'Paese') : 'Età'} da <a href={`https://www.wikidata.org/wiki/${title.wikidata}`} target="_blank" rel="noreferrer">Wikidata</a>
             </p>
           )}
         </section>

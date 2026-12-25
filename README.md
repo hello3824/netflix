@@ -6,7 +6,7 @@
 
 [![Version 5.0](https://img.shields.io/badge/version-5.0-e50914)](https://github.com/hello3824/netflix/releases/tag/v5.0) ![React 19](https://img.shields.io/badge/React-19-149eca) ![TypeScript 7](https://img.shields.io/badge/TypeScript-7-3178c6) ![Vite 8](https://img.shields.io/badge/Vite-8-646cff) ![Status: in development](https://img.shields.io/badge/status-in%20development-f59e0b)
 
-[Quick start](#quick-start) | [Screenshots](#screenshots) | [What works](#what-works-and-what-is-missing) | [Open movies](#blender-open-movies) | [How it works](#how-it-works) | [Roadmap](ROADMAP.md) | [Changelog](CHANGELOG.md)
+[Quick start](#quick-start) | [Screenshots](#screenshots) | [What works](#what-works-and-what-is-missing) | [Admin panel](#admin-panel) | [Open movies](#blender-open-movies) | [How it works](#how-it-works) | [Roadmap](ROADMAP.md) | [Changelog](CHANGELOG.md)
 
 <img src="docs/screenshots/demo.webp" alt="Animated tour: a preview plays on a card, the title page opens, the film resumes in the player, frame previews follow the pointer on the seek bar and the quality and speed menu opens" width="100%">
 
@@ -14,7 +14,7 @@
 
 </div>
 
-The goal is to get as close as possible to the real Netflix experience in the browser. It is a single page app with no backend, and the interface is in Italian.
+The goal is to get as close as possible to the real Netflix experience in the browser. It is a single page app with no backend, with an [admin panel](#admin-panel) to manage the catalogue, and the interface is in Italian.
 
 > [!NOTE]
 > This is an educational project, not affiliated with Netflix. There is no live demo yet, so run it on your computer.
@@ -51,8 +51,8 @@ Open the address printed in the terminal and pick a profile.
 <p><b>Player.</b> A frame preview follows the pointer on the seek bar.<br><sub>HERO, Daniel M. Lara, Blender Studio (CC BY).</sub></p>
 </td>
 <td valign="top">
-<img src="docs/screenshots/profiles.jpg" alt="Profile selection screen with four profiles">
-<p><b>Profiles.</b> Each one has its own list, ratings and progress.</p>
+<img src="docs/screenshots/profiles.jpg" alt="Profile selection screen with four profiles, each with a drawn avatar">
+<p><b>Profiles.</b> Drawn avatars, an optional PIN, and a separate list, ratings and progress.</p>
 </td>
 </tr>
 </table>
@@ -68,12 +68,13 @@ Open the address printed in the terminal and pick a profile.
 
 | | Works today | Not there yet |
 |---|---|---|
-| **Profiles** | Add, rename, recolor and delete them. Each has its own list, ratings, progress, history and settings | Kids profile and parental controls |
-| **Browsing** | Daily billboard, rows, Italian Top 10, "because you watched", match score, "Surprise me", "New" badge, arrow key navigation, search, genre pages, New & Popular, notifications | Video behind the featured title |
-| **Title page** | Episodes by season, similar titles, cast and genres, country, age rating on films, TVmaze score, My List, thumbs ratings | Trailers (waiting for a TMDB API key), age rating on series |
+| **Profiles** | Add, rename, recolor and delete them, pick a drawn avatar, lock one with a 4-digit PIN. Each has its own list, ratings, progress, history and settings | Kids profile and parental controls |
+| **Browsing** | Daily billboard, rows, Italian Top 10, "because you watched", match score, "Surprise me", "New", "Top 10" and Netflix original badges, "Continue watching" with removal, "Watch it again", "My Netflix" page on phones, an opening sound, arrow key navigation, search, genre pages, New & Popular, notifications | Video behind the featured title |
+| **Title page** | Episodes by season, similar titles, cast and genres, country, age rating on films, place in the Top 10, TVmaze score, My List, thumbs ratings | Trailers (waiting for a TMDB API key), age rating on series |
 | **Player** | Resume, 10 second skip, skip intro, next episode countdown, "are you still watching?", speed, subtitles, quality, frame previews, full screen | Adaptive streaming, multiple audio tracks, Chromecast and AirPlay |
 | **Video** | The 17 open movies play in full | Every other title plays the same demo clip |
 | **Account** | Saved in your browser, no sign up | Real accounts, sync between devices, offline viewing |
+| **Admin panel** | Overview, edit, hide or add titles, featured title and Top 10 order, profiles, export of the changes, PIN | Real login, and changes that reach everyone without publishing the site again |
 | **Devices** | Desktop Chrome, phone layout, add to home screen | Safari, Firefox and real phones are untested, no TV remote support |
 | **Language** | Italian | Other languages |
 
@@ -81,12 +82,32 @@ Open the address printed in the terminal and pick a profile.
 
 Version **5.0** (2026-12-23) is a complete rewrite of the earlier HTML, CSS and JavaScript version.
 
-- **Added since 5.0:** "Surprise me", arrow keys between rows, the "New" badge, country and age rating ([changelog](CHANGELOG.md#unreleased)).
-- **Tests:** 52 unit tests and 48 browser tests pass locally in Chrome. The GitHub workflows have not completed a run yet.
+- **Added since 5.0:** the admin panel, profile avatars and PIN, "N" and "Top 10" badges, "Watch it again", "My Netflix" on phones, an opening sound, "Surprise me", arrow keys between rows, the "New" badge, country and age rating ([changelog](CHANGELOG.md#unreleased)).
+- **Tests:** 65 unit tests and 74 browser tests pass locally in Chrome. The GitHub workflows have not completed a run yet.
 - **Italian Top 10:** updated by hand, week of 2026-12-20.
 - **Working on now:** putting the live demo online with GitHub Pages, and confirming the licenses of 8 open movies.
 
 [ROADMAP.md](ROADMAP.md) lists what is left to do. [CHANGELOG.md](CHANGELOG.md) has the history of the project.
+
+## Admin panel
+
+Open the profile menu and choose "Pannello admin", or go to `#/admin`.
+
+<img src="docs/screenshots/admin.jpg" alt="Admin panel overview with title counts, bars showing how complete the data is, and the most watched titles" width="100%">
+
+| Section | What you can do |
+|---|---|
+| Panoramica (overview) | Count titles, find missing images, synopses, age ratings and trailers, see what is watched in this browser |
+| Catalogo | Search and filter, edit a title, hide it, add a new one |
+| Home | Choose the featured title and change the Italian Top 10 |
+| Profili | Remove a forgotten PIN, clear a profile's data or delete it |
+| Pubblica (publish) | See what changed, download `overrides.json`, import a file or discard the changes |
+| Sicurezza | Ask for a 4-digit PIN to open the panel |
+
+**Publishing your changes.** The site has no server, so what you change stays in your browser and only you see it. To make it permanent, download `overrides.json`, put it in place of `src/data/overrides.json`, then build and deploy the site again.
+
+> [!IMPORTANT]
+> The PINs are not a security measure. The panel is part of the public site, so anyone can open it (their changes stay in their own browser), and whoever uses a browser can clear the PINs saved in it. Real protection needs a server.
 
 ## Keyboard shortcuts
 
@@ -160,16 +181,18 @@ flowchart LR
     top10 --> data[("JSON files<br>in src/data")]
     blender --> data
     trailers -.-> data
+    admin["Admin panel<br>in the browser"] -- "overrides.json,<br>replaced by hand" --> data
     data --> app["React app"]
     peertube -- "video, subtitles, frames" --> app
     app <--> saved[("localStorage<br>one set per profile")]
 ```
 
 - **No backend.** The catalogue is a set of JSON files that ship with the app. Scripts regenerate them.
+- **Admin changes** are one file, `src/data/overrides.json`, applied on top of the others when the app starts. A script can rewrite the other files without losing them.
 - **Your data stays in your browser.** Lists, ratings, progress and settings are saved per profile in `localStorage`. There are no real accounts.
 - **Hash routing.** Pages have addresses such as `#/film` or `#/guarda/9006`, so the build works on any static host.
 - **Catalogue.** 50 series and films with data from TVmaze and Wikipedia, 17 open movies and the weekly Italian Top 10.
-- **Nothing is made up.** Country and age rating come from Wikidata, and a title without data shows none.
+- **Nothing is made up.** Country, age rating and the "N" of Netflix originals come from Wikidata, and a title without data shows none.
 - **Demo clip.** Titles that are not open movies play *Big Buck Bunny* (Blender Foundation, CC BY).
 
 ## Development
@@ -187,7 +210,7 @@ The browser tests do not use the network: videos, subtitles and images are test 
 **Deployment.** The app uses `HashRouter` and relative paths, so `dist/` can go on any static host. `.github/workflows/pages.yml` publishes `main` to GitHub Pages once you enable it under Settings > Pages > Source: GitHub Actions.
 
 <details>
-<summary><b>Updating the data</b>: open movies, Italian Top 10, country and age rating, trailers</summary>
+<summary><b>Updating the data</b>: open movies, Italian Top 10, country, age rating and originals, trailers</summary>
 
 ### Open movies
 
@@ -212,13 +235,13 @@ npm run top10 -- ~/Downloads/all-weeks-countries.tsv
 
 Posters come from TVmaze for series and Wikipedia for films. When a title can't be matched with confidence, it appears as a plain tile with its name.
 
-### Country and age rating
+### Country, age rating and Netflix originals
 
 ```bash
 npm run wikidata    # rewrites src/data/info.json
 ```
 
-Run it after `npm run top10` too, so the new titles get their data. It reads the [Wikidata](https://www.wikidata.org) API one request at a time and matches each title by name, type and year. Age ratings come from Kijkwijzer (Netherlands), ClassInd (Brazil) or MPA (United States), in that order, and the title page says which one. Wikidata has them for films only.
+Run it after `npm run top10` too, so the new titles get their data. It reads the [Wikidata](https://www.wikidata.org) API one request at a time and matches each title by name, type and year. Age ratings come from Kijkwijzer (Netherlands), ClassInd (Brazil) or MPA (United States), in that order, and the title page says which one. Wikidata has them for films only. A title gets the "N" when Wikidata lists Netflix as an original broadcaster or as its only distributor.
 
 ### Trailers (optional)
 
@@ -236,9 +259,10 @@ TMDB_API_KEY=your-key npm run tmdb
 ```
 src/
 ├── components/   Navbar, Billboard, Row, Card, Modal, Clips and more
-├── pages/        Welcome, Profiles, Home, Browse, Gallery, Watch, Account
-├── lib/          catalogue, arrow keys, media helpers, episodes, state and local storage
-├── data/         catalog, episodes, top10, blender, extras and info (JSON)
+├── pages/        Welcome, Profiles, Home, Browse, Gallery, Watch, Mine, Account
+├── admin/        the admin panel
+├── lib/          catalogue, admin changes, arrow keys, media helpers, episodes, sound, PIN, state and local storage
+├── data/         catalog, episodes, top10, blender, extras, info and overrides (JSON)
 └── styles/
 scripts/          top10, tmdb, blender, wikidata
 tools/            blender-client
@@ -259,7 +283,7 @@ Found a bug or have an idea? [Open an issue](https://github.com/hello3824/netfli
 - Series and episode data: [TVmaze](https://www.tvmaze.com) (CC BY-SA)
 - Film data and posters: [Wikipedia](https://www.wikipedia.org)
 - Rankings: Netflix Tudum Top 10
-- Country and age ratings: [Wikidata](https://www.wikidata.org) (CC0)
+- Country, age ratings and Netflix originals: [Wikidata](https://www.wikidata.org) (CC0)
 - Open movies, thumbnails, subtitles and storyboards: [video.blender.org](https://video.blender.org)
 
 Posters and images are loaded from their own servers and belong to their owners.

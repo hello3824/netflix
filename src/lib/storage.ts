@@ -7,6 +7,8 @@ export interface Progress {
   at: number;
   season?: number;
   episode?: number;
+  /** Tolto da "Continua a guardare": il punto resta, e riguardandolo la voce torna */
+  hidden?: boolean;
 }
 
 export interface Watched {
@@ -21,6 +23,8 @@ export interface Settings {
   previews: boolean;
   /** Lingua dei sottotitoli scelta per i film che ne hanno; vuoto o assente: nessuno */
   subtitles?: string;
+  /** Suono all'apertura; assente: acceso */
+  sound?: boolean;
 }
 
 export interface ProfileData {
@@ -51,12 +55,18 @@ export const remember = (history: Watched[], entry: Watched, limit = 100) =>
 export const toggle = (list: number[], id: number) =>
   list.includes(id) ? list.filter((x) => x !== id) : [id, ...list];
 
-/** Titoli iniziati e non finiti, dal più recente. */
-export const continueWatching = (progress: Record<number, Progress>) =>
+const recent = (progress: Record<number, Progress>, keep: (p: Progress) => boolean) =>
   Object.entries(progress)
-    .filter(([, p]) => p.duration > 0 && p.time / p.duration < 0.95)
+    .filter(([, p]) => p.duration > 0 && keep(p))
     .sort(([, a], [, b]) => b.at - a.at)
     .map(([id]) => Number(id));
+
+/** Titoli iniziati e non finiti, dal più recente. */
+export const continueWatching = (progress: Record<number, Progress>) =>
+  recent(progress, (p) => !p.hidden && p.time / p.duration < 0.95);
+
+/** Titoli arrivati alla fine, dal più recente: la riga "Guarda di nuovo". */
+export const finished = (progress: Record<number, Progress>) => recent(progress, (p) => p.time / p.duration >= 0.95);
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 

@@ -1,13 +1,14 @@
 import { useNavigate } from 'react-router-dom';
 import Billboard from '../components/Billboard';
 import Row from '../components/Row';
-import { featured, genresOf, newest, ofGenre, openMovies, originals, top10, type Title } from '../lib/catalog';
+import { catalog, featured, genresOf, newest, ofGenre, openMovies, originals, top10, type Title } from '../lib/catalog';
 import { genrePath } from './Home';
 
 export default function Browse({ type }: { type: Title['type'] }) {
   const navigate = useNavigate();
   const all = originals.filter((t) => t.type === type);
   const heading = type === 'serie' ? 'Serie TV' : 'Film';
+  const hero = featured(catalog.filter((t) => t.type === type));
 
   return (
     <>
@@ -18,7 +19,7 @@ export default function Browse({ type }: { type: Title['type'] }) {
           {genresOf(all).map((g) => <option key={g}>{g}</option>)}
         </select>
       </section>
-      <Billboard title={featured(all)} pool={type === 'film' ? [...all, ...openMovies] : all} />
+      {hero && <Billboard title={hero} pool={type === 'film' ? [...all, ...openMovies] : all} />}
       <main className="rows overlap">
         <Row heading={`Top 10 ${type === 'serie' ? 'serie TV' : 'film'} in Italia`} titles={top10[type]} ranked />
         <Row heading="Novità" titles={newest(all)} />

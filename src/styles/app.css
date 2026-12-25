@@ -32,7 +32,9 @@ img { display: block; }
 .dropdown.news { width: 320px; }
 .dropdown.news .art { width: 110px; flex: none; }
 .dropdown.news b { display: block; }
-.avatar { display: inline-grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 4px; font-weight: 800; }
+.avatar { display: inline-grid; place-items: center; width: 32px; height: 32px; flex: none; overflow: hidden; border-radius: 4px; font-weight: 800; }
+.avatar svg { width: 100%; height: 100%; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .caret .icon { width: 14px; transition: transform .3s; }
 .menu:hover .caret .icon { transform: rotate(180deg); }
 
@@ -45,6 +47,24 @@ img { display: block; }
 .avatar.big { width: clamp(84px, 10vw, 200px); height: clamp(84px, 10vw, 200px); font-size: clamp(2rem, 4vw, 4.5rem); color: #fff; border: 3px solid transparent; }
 .profiles button:hover .avatar.big { border-color: #fff; }
 .profiles input { width: clamp(84px, 10vw, 200px); padding: 4px 8px; background: #666; border: 0; color: #fff; }
+.pick { position: relative; display: block; }
+.pick-edit { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 4px; background: #0009; color: #fff; font-size: 2rem; }
+.lock { display: flex; color: #808080; font-size: .9rem; }
+.profiles.editor { gap: 22px; }
+.editor fieldset { display: grid; justify-items: center; gap: 10px; border: 0; }
+.editor legend { margin: 0 auto 8px; color: #b3b3b3; font-size: .9rem; letter-spacing: 1px; }
+.editor input { width: min(260px, 80vw); padding: 8px 10px; }
+.editor form { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.editor form input { width: 120px; }
+.editor .btn:disabled { opacity: .45; cursor: default; }
+.choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 640px; }
+.choices button { display: grid; padding: 2px; border: 2px solid transparent; border-radius: 6px; }
+.choices button[aria-pressed='true'] { border-color: #fff; }
+.choices .avatar { width: 52px; height: 52px; color: #fff; font-size: 1.4rem; }
+.swatch { display: block; width: 28px; height: 28px; border-radius: 50%; }
+.pin { display: grid; justify-items: center; gap: 10px; }
+.profiles .pin input { width: 220px; padding: 10px 0 10px .6em; background: #222; border: 1px solid #808080; border-radius: 4px; font-size: 2rem; letter-spacing: .6em; text-align: center; }
+.pin p { min-height: 1.5em; color: #ff8a80; }
 .manage { margin-top: 20px; padding: .5em 1.5em; border: 1px solid #808080; color: #808080; letter-spacing: 2px; }
 .manage:hover { border-color: #fff; color: #fff; }
 .manage.done { background: #fff; border-color: #fff; color: #000; font-weight: 700; }
@@ -121,7 +141,19 @@ h2 a:hover small, h2 a:focus-visible small { opacity: 1; }
 .card { position: relative; flex: none; width: calc((92vw - 2vw) / 6); }
 .card-open { display: block; width: 100%; }
 .card-art { position: relative; display: block; }
-.badge-new { position: absolute; top: 6px; left: 6px; padding: 0 6px; border-radius: 2px; background: var(--red); font-size: .65rem; font-weight: 800; pointer-events: none; }
+/* bollini, dove li mette Netflix: la "N" in alto a sinistra, Top 10 in alto a destra, "Nuovo" in basso */
+.badge-netflix, .badge-top10 { position: absolute; pointer-events: none; }
+.badge-netflix { top: 4px; left: 6px; font: 1.5rem/1 'Bebas Neue', sans-serif; color: var(--red); text-shadow: 0 0 4px #000; }
+.badge-netflix::before { content: 'N'; }
+.badge-top10 { top: 0; right: 0; padding: 2px 4px 3px; border-radius: 0 0 0 4px; background: var(--red); font-size: .55rem; font-weight: 800; line-height: 1.1; text-align: center; white-space: pre; }
+.badge-top10::before { content: 'TOP\A 10'; }
+.badge-new { position: absolute; bottom: 0; left: 50%; translate: -50% 0; padding: 0 8px; border-radius: 3px 3px 0 0; background: var(--red); font-size: .65rem; font-weight: 800; white-space: nowrap; pointer-events: none; }
+.card-art:has(.badge-new) .art-title { bottom: 20%; }
+.card-remove { position: absolute; top: 6px; right: 6px; z-index: 2; width: 28px; height: 28px; background: #000b; opacity: 0; }
+.card:hover .card-remove, .card:focus-within .card-remove { opacity: 1; }
+@media (hover: none) { .card-remove { opacity: 1; } }
+.top-line { display: flex; align-items: center; gap: 8px; font-weight: 700; margin-bottom: .6em; }
+.top-line .badge-top10 { position: static; border-radius: 3px; }
 .bar { display: block; height: 3px; margin: 6px 18% 0; background: #5b5b5b; }
 .bar span { display: block; height: 100%; background: var(--red); }
 .card.ranked { display: flex; align-items: flex-end; width: calc((92vw - 2vw) / 6); }
@@ -164,6 +196,8 @@ h2 a:hover small, h2 a:focus-visible small { opacity: 1; }
 .modal-head { position: absolute; z-index: 1; left: 48px; right: 48px; bottom: 8%; }
 .modal-head h2 { font: clamp(2rem, 6vw, 3.8rem)/.95 'Bebas Neue', sans-serif; color: #fff; margin-bottom: .3em; text-shadow: 0 2px 10px #000; }
 .modal-head .bar { width: 45%; margin: 0 0 14px; }
+.modal-head .kicker { text-shadow: 0 1px 6px #000; }
+.modal-body .top-line { margin: 0; }
 .modal-body { display: grid; gap: 40px; padding: 0 48px 48px; font-size: .9rem; }
 .columns { display: grid; grid-template-columns: 2fr 1fr; gap: 32px; }
 .columns > div { display: grid; gap: 12px; align-content: start; }
@@ -316,6 +350,9 @@ details p { padding: 22px; border-top: 1px solid #000; }
 .link { color: #54b9c5; }
 .not-found { min-height: 80vh; display: grid; place-content: center; justify-items: center; gap: 18px; text-align: center; padding: var(--pad); }
 .not-found h1 { font-size: 3rem; }
+.mine-head { display: grid; justify-items: center; gap: 10px; margin-bottom: 32px; text-align: center; }
+.mine-head .avatar.big { color: #fff; }
+.mine-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 16px 0; }
 .seen { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--red); }
 
 /* player: menu e fine episodio */
@@ -342,6 +379,7 @@ video::cue { background: #000a; font-size: 1.1em; }
   .tabbar a { display: grid; justify-items: center; gap: 2px; color: #808080; }
   .tabbar a.active { color: #fff; }
   .tabbar .icon { font-size: 1.2rem; }
+  .tabbar .avatar { width: 20px; height: 20px; border-radius: 3px; color: #fff; font-size: .65rem; }
   footer { padding-bottom: 110px; }
   .wall { grid-template-columns: repeat(6, 1fr); }
   .account li { grid-template-columns: 1fr auto; }

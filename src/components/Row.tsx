@@ -9,9 +9,10 @@ interface Props {
   titles: Title[];
   ranked?: boolean;
   explore?: string;
+  onRemove?: (id: number) => void;
 }
 
-export default function Row({ heading, titles, ranked, explore }: Props) {
+export default function Row({ heading, titles, ranked, explore, onRemove }: Props) {
   const track = useRef<HTMLDivElement>(null);
   const [pages, setPages] = useState({ count: 1, current: 0 });
 
@@ -55,7 +56,7 @@ export default function Row({ heading, titles, ranked, explore }: Props) {
       <div className="row-wrap">
         {pages.count > 1 && <button className="arrow left" aria-label="Scorri indietro" onClick={() => scroll(-1)}><Icon name="left" /></button>}
         <div className="track" ref={track} onScroll={measure}>
-          {titles.map((t, i) => <Card key={t.id} title={t} rank={ranked ? i + 1 : undefined} />)}
+          {titles.map((t, i) => <Card key={t.id} title={t} rank={ranked ? i + 1 : undefined} onRemove={onRemove} />)}
         </div>
         {pages.count > 1 && <button className="arrow right" aria-label="Scorri avanti" onClick={() => scroll(1)}><Icon name="right" /></button>}
       </div>

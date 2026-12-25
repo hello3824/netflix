@@ -2,7 +2,7 @@
 
 What is still missing, compared with Netflix and with version 4.0 of this project. This is a list of work, not a schedule.
 
-Last updated: 2026-12-23.
+Last updated: 2026-12-25.
 
 ## Now
 
@@ -24,6 +24,12 @@ The rewrite did not carry these over.
 
 ## Closer to Netflix
 
+- [x] "N" on Netflix originals, "Top 10" badge and place in the ranking
+- [x] Removing a title from "Continue watching", and a "Watch it again" row
+- [x] Drawn profile avatars and a PIN lock
+- [x] "My Netflix" page on phones
+- [x] Opening sound
+- [ ] Horizontal images, synopses and trailers for the titles that lack them
 - [ ] Kids profile with content filtering and parental controls (today "Bambini" is only a profile name)
 - [ ] Real accounts and sync between devices (today the data stays in one browser)
 - [ ] Offline viewing inside the app
@@ -34,6 +40,13 @@ The rewrite did not carry these over.
 - [ ] TV remote navigation
 - [ ] Interface in other languages
 - [ ] More titles that play their own video (today only the open movies do)
+
+## Admin panel
+
+- [x] Edit, hide and add titles, choose the featured title and the Top 10, manage profiles
+- [x] Export and import of the changes, optional PIN
+- [ ] A server with real login, so that changes reach everyone at once
+- [ ] Edit episodes and upload images (today images are web addresses)
 
 ## Quality and known issues
 

@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-Features from version 4.0 are back, this time with real data.
+An admin panel, more of what Netflix does, and the features from version 4.0 back with real data.
 
 ### Added
 
@@ -11,6 +11,22 @@ Features from version 4.0 are back, this time with real data.
 - "New" badge on titles released this year or last year
 - Country and age rating from Wikidata, where it has them, and the TVmaze score on series pages
 - `npm run wikidata` to refresh that data
+- Admin panel at `#/admin`: overview, catalogue editing (edit, hide, add), featured title and Top 10 order, profile management, export and import of the changes, optional PIN
+- "N" badge on Netflix originals, from Wikidata, "Top 10" badge and place in the ranking
+- "Watch it again" row, and removing a title from "Continue watching"
+- Drawn profile avatars and a 4-digit PIN lock
+- "My Netflix" page, in the bottom bar on phones
+- An original opening sound, which can be turned off
+
+### Changed
+
+- The "N" on the featured title and on the title page only appears on Netflix originals
+- On phones, "My Netflix" takes the place of "My List" in the bottom bar, and the list is inside it
+
+### Fixed
+
+- A title without any image showed its name twice on its card
+- An empty list of genres now reads "N/D"
 
 ## 5.0 | 2026-12-23
 

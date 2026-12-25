@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import Intro from './components/Intro';
 import Modal from './components/Modal';
+import PinScreen from './components/PinScreen';
 import TabBar from './components/TabBar';
 import Navbar from './components/Navbar';
 import { StoreProvider, useStore } from './lib/store';
@@ -9,26 +10,33 @@ import Browse from './pages/Browse';
 import { Genre, MyList, News, Search } from './pages/Gallery';
 import Home from './pages/Home';
 import Account from './pages/Account';
+import Mine from './pages/Mine';
 import Profiles from './pages/Profiles';
 import Welcome from './pages/Welcome';
 import NotFound from './pages/NotFound';
 import Watch from './pages/Watch';
 
+// il pannello si scarica solo quando si apre
+const Admin = lazy(() => import('./admin/Admin'));
+
 function Layout() {
-  const { profile } = useStore();
+  const { profile, unlocked } = useStore();
   const { pathname } = useLocation();
+  const locked = Boolean(profile?.pin) && unlocked !== profile?.id;
   // l'intro parte solo quando si sceglie un profilo, non a ogni ricarica
-  const [seen, setSeen] = useState(profile?.id);
+  const [seen, setSeen] = useState(locked ? undefined : profile?.id);
   useEffect(() => {
-    if (!profile) setSeen(undefined);
-  }, [profile]);
+    if (!profile || locked) setSeen(undefined);
+  }, [profile, locked]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
   if (pathname === '/benvenuto') return <Welcome />;
+  if (pathname === '/admin' || pathname.startsWith('/admin/')) return <Suspense fallback={null}><Admin /></Suspense>;
   if (!profile) return <Profiles />;
+  if (locked) return <PinScreen profile={profile} />;
   if (seen !== profile.id) return <Intro onDone={() => setSeen(profile.id)} />;
 
   if (pathname.startsWith('/guarda/')) {
@@ -50,6 +58,7 @@ function Layout() {
         <Route path="/lista" element={<MyList />} />
         <Route path="/genere/:genre" element={<Genre />} />
         <Route path="/cerca" element={<Search />} />
+        <Route path="/mio" element={<Mine />} />
         <Route path="/account" element={<Account />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
@@ -66,7 +75,7 @@ function Layout() {
           autore e licenza sono indicati nella scheda di ciascuno.
         </p>
         <p>
-          Paese e classificazione per età: <a href="https://www.wikidata.org" target="_blank" rel="noreferrer">Wikidata</a> (CC0).
+          Paese, classificazione per età e originali Netflix: <a href="https://www.wikidata.org" target="_blank" rel="noreferrer">Wikidata</a> (CC0).
         </p>
       </footer>
     </>

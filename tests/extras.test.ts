@@ -84,17 +84,28 @@ describe('dati da Wikidata', () => {
     expect(infoFrom(entity({ P2684: [claim({ id: 'Q11' }, 'deprecated')] }), labels)).toEqual({});
   });
 
+  it('segna gli originali: Netflix prima emittente o unico distributore', () => {
+    const netflix = item('Q907311');
+    expect(infoFrom(entity({ P449: [item('Q50'), netflix] }), labels)).toEqual({ netflix: true });
+    expect(infoFrom(entity({ P750: [netflix] }), labels)).toEqual({ netflix: true });
+    // distribuito anche da altri: non è un originale
+    expect(infoFrom(entity({ P750: [netflix, item('Q50')] }), labels)).toEqual({});
+    expect(infoFrom(entity({ P449: [item('Q50')] }), labels)).toEqual({});
+  });
+
   it('il file salvato ha solo valori validi e il riferimento alla voce', () => {
-    const entries = Object.values(details as Record<string, { country?: string[]; age?: string; system?: string; wikidata?: string }>);
+    const entries = Object.values(details as Record<string, { country?: string[]; age?: string; system?: string; netflix?: boolean; wikidata?: string }>);
     for (const entry of entries) {
       expect(entry.wikidata).toMatch(/^Q\d+$/);
-      expect(Boolean(entry.country?.length || entry.age)).toBe(true);
+      expect(Boolean(entry.country?.length || entry.age || entry.netflix)).toBe(true);
       if (entry.age) {
         expect(entry.age).toMatch(/^(T|\d{1,2}\+|G|PG|PG-13|R|NC-17)$/);
         expect(['Kijkwijzer', 'ClassInd', 'MPA']).toContain(entry.system);
       }
     }
     expect(originals.filter((t) => t.country).length).toBeGreaterThan(40);
+    expect(originals.find((t) => t.title === 'Stranger Things')!.netflix).toBe(true);
+    expect(originals.find((t) => t.title === 'Breaking Bad')!.netflix).toBeUndefined();
     expect(byId(originals[0].id)!.country).toBeDefined();
   });
 });

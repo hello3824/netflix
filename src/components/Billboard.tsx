@@ -2,6 +2,7 @@ import { surprise, type Title } from '../lib/catalog';
 import { useStore } from '../lib/store';
 import { useOpenTitle, usePlay } from './Actions';
 import Icon from './Icon';
+import TopLine from './TopLine';
 
 /** `pool`: i titoli tra cui "Sorpresami" sceglie. */
 export default function Billboard({ title, pool }: { title: Title; pool: Title[] }) {
@@ -20,8 +21,9 @@ export default function Billboard({ title, pool }: { title: Title; pool: Title[]
       <div className="billboard-content">
         {title.media
           ? <p className="kicker">FILM LIBERO | BLENDER</p>
-          : <p className="kicker"><b>N</b> {title.type === 'serie' ? 'SERIE' : 'FILM'}</p>}
+          : <p className="kicker">{title.netflix && <b>N</b>} {title.type === 'serie' ? 'SERIE' : 'FILM'}</p>}
         <h1>{title.title}</h1>
+        <TopLine id={title.id} />
         <p className="synopsis">{title.overview}</p>
         <div className="buttons">
           <button className="btn primary" onClick={() => play(title.id)}><Icon name="play" /> Riproduci</button>

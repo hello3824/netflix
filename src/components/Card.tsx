@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
-import { isNew, match, type Media, type Title } from '../lib/catalog';
+import { isNew, match, rankOf, type Media, type Title } from '../lib/catalog';
 import { crossOriginFor, previewUrl } from '../lib/media';
 import { useStore } from '../lib/store';
 import { ListButton, Thumbs, useOpenTitle, usePlay } from './Actions';
 import Art, { Img } from './Art';
 import Icon from './Icon';
 
-export default function Card({ title, rank }: { title: Title; rank?: number }) {
+/** `onRemove`: solo nella riga "Continua a guardare". */
+export default function Card({ title, rank, onRemove }: { title: Title; rank?: number; onRemove?: (id: number) => void }) {
   const open = useOpenTitle();
   const { progress, settings } = useStore();
   const [preview, setPreview] = useState<DOMRect | null>(null);
@@ -15,6 +16,10 @@ export default function Card({ title, rank }: { title: Title; rank?: number }) {
   const timer = useRef(0);
   const done = progress[title.id];
   const fresh = isNew(title);
+  // nelle righe in classifica c'è già il numero, e in quella con il tasto per togliere l'angolo è occupato
+  const top = !rank && !onRemove && rankOf(title.id) !== undefined;
+  const label = [`Apri ${title.title}`, fresh && 'nuovo', title.netflix && 'originale Netflix', top && 'nella Top 10']
+    .filter(Boolean).join(', ');
 
   const enter = () => {
     if (!settings.previews || !matchMedia('(hover: hover) and (min-width: 860px)').matches) return;
@@ -30,20 +35,29 @@ export default function Card({ title, rank }: { title: Title; rank?: number }) {
           <text x="50%" y="146" textAnchor="middle">{rank}</text>
         </svg>
       )}
-      <button className="card-open" aria-label={fresh ? `Apri ${title.title}, nuovo` : `Apri ${title.title}`} onClick={() => { cancel(); open(title.id); }}>
+      <button className="card-open" aria-label={label} onClick={() => { cancel(); open(title.id); }}>
         <span className="card-art">
           {rank ? <span className="art-tall"><Img src={title.poster} title={title.title} /></span> : <Art title={title} />}
+          {title.netflix && <span className="badge-netflix" aria-hidden="true" />}
+          {top && <span className="badge-top10" aria-hidden="true" />}
           {/* lo spazio tiene "Nuovo" separato dal titolo nel testo della scheda */}
           {fresh && <> <span className="badge-new">Nuovo</span></>}
         </span>
         {done && !rank && <span className="bar"><span style={{ width: `${(done.time / done.duration) * 100}%` }} /></span>}
       </button>
-      {preview && <Preview title={title} anchor={preview} onClose={() => setPreview(null)} />}
+      {onRemove && (
+        <button className="round card-remove" aria-label={`Togli ${title.title} da Continua a guardare`} onClick={() => { cancel(); onRemove(title.id); }}>
+          <Icon name="close" />
+        </button>
+      )}
+      {preview && <Preview title={title} anchor={preview} onClose={() => setPreview(null)} onRemove={onRemove} />}
     </div>
   );
 }
 
-function Preview({ title, anchor, onClose }: { title: Title; anchor: DOMRect; onClose: () => void }) {
+function Preview({ title, anchor, onClose, onRemove }: {
+  title: Title; anchor: DOMRect; onClose: () => void; onRemove?: (id: number) => void;
+}) {
   const open = useOpenTitle();
   const play = usePlay();
   const { ratings, list } = useStore();
@@ -82,6 +96,11 @@ function Preview({ title, anchor, onClose }: { title: Title; anchor: DOMRect; on
           <button className="round solid" aria-label="Riproduci" onClick={() => play(title.id)}><Icon name="play" /></button>
           <ListButton title={title} />
           <Thumbs title={title} />
+          {onRemove && (
+            <button className="round" data-tip="Togli dalla riga" aria-label="Togli da Continua a guardare" onClick={() => { onClose(); onRemove(title.id); }}>
+              <Icon name="close" />
+            </button>
+          )}
           <button className="round push" data-tip="Altre informazioni" aria-label="Altre informazioni" onClick={expand}>
             <Icon name="down" />
           </button>

@@ -8,4 +8,4 @@ export function ageOf(system: string, label: string): string | undefined;
 
 export function matches(entity: object, title: Wanted, labels: Labels): boolean;
 
-export function infoFrom(entity: object, labels: Labels): { country?: string[]; age?: string; system?: string };
+export function infoFrom(entity: object, labels: Labels): { country?: string[]; age?: string; system?: string; netflix?: boolean };

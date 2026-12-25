@@ -5,6 +5,7 @@ import { newest } from '../lib/catalog';
 import { useStore } from '../lib/store';
 import { useOpenTitle } from './Actions';
 import Art from './Art';
+import Avatar from './Avatar';
 import Icon from './Icon';
 
 const LINKS = [['/', 'Home'], ['/serie', 'Serie TV'], ['/film', 'Film'], ['/nuovi', 'Nuovi e popolari'], ['/lista', 'La mia lista']];
@@ -45,7 +46,7 @@ export default function Navbar() {
   };
 
   return (
-    <nav className={scrolled ? 'navbar solid' : 'navbar'}>
+    <nav className={scrolled ? 'navbar solid' : 'navbar'} aria-label="Principale">
       <Link className="logo" to="/">NETFLIX</Link>
       <div className="links">
         {LINKS.map(([to, label]) => <NavLink key={to} to={to} end>{label}</NavLink>)}
@@ -71,17 +72,19 @@ export default function Navbar() {
 
       <div className="menu">
         <button className="who" aria-label="Menu profilo">
-          <span className="avatar" style={{ background: profile?.color }}>{profile?.name[0]}</span>
+          <Avatar profile={profile} />
           <span className="caret"><Icon name="down" /></span>
         </button>
         <div className="dropdown">
           {profiles.filter((p) => p.id !== profile?.id).map((p) => (
             <button key={p.id} onClick={() => selectProfile(p.id)}>
-              <span className="avatar" style={{ background: p.color }}>{p.name[0]}</span> {p.name}
+              <Avatar profile={p} /> {p.name}{p.pin && <Icon name="lock" />}
             </button>
           ))}
           <button onClick={() => selectProfile(null)}><Icon name="edit" /> Gestisci profili</button>
+          <button onClick={() => navigate('/mio')}>Il mio Netflix</button>
           <button onClick={() => navigate('/account')}>Account</button>
+          <button onClick={() => navigate('/admin')}>Pannello admin</button>
           <button onClick={() => { selectProfile(null); navigate('/benvenuto'); }}>Esci da Netflix</button>
         </div>
       </div>

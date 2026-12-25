@@ -1,4 +1,4 @@
-// Paese d'origine e classificazione per età dei titoli, da Wikidata (dati CC0).
+// Paese d'origine, classificazione per età e originali Netflix, da Wikidata (dati CC0).
 //   npm run wikidata
 // Si salva solo quello che Wikidata dice: se un dato manca, nel sito non compare.
 // Le regole di Wikimedia per i programmi: una richiesta alla volta e un nome con cui presentarsi.
@@ -21,6 +21,8 @@ const ALIASES = {
 const SYSTEMS = [['P2684', 'Kijkwijzer'], ['P3216', 'ClassInd'], ['P1657', 'MPA']];
 const MPA = ['G', 'PG', 'PG-13', 'R', 'NC-17'];
 const SHORT = { "Stati Uniti d'America": 'Stati Uniti', 'Regno dei Paesi Bassi': 'Paesi Bassi' };
+// la voce di Netflix su Wikidata
+const NETFLIX = 'Q907311';
 const KINDS = { film: /film$/i, serie: /(television series|web series|miniseries|television program|docuseries)$/i };
 
 /** Nomi di articolo da provare, dal più preciso. */
@@ -62,6 +64,10 @@ export function infoFrom(entity, labels) {
   const info = {};
   const country = values(entity, 'P495').map((v) => labels[v.id]?.it).filter(Boolean).map((c) => SHORT[c] ?? c);
   if (country.length) info.country = [...new Set(country)];
+  // originale Netflix: è la prima emittente (P449) oppure l'unico distributore (P750)
+  const ids = (property) => values(entity, property).map((v) => v.id);
+  const distributors = ids('P750');
+  if (ids('P449').includes(NETFLIX) || (distributors.length === 1 && distributors[0] === NETFLIX)) info.netflix = true;
   for (const [property, system] of SYSTEMS) {
     const ages = values(entity, property).map((v) => ageOf(system, labels[v.id]?.en ?? '')).filter(Boolean);
     if (!ages.length) continue;
@@ -124,14 +130,14 @@ async function main() {
   for (const title of titles) {
     const entity = articles(title).map((name) => found.get(name)).find((e) => e && matches(e, title, labels));
     const data = entity ? infoFrom(entity, labels) : {};
-    if (data.country || data.age) info[title.id] = { ...data, wikidata: entity.id };
+    if (Object.keys(data).length) info[title.id] = { ...data, wikidata: entity.id };
     else missing.push(title.title);
   }
 
   const lines = Object.entries(info).sort(([a], [b]) => a - b).map(([id, data]) => ` "${id}": ${JSON.stringify(data)}`);
   await writeFile(new URL('../src/data/info.json', import.meta.url), `{\n${lines.join(',\n')}\n}\n`);
   const count = (key) => Object.values(info).filter((i) => i[key]).length;
-  console.log(`${titles.length} titoli: paese per ${count('country')}, età per ${count('age')}.`);
+  console.log(`${titles.length} titoli: paese per ${count('country')}, età per ${count('age')}, originali Netflix ${count('netflix')}.`);
   if (missing.length) console.log(`Senza dati: ${missing.join(', ')}`);
 }
 

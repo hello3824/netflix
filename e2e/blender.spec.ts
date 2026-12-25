@@ -41,9 +41,12 @@ const showing = (page: Page) =>
     [...v.textTracks].filter((t) => t.mode === 'showing').map((t) => `${t.language}:${t.cues?.length ?? 0}`));
 
 test('home e pagina Film: la riga dei film liberi, senza N di Netflix', async ({ page }) => {
+  // il titolo in evidenza cambia ogni giorno: quel giorno tocca a Stranger Things, che la "N" ce l'ha
+  await page.clock.setFixedTime(new Date('2026-12-25T12:00:00Z'));
   await enter(page);
   const row = page.locator('.row', { hasText: 'Film liberi di Blender' });
   await expect(row.locator('.card')).toHaveCount(films.length);
+  await expect(row.locator('.badge-netflix')).toHaveCount(0);
   await expect(page.locator('.billboard .kicker b')).toHaveText('N');
   await page.goto('#/film');
   await expect(row.locator('.card')).toHaveCount(films.length);
